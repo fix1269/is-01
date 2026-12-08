@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown, Notes &amp; Code to PDF — imgsfix</title>
+  <meta name="description" content="Convert Markdown, study notes, and syntax-styled code blocks into clean, paginated A4 or US Letter PDF documents with 24 Arabic &amp; English fonts, RTL/LTR auto direction, themes, and zero file uploads.">
+  <meta property="og:title" content="Markdown, Notes &amp; Code to PDF — imgsfix">
+  <meta property="og:description" content="Write or import Markdown, notes, and code locally in your browser with live A4/Letter PDF preview and 300 DPI export.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markdown, Notes &amp; Code to PDF — imgsfix">
+  <meta name="twitter:description" content="Private in-browser Markdown, notes, and code to PDF converter supporting Arabic RTL, English LTR, tables, checklists, and dark code themes.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Markdown, Notes & Code to PDF — imgsfix",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Modern web browser",
+        "description": "Free 100% client-side Markdown, study notes, and code to PDF converter with one-click formatting toolbar, live A4/US Letter page preview, four print and code themes, Arabic RTL and English LTR text direction, and zero server uploads.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "100% private in-browser Markdown, notes, and code conversion with zero server uploads",
+          "One-click formatting toolbar for headings, bold, italic, checklists, tables, quotes, code blocks, and page breaks",
+          "Live paginated A4 and US Letter PDF preview with 4 built-in themes and 24 Arabic/English fonts",
+          "High-DPI PDF export with automatic Arabic RTL and English LTR direction support"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my notes, files, or code ever sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Everything you type, paste, or import stays completely inside your own browser tab. Your private notes, assignments, and source files never leave your phone or computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to memorize Markdown symbols to format my PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can highlight any words and tap the top formatting buttons for Bold, Headings, Lists, Checklists, Tables, Quotes, or Code Blocks—or just type plain notes and convert them straight to PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this support both Arabic and English writing cleanly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose Auto direction to automatically align Arabic paragraphs from right to left and English paragraphs from left to right inside the exact same document, or pick Arabic (RTL) or English (LTR) for the whole PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I import existing text, Markdown, or code files directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click Import File or drop .md, .txt, .js, .ts, .py, .html, .css, .json, .csv, .xml, or .log files up to 5 MB right onto the editor to load them immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I force a specific paragraph or section to start on a new page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Place your cursor where you want the new page to start and click the Page Break button on the toolbar (or type ---page--- on its own line)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What document themes are included for printing and reading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can switch in one click between Classic White Print for clean office handouts, Academic & Report for formal papers, Warm Study Note for comfortable reading, and Dark Code Theme for technical snippets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I customize paper size, margins, headers, and page numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the Page & Export tab to choose A4 or US Letter, Portrait or Landscape, Narrow/Medium/Wide margins, an optional top header, and automatic bottom page numbers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are tables and task checklists formatted cleanly in the exported PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tables render with crisp borders and shaded header rows, and task checklists appear with neat checked or empty boxes that look clear both on screen and on paper."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I inspect each PDF page closely before downloading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The center pane shows your real paginated sheets live as you type, and you can zoom in at 75%, 100%, or 125%—or tap any page's magnifying glass icon to open the full-screen preview."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does formatting or importing work with Undo and keyboard shortcuts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can undo or redo text edits anytime with Ctrl+Z and Ctrl+Y, bold text with Ctrl+B, italicize with Ctrl+I, and download your PDF immediately with Ctrl+S."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/cairo.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Scoped Workspace Styles for Markdown, Notes & Code to PDF (.pmk-*) */
+    body.pmk-page {
+      min-height: 100dvh;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-subtle);
+    }
+    .pmk-page-head {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 12px 16px 6px;
+      max-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .pmk-page-head h1 {
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-strong);
+      letter-spacing: -0.015em;
+    }
+    .pmk-head-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+    .pmk-head-crumb {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .pmk-head-crumb a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+    .pmk-head-crumb a:hover {
+      color: var(--c-primary-500);
+    }
+    .pmk-head-crumb .sep,
+    .pmk-head-dot {
+      opacity: 0.45;
+    }
+    .pmk-head-guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--c-primary-500);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 2px 6px;
+      border-radius: 6px;
+      min-height: 28px;
+      transition: color 140ms ease, background 140ms ease;
+    }
+    .pmk-head-guide-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: rgba(26, 95, 255, 0.06);
+    }
+    .pmk-head-guide-link:focus-visible {
+      outline: 2px solid var(--c-primary-500);
+      outline-offset: 2px;
+    }
+
+    .pmk-mob-view-bar {
+      display: none;
+    }
+
+    .pmk-main {
+      flex: 0 0 auto;
+      height: calc(100dvh - 168px);
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 16px 14px;
+    }
+    .pmk-shell {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 376px;
+      gap: 14px;
+    }
+
+    /* Shared Studio Button & Controls */
+    .pmk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: var(--r-sm);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-strong);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+    }
+    .pmk-btn:hover:not(:disabled) {
+      border-color: var(--c-primary-400);
+      background: var(--bg-hover);
+    }
+    .pmk-btn:focus-visible {
+      outline: 2px solid var(--c-primary-500);
+      outline-offset: 2px;
+    }
+    .pmk-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .pmk-btn-primary {
+      background: var(--c-primary-500);
+      border-color: var(--c-primary-500);
+      color: #ffffff;
+    }
+    .pmk-btn-primary:hover:not(:disabled) {
+      background: var(--c-primary-600);
+      border-color: var(--c-primary-600);
+      color: #ffffff;
+    }
+    .pmk-btn-danger {
+      color: var(--c-error-600);
+    }
+    [data-theme="dark"] .pmk-btn-danger {
+      color: #f87171;
+    }
+    .pmk-btn-danger:hover:not(:disabled) {
+      border-color: var(--c-error-500);
+      background: rgba(239, 68, 68, 0.08);
+    }
+    .pmk-btn-sm {
+      min-height: 30px;
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    .pmk-segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      gap: 2px;
+    }
+    .pmk-seg-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 29px;
+      padding: 4px 8px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .pmk-seg-btn svg {
+      flex-shrink: 0;
+    }
+    .pmk-seg-btn:hover {
+      color: var(--text-strong);
+    }
+    .pmk-seg-btn.is-active {
+      background: var(--bg-card);
+      color: var(--text-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Left Pane: Smart Markdown, Notes & Code Editor */
+    .pmk-editor-pane,
+    .pmk-preview-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: relative;
+    }
+    .pmk-pane-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .pmk-topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .pmk-fmt-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+    }
+    .pmk-fmt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .pmk-fmt-btn:hover {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--c-primary-500);
+    }
+    .pmk-fmt-btn:focus-visible {
+      outline: 2px solid var(--c-primary-500);
+      outline-offset: 1px;
+    }
+    .pmk-fmt-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    .pmk-editor-drop {
+      flex: 1 1 0;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+    }
+    .pmk-editor-drop.is-dragover::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2.5px dashed var(--c-primary-500);
+      border-radius: var(--r-md);
+      background: rgba(26, 95, 255, 0.08);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .pmk-textarea {
+      flex: 1 1 0;
+      width: 100%;
+      min-height: 0;
+      resize: none;
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+      background: transparent;
+      color: var(--text-strong);
+      font-family: "Cairo", ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      overflow-y: auto;
+      tab-size: 2;
+    }
+    .pmk-textarea::placeholder {
+      color: var(--text-faint);
+    }
+    .pmk-editor-status {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 6px 12px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pmk-status-items {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pmk-status-dot {
+      opacity: 0.4;
+    }
+    .pmk-shortcuts-text {
+      font-size: 11px;
+      color: var(--text-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Center Pane: Live Paginated PDF Preview */
+    .pmk-preview-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 0;
+    }
+    .pmk-meta-stats {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pmk-preview-scroll {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: auto;
+      padding: 16px 12px;
+      background: var(--bg-subtle);
+    }
+    .pmk-pages-host {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      min-height: 100%;
+    }
+    .pmk-empty-preview {
+      margin: auto;
+      text-align: center;
+      padding: 28px 18px;
+      color: var(--text-faint);
+      max-width: 34ch;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .pmk-sheet-wrap {
+      position: relative;
+      flex-shrink: 0;
+      transition: width 140ms ease, height 140ms ease;
+    }
+    .pmk-sheet-zoom-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-strong);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0.92;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+    }
+    [dir="rtl"] .pmk-sheet-zoom-btn {
+      right: auto;
+      left: 10px;
+    }
+    .pmk-sheet-zoom-btn:hover {
+      border-color: var(--c-primary-500);
+      color: var(--c-primary-500);
+      opacity: 1;
+    }
+    .pmk-sheet {
+      transform-origin: top left;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      border-radius: 4px;
+      box-shadow: 0 8px 26px rgba(10, 18, 38, 0.16);
+      overflow: hidden;
+      position: relative;
+    }
+    [dir="rtl"] .pmk-sheet {
+      transform-origin: top right;
+    }
+    .pmk-sheet-header {
+      flex: 0 0 36px;
+      height: 36px;
+      box-sizing: border-box;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding-bottom: 10px;
+      margin-bottom: 0;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+      opacity: 0.65;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .pmk-sheet-content {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 4px;
+    }
+    .pmk-sheet-footer {
+      flex: 0 0 40px;
+      height: 40px;
+      box-sizing: border-box;
+      font-size: 11px;
+      font-weight: 600;
+      padding-top: 10px;
+      margin-top: 0;
+      border-top: 1px solid rgba(128, 128, 128, 0.25);
+      text-align: center;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pmk-sheet-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-card);
+      display: grid;
+      place-items: center;
+      color: var(--text-faint);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 20px rgba(10, 18, 38, 0.08);
+    }
+    .pmk-blk-wrap {
+      position: relative;
+      border-radius: 4px;
+      transition: background 120ms ease;
+    }
+    .pmk-blk-wrap:hover,
+    .pmk-blk-wrap:focus-within {
+      background: rgba(26, 95, 255, 0.045);
+    }
+    .pmk-brk-bar {
+      position: absolute;
+      top: 2px;
+      inset-inline-end: 2px;
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 120ms ease;
+    }
+    .pmk-blk-wrap:hover .pmk-brk-bar,
+    .pmk-blk-wrap:focus-within .pmk-brk-bar {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (hover: none), (max-width: 1120px) {
+      .pmk-brk-bar {
+        opacity: 0.9;
+        pointer-events: auto;
+      }
+    }
+    .pmk-brk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: "Cairo", system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .pmk-brk-btn:hover {
+      border-color: var(--c-primary-500);
+      color: var(--c-primary-500);
+      background: #eff6ff;
+    }
+    .pmk-brk-btn.is-remove {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #dc2626;
+      background: #fef2f2;
+    }
+    .pmk-brk-btn.is-remove:hover {
+      border-color: #dc2626;
+      background: #fee2e2;
+    }
+
+    /* Rendered Safe Document Block Typography Inside .pmk-sheet */
+    .pmk-doc-h1,
+    .pmk-doc-h2,
+    .pmk-doc-h3 {
+      margin: 0 0 0.42em;
+      font-weight: 800;
+      line-height: 1.26;
+      overflow-wrap: anywhere;
+    }
+    .pmk-doc-h1 {
+      font-size: 1.72em;
+      padding-bottom: 0.22em;
+      border-bottom: 1.5px solid var(--doc-border, #e2e8f0);
+      color: var(--doc-accent, #1a5fff);
+    }
+    .pmk-doc-h2 {
+      font-size: 1.34em;
+      margin-top: 0.35em;
+    }
+    .pmk-doc-h3 {
+      font-size: 1.12em;
+      margin-top: 0.25em;
+    }
+    .pmk-doc-p {
+      margin: 0 0 0.62em;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .pmk-doc-p.is-cont-part {
+      margin-bottom: 0;
+    }
+    .pmk-doc-list {
+      margin: 0 0 0.65em;
+      padding-inline-start: 1.5em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28em;
+    }
+    .pmk-doc-list.is-ul {
+      list-style: disc;
+    }
+    .pmk-doc-list.is-ol {
+      list-style: decimal;
+    }
+    .pmk-doc-list.is-task {
+      list-style: none;
+      padding-inline-start: 0.25em;
+    }
+    .pmk-doc-task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55em;
+    }
+    .pmk-doc-check {
+      display: inline-grid;
+      place-items: center;
+      width: 1.02em;
+      height: 1.02em;
+      margin-top: 0.26em;
+      border-radius: 3px;
+      border: 1.6px solid var(--doc-accent, #1a5fff);
+      font-size: 0.72em;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pmk-doc-check.is-checked {
+      background: var(--doc-accent, #1a5fff);
+      color: #ffffff;
+    }
+    .pmk-doc-quote {
+      margin: 0 0 0.7em;
+      padding: 0.58em 0.95em;
+      border-radius: 6px;
+      background: var(--doc-quote-bg, rgba(26, 95, 255, 0.06));
+      border: 1px solid var(--doc-border, #e2e8f0);
+      border-inline-start: 4px solid var(--doc-accent, #1a5fff);
+      font-style: normal;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .pmk-doc-quote-line {
+      min-height: 1.5em;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .pmk-doc-hr {
+      border: none;
+      border-top: 1.5px solid var(--doc-border, #e2e8f0);
+      margin: 0.7em 0;
+      width: 100%;
+    }
+    .pmk-doc-code-wrap {
+      margin: 0 0 0.75em;
+      border-radius: 8px;
+      background: var(--doc-code-bg, #0f172a);
+      color: var(--doc-code-fg, #e2e8f0);
+      border: 1px solid var(--doc-code-border, #1e293b);
+      overflow: hidden;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+    .pmk-doc-code-wrap.is-cont-part {
+      margin-bottom: 0.25em;
+    }
+    .pmk-doc-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px;
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      direction: ltr;
+    }
+    .pmk-doc-code-pre {
+      margin: 0;
+      padding: 9px 11px;
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 0.84em;
+      line-height: 1.52;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      direction: ltr;
+      unicode-bidi: isolate;
+      tab-size: 4;
+    }
+    .pmk-doc-code-pre.has-line-nums {
+      padding: 9px 0;
+    }
+    .pmk-doc-code-row {
+      display: flex;
+      align-items: stretch;
+      min-height: 1.52em;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .pmk-doc-code-gutter {
+      flex: 0 0 auto;
+      width: var(--code-gutter-w, 38px);
+      padding: 0 8px 0 6px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+      -webkit-user-select: none;
+      color: var(--doc-code-gutter-fg, rgba(148, 163, 184, 0.72));
+      border-right: 1px solid var(--doc-code-gutter-border, rgba(148, 163, 184, 0.22));
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    .pmk-doc-code-text {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 1.52em;
+      padding: 0 11px 0 10px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .pmk-doc-code-line {
+      min-height: 1.52em;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .pmk-tok-kw { color: #7dd3fc; font-weight: 700; }
+    .pmk-tok-str { color: #86efac; }
+    .pmk-tok-num { color: #fca5a5; }
+    .pmk-tok-cmt { color: #94a3b8; font-style: italic; }
+
+    .pmk-doc-inline-code {
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--doc-inline-code-bg, rgba(15, 23, 42, 0.08));
+      color: var(--doc-inline-code-fg, #0f172a);
+    }
+    .pmk-doc-link {
+      color: var(--doc-accent, #1a5fff);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .pmk-doc-table-wrap {
+      margin: 0 0 0.75em;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid var(--doc-border, #cbd5e1);
+    }
+    .pmk-doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+    }
+    .pmk-doc-table th,
+    .pmk-doc-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--doc-border, #e2e8f0);
+      border-inline-end: 1px solid var(--doc-border, #e2e8f0);
+      text-align: start;
+      overflow-wrap: anywhere;
+    }
+    .pmk-doc-table th:last-child,
+    .pmk-doc-table td:last-child {
+      border-inline-end: none;
+    }
+    .pmk-doc-table tr:last-child td {
+      border-bottom: none;
+    }
+    .pmk-doc-table th {
+      background: var(--doc-th-bg, rgba(26, 95, 255, 0.08));
+      font-weight: 800;
+    }
+
+    /* Hidden Offscreen Pagination Measurement Box */
+    .pmk-measure-stage {
+      position: absolute;
+      left: -99999px;
+      top: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Right Control Dock (376px) */
+    .pmk-dock {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .pmk-dock-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .pmk-dock-head-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 0;
+    }
+    .pmk-dock-toggle-btn {
+      display: none;
+    }
+    .pmk-dock-tabs {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 8px 12px 6px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .pmk-dock-tab {
+      min-height: 34px;
+      padding: 5px 8px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .pmk-dock-tab:hover {
+      color: var(--text-strong);
+    }
+    .pmk-dock-tab.is-active {
+      background: var(--bg-card);
+      border-color: var(--border-soft);
+      color: var(--c-primary-500);
+      box-shadow: var(--shadow-sm);
+    }
+    .pmk-dock-body {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pmk-tab-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pmk-section-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .pmk-section-box:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .pmk-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pmk-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    .pmk-val-readout {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-primary-500);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4 Instant Design Theme Cards */
+    .pmk-theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pmk-theme-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 8px 9px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-strong);
+      text-align: start;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+    }
+    .pmk-theme-card:hover {
+      border-color: var(--c-primary-400);
+    }
+    .pmk-theme-card.is-active {
+      border-color: var(--c-primary-500);
+      background: rgba(26, 95, 255, 0.08);
+      box-shadow: 0 0 0 2px rgba(26, 95, 255, 0.16);
+    }
+    .pmk-theme-swatch {
+      width: 100%;
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+      gap: 4px;
+    }
+    .pmk-theme-bar-a {
+      width: 45%;
+      height: 4px;
+      border-radius: 2px;
+    }
+    .pmk-theme-bar-b {
+      width: 28%;
+      height: 4px;
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+    .pmk-theme-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .pmk-select,
+    .pmk-input-wrap {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+    }
+    .pmk-select {
+      min-height: 36px;
+      padding: 6px 10px;
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .pmk-select:focus {
+      border-color: var(--c-primary-500);
+    }
+    .pmk-range {
+      width: 100%;
+      accent-color: var(--c-primary-500);
+      cursor: pointer;
+    }
+    .pmk-input-wrap {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      transition: border-color 140ms ease;
+    }
+    .pmk-input-wrap:focus-within {
+      border-color: var(--c-primary-500);
+    }
+    .pmk-input {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 34px;
+      padding: 5px 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .pmk-field-clear {
+      width: 30px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-faint);
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pmk-field-clear:hover {
+      color: var(--c-error-500);
+    }
+    .pmk-input-suffix {
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-inline-start: 1px solid var(--border-soft);
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Toggle Switch */
+    .pmk-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+    .pmk-switch-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .pmk-switch-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    .pmk-switch-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .pmk-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .pmk-switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .pmk-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background 150ms ease;
+    }
+    .pmk-switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+      transition: transform 150ms ease;
+    }
+    [dir="rtl"] .pmk-switch-track::after {
+      left: auto;
+      right: 3px;
+    }
+    .pmk-switch input:checked + .pmk-switch-track {
+      background: var(--c-primary-500);
+    }
+    .pmk-switch input:checked + .pmk-switch-track::after {
+      transform: translateX(18px);
+    }
+    [dir="rtl"] .pmk-switch input:checked + .pmk-switch-track::after {
+      transform: translateX(-18px);
+    }
+
+    /* Dock Footer */
+    .pmk-dock-footer {
+      flex-shrink: 0;
+      padding: 11px 13px 13px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pmk-progress-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+    .pmk-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-strong);
+      font-variant-numeric: tabular-nums;
+    }
+    .pmk-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      overflow: hidden;
+    }
+    .pmk-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--c-primary-500);
+      transition: width 150ms ease;
+    }
+    .pmk-btn-cta {
+      min-height: 44px;
+      width: 100%;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+    }
+
+    .pmk-sheet-head,
+    .pmk-mob-top-actions {
+      display: none;
+    }
+
+    /* Unified 94vh Full-Height Page Preview Modal */
+    .pmk-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(7, 11, 22, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .pmk-modal.is-open {
+      display: flex;
+    }
+    .pmk-modal-dialog {
+      width: min(1120px, 96vw);
+      height: 94vh;
+      max-height: 94vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pmk-modal-head {
+      height: 46px;
+      padding: 6px 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .pmk-modal-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 0;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pmk-modal-zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .pmk-modal-zoom-btn {
+      min-height: 30px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pmk-modal-zoom-fit {
+      min-width: 56px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pmk-modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: calc(94vh - 94px);
+      overflow: auto;
+      background: var(--bg-subtle);
+      display: flex;
+      padding: 12px;
+    }
+    .pmk-modal-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      flex-shrink: 0;
+      width: min(100%, calc((94vh - 118px) * var(--page-ar, 0.707)));
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: var(--page-ar, 0.707);
+      background: #ffffff;
+      border-radius: 4px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .pmk-modal-stage.is-detail-zoom {
+      max-width: none;
+      max-height: none;
+    }
+    .pmk-modal-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .pmk-modal-foot {
+      height: 48px;
+      padding: 6px 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+
+    /* Below-the-Fold Educational & SEO Guide (.pmk-guide-*) */
+    .pmk-guide-section {
+      width: 100%;
+      padding: 40px 16px 56px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-base);
+    }
+    .pmk-guide-wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .pmk-guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pmk-guide-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-primary-500);
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+    .pmk-guide-h2 {
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    .pmk-guide-lead {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 76ch;
+    }
+    .pmk-adv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .pmk-adv-item {
+      padding: 16px;
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pmk-adv-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(26, 95, 255, 0.12);
+      color: var(--c-primary-500);
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+    .pmk-adv-item h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 0;
+    }
+    .pmk-adv-item p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Animated 4-Step Workflow */
+    .pmk-anim-stage {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+    .pmk-anim-prog-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border-soft);
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .pmk-anim-prog-fill {
+      width: 25%;
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--c-primary-500) 0%, #3b82f6 72%, #10b981 100%);
+      transition: width 450ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [dir="rtl"] .pmk-anim-prog-fill {
+      background: linear-gradient(270deg, var(--c-primary-500) 0%, #3b82f6 72%, #10b981 100%);
+    }
+    .pmk-anim-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pmk-wf-card {
+      padding: 14px;
+      border-radius: var(--r-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease, background 300ms ease;
+    }
+    .pmk-wf-card.is-active {
+      border-color: var(--c-primary-500);
+      background: rgba(26, 95, 255, 0.04);
+      box-shadow: 0 10px 24px rgba(26, 95, 255, 0.14);
+      transform: translateY(-5px);
+    }
+    .pmk-wf-card.is-s4.is-active {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.18);
+    }
+    .pmk-wf-icon {
+      height: 86px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+      transition: transform 300ms ease, border-color 300ms ease, background 300ms ease;
+    }
+    .pmk-wf-card.is-active .pmk-wf-icon {
+      transform: scale(1.04);
+      border-color: rgba(26, 95, 255, 0.38);
+    }
+    .pmk-wf-card.is-s4.is-active .pmk-wf-icon {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .pmk-wf-icon svg {
+      width: 100%;
+      max-width: 120px;
+      height: 68px;
+      display: block;
+    }
+    .pmk-wf-card h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 0;
+    }
+    .pmk-wf-card p {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pmk-anim-prog-fill,
+      .pmk-wf-card, .pmk-wf-icon {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* Before & After Comparison */
+    .pmk-ba-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .pmk-ba-box {
+      padding: 20px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pmk-ba-box.is-before { border-color: rgba(245, 158, 11, 0.35); }
+    .pmk-ba-box.is-after { border-color: rgba(16, 185, 129, 0.35); }
+    .pmk-ba-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pmk-ba-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pmk-ba-box.is-before .pmk-ba-tag {
+      background: rgba(245, 158, 11, 0.14);
+      color: #b45309;
+    }
+    [data-theme="dark"] .pmk-ba-box.is-before .pmk-ba-tag { color: #fcd34d; }
+    .pmk-ba-box.is-after .pmk-ba-tag {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+    }
+    [data-theme="dark"] .pmk-ba-box.is-after .pmk-ba-tag { color: #6ee7b7; }
+    .pmk-ba-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--r-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px;
+    }
+    .pmk-ba-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 0;
+    }
+    .pmk-ba-box p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .pmk-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .pmk-step-card {
+      padding: 20px;
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pmk-step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--c-primary-500);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .pmk-step-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 0;
+    }
+    .pmk-step-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .pmk-faq-list { margin-top: 20px; }
+    .pmk-faq-list .faq-q {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pmk-faq-list .faq-q .chev { flex-shrink: 0; }
+    .pmk-faq-list .faq-a p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Sticky Mobile Quick Bar (<= 1024px) */
+    .pmk-mobile-bar { display: none; }
+
+    @media (max-width: 1200px) and (min-width: 1025px) {
+      .pmk-shell {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 336px;
+        gap: 10px;
+      }
+    }
+
+    @media (hover: none) and (pointer: coarse) and (min-width: 1025px) and (max-width: 1366px) {
+      body.pmk-page {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: visible;
+        overflow-x: clip;
+      }
+      .pmk-page-head { max-height: none; }
+      .pmk-main {
+        display: block !important;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 8px 12px 20px;
+      }
+      .pmk-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow: visible;
+        max-width: 100%;
+      }
+      .pmk-dock {
+        order: -1;
+        position: static;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+        overflow: visible;
+      }
+      .pmk-dock-body {
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .pmk-dock-body > * { flex-shrink: 0; }
+      .pmk-dock-footer { position: static; flex: none !important; }
+      .pmk-editor-pane {
+        height: auto !important;
+        min-height: 320px;
+        max-height: 540px !important;
+        overflow: hidden !important;
+      }
+      .pmk-textarea {
+        min-height: 260px;
+      }
+      .pmk-preview-pane {
+        height: auto !important;
+        min-height: 340px;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .pmk-preview-scroll {
+        min-height: 320px;
+        max-height: 65dvh;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      body.pmk-page {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: visible;
+        overflow-x: clip;
+        padding-bottom: calc(74px + var(--ads-bottom-offset, 0px));
+      }
+      body.pmk-page .scroll-top {
+        bottom: calc(76px + var(--ads-bottom-offset, 0px));
+      }
+      .pmk-page-head {
+        position: relative;
+        z-index: 35;
+        max-height: none;
+        padding: 10px 12px 6px;
+      }
+      .pmk-head-guide-link {
+        min-height: 34px;
+        padding: 4px 10px;
+      }
+      .pmk-head-sub {
+        font-size: 12px;
+        gap: 4px 10px;
+      }
+      .pmk-mob-view-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        width: 100%;
+        padding: 4px 10px 6px;
+      }
+      .pmk-main {
+        display: block !important;
+        flex: none !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 6px 10px 18px;
+      }
+      .pmk-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow: visible;
+      }
+      .pmk-dock {
+        order: -1;
+        position: static;
+        height: auto !important;
+        min-height: 0 !important;
+        flex: 0 0 auto !important;
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--r-md);
+        box-shadow: var(--shadow-sm);
+        overflow: visible;
+      }
+      .pmk-dock-head {
+        padding: 8px 10px;
+        border-radius: var(--r-md) var(--r-md) 0 0;
+      }
+      .pmk-dock-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        padding: 4px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-card);
+        color: var(--text-strong);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pmk-mob-top-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 6px 8px 8px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .pmk-mob-top-actions .pmk-btn {
+        min-height: 36px;
+        font-size: 12.5px;
+        width: 100%;
+      }
+      .pmk-dock-tabs,
+      .pmk-dock-body,
+      .pmk-dock-footer {
+        display: none;
+      }
+      .pmk-dock.is-sheet-open .pmk-dock-tabs {
+        display: grid !important;
+      }
+      .pmk-dock.is-sheet-open .pmk-dock-body {
+        display: flex !important;
+        flex-direction: column;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 12px;
+        gap: 10px;
+        background: var(--bg-card);
+      }
+      .pmk-dock.is-sheet-open .pmk-dock-footer {
+        display: flex !important;
+        flex: none !important;
+        padding: 10px 12px 12px;
+        border-radius: 0 0 var(--r-md) var(--r-md);
+      }
+      .pmk-sheet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-soft);
+        flex-shrink: 0;
+      }
+      .pmk-sheet-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-strong);
+        margin: 0;
+      }
+      .pmk-sheet-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-subtle);
+        color: var(--text-strong);
+        font-size: 20px;
+        line-height: 1;
+        display: inline-grid;
+        place-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .pmk-editor-pane {
+        display: flex !important;
+        flex-direction: column;
+        height: 62dvh !important;
+        min-height: 400px;
+        max-height: 540px !important;
+        overflow: hidden !important;
+      }
+      .pmk-preview-pane {
+        height: auto !important;
+        min-height: 430px;
+        overflow: visible !important;
+      }
+      .pmk-editor-drop {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .pmk-shell.is-mob-preview .pmk-editor-pane {
+        display: none !important;
+      }
+      .pmk-shell:not(.is-mob-preview) .pmk-preview-pane {
+        display: none !important;
+      }
+      .pmk-textarea {
+        flex: 1 1 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        box-sizing: border-box;
+      }
+      .pmk-preview-scroll {
+        min-height: 420px;
+        max-height: 70vh;
+      }
+      .pmk-shortcuts-text {
+        display: none;
+      }
+      .pmk-guide-section {
+        padding: 28px 12px 38px;
+      }
+      .pmk-guide-wrap {
+        gap: 24px;
+      }
+      .pmk-guide-card {
+        padding: 18px;
+      }
+      .pmk-adv-grid,
+      .pmk-anim-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pmk-ba-grid,
+      .pmk-steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .pmk-mobile-bar {
+        position: fixed;
+        bottom: var(--ads-bottom-offset, 0px);
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr auto 1.25fr;
+        gap: 8px;
+        padding: 8px 10px;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-soft);
+        box-shadow: 0 -4px 16px rgba(13, 20, 41, 0.08);
+      }
+      .pmk-mobile-bar .pmk-btn {
+        min-height: 44px;
+        width: 100%;
+      }
+    }
+    @media (max-width: 560px) {
+      .pmk-adv-grid,
+      .pmk-anim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .pmk-dock {
+        max-height: none;
+      }
+      .pmk-dock-body > * {
+        flex-shrink: 0;
+      }
+      .pmk-dock.is-sheet-open .pmk-dock-body {
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 70dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+      }
+      .pmk-input-wrap {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .pmk-input-wrap .pmk-input {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      .pmk-input-suffix {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body class="pmk-page">
+  <header class="pmk-page-head">
+    <h1 data-i18n="pdf_md_t">Markdown, Notes &amp; Code to PDF</h1>
+    <div class="pmk-head-sub">
+      <nav class="pmk-head-crumb" aria-label="Breadcrumb">
+        <a href="../../index.html" data-i18n="bc_home">Home</a><span class="sep">/</span>
+        <a href="../../index.html#categories" data-i18n="nav_tools">Tools</a><span class="sep">/</span>
+        <a href="../categories/pdf-utils.html" data-i18n="cat_pdf_t">PDF &amp; Documents</a><span class="sep">/</span>
+        <span data-i18n="pdf_md_t">Markdown, Notes &amp; Code to PDF</span>
+      </nav>
+      <span class="pmk-head-dot" aria-hidden="true">·</span>
+      <a href="#toolGuideSection" class="pmk-head-guide-link" id="pmkHeadGuideLink" data-i18n="pdf_guide_jump_btn">How it Works &amp; FAQ ↓</a>
+    </div>
+  </header>
+
+  <div class="pmk-mob-view-bar" id="pmkMobViewBar" role="tablist" aria-label="Mobile workspace view">
+    <button type="button" class="pmk-seg-btn is-active" id="btnPmkMobViewEditor" data-mob-view="editor" role="tab" aria-selected="true" data-i18n="pmk_view_editor">Editor</button>
+    <button type="button" class="pmk-seg-btn" id="btnPmkMobViewPreview" data-mob-view="preview" role="tab" aria-selected="false" data-i18n="pmk_view_preview">PDF Preview</button>
+  </div>
+
+  <main class="pmk-main">
+    <input type="file" id="pmkFileInput" accept=".md,.markdown,.txt,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.html,.htm,.css,.scss,.json,.csv,.xml,.sql,.sh,.java,.cpp,.c,.h,.hpp,.yml,.yaml,.log,text/plain,text/markdown,application/json,text/csv" hidden>
+
+    <div class="pmk-shell" id="pmkShell">
+      <!-- Left Column: Smart Markdown, Notes & Code Editor -->
+      <section class="pmk-editor-pane" aria-label="Markdown, Notes and Code Editor">
+        <div class="pmk-pane-topbar">
+          <div class="pmk-topbar-group">
+            <button type="button" class="pmk-btn pmk-btn-primary" id="btnPmkImport">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span data-i18n="pmk_import_btn">Import Text / .md File</span>
+            </button>
+            <button type="button" class="pmk-btn" id="btnPmkSample" data-i18n="pmk_sample_btn">Sample Template</button>
+          </div>
+          <div class="pmk-topbar-group">
+            <button type="button" class="pmk-btn pmk-btn-sm" id="btnPmkUndo" disabled data-i18n-title="pdf_ms_undo_t" title="Undo (Ctrl+Z)" data-i18n="tc_undo">Undo</button>
+            <button type="button" class="pmk-btn pmk-btn-sm" id="btnPmkRedo" disabled data-i18n-title="pdf_ms_redo_t" title="Redo (Ctrl+Y)" data-i18n="ms_redo">Redo</button>
+            <button type="button" class="pmk-btn pmk-btn-sm pmd-btn-danger pmk-btn-danger" id="btnPmkClear" data-i18n="pmk_clear_btn">Clear</button>
+          </div>
+        </div>
+
+        <!-- 1-Click Formatting Toolbar -->
+        <div class="pmk-fmt-bar" id="pmkFmtBar" role="toolbar" aria-label="Text formatting buttons">
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="bold" data-i18n-title="pmk_fmt_bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="italic" data-i18n-title="pmk_fmt_italic" title="Italic (Ctrl+I)"><em>I</em></button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="strike" data-i18n-title="pmk_fmt_strike" title="Strikethrough"><s>S</s></button>
+          <span class="pmk-fmt-sep" aria-hidden="true"></span>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="h1" data-i18n-title="pmk_fmt_h1" title="Heading 1">H1</button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="h2" data-i18n-title="pmk_fmt_h2" title="Heading 2">H2</button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="h3" data-i18n-title="pmk_fmt_h3" title="Heading 3">H3</button>
+          <span class="pmk-fmt-sep" aria-hidden="true"></span>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="ul" data-i18n-title="pmk_fmt_ul" title="Bullet List" data-i18n="pmk_btn_ul">• List</button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="ol" data-i18n-title="pmk_fmt_ol" title="Numbered List" data-i18n="pmk_btn_ol">1. List</button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="task" data-i18n-title="pmk_fmt_task" title="Checklist" data-i18n="pmk_btn_task">☑ Task</button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="quote" data-i18n-title="pmk_fmt_quote" title="Blockquote" data-i18n="pmk_btn_quote">❝ Quote</button>
+          <span class="pmk-fmt-sep" aria-hidden="true"></span>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="table" data-i18n-title="pmk_fmt_table" title="Insert Table" data-i18n="pmk_btn_table">Table</button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="code" data-i18n-title="pmk_fmt_code" title="Code Block" data-i18n="pmk_btn_code">&lt;/&gt; Code</button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="hr" data-i18n-title="pmk_fmt_hr" title="Divider Line" data-i18n="pmk_btn_hr">― Divider</button>
+          <button type="button" class="pmk-fmt-btn" data-pmk-fmt="pagebreak" data-i18n-title="pmk_fmt_break" title="Manual Page Break" data-i18n="pmk_btn_break">New Page</button>
+        </div>
+
+        <div class="pmk-editor-drop" id="pmkEditorDrop">
+          <textarea id="pmkTextarea" class="pmk-textarea" spellcheck="true" dir="auto" data-i18n-ph="pmk_editor_ph" placeholder="Type or paste Markdown, study notes, or source code here — or drop any .md, .txt, .js, .py, .json, or .csv file..." aria-label="Markdown, notes and code input"></textarea>
+        </div>
+
+        <div class="pmk-editor-status">
+          <div class="pmk-status-items">
+            <span id="pmkStatWords">0 words</span>
+            <span class="pmk-status-dot" aria-hidden="true">·</span>
+            <span id="pmkStatChars">0 characters</span>
+            <span class="pmk-status-dot" aria-hidden="true">·</span>
+            <span id="pmkStatPages">1 PDF page</span>
+          </div>
+          <span class="pmk-shortcuts-text" data-i18n="pmk_shortcuts">Ctrl+B Bold · Ctrl+I Italic · Ctrl+Z Undo · Ctrl+S Save PDF</span>
+        </div>
+      </section>
+
+      <!-- Center Column: Live Paginated PDF Preview -->
+      <section class="pmk-preview-pane" aria-label="Live Paginated PDF Preview">
+        <div class="pmk-pane-topbar">
+          <div class="pmk-topbar-group">
+            <h2 class="pmk-preview-title" data-i18n="pmk_preview_title">Live PDF Preview</h2>
+            <span class="pmk-meta-stats" id="pmkPreviewCount">1 / 1</span>
+          </div>
+          <div class="pmk-topbar-group">
+            <div class="pmk-segmented" id="pmkPreviewZoom" role="group" aria-label="Preview scale">
+              <button type="button" class="pmk-seg-btn" data-pzoom="0.75">75%</button>
+              <button type="button" class="pmk-seg-btn is-active" data-pzoom="1">100%</button>
+              <button type="button" class="pmk-seg-btn" data-pzoom="1.25">125%</button>
+            </div>
+            <button type="button" class="pmk-btn pmk-btn-sm" id="btnPmkOpenModal" data-i18n-title="pdf_ms_preview_page" data-i18n-aria-label="pdf_ms_preview_page" title="Zoom preview" aria-label="Zoom preview">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pmk-preview-scroll" id="pmkPreviewScroll">
+          <div class="pmk-pages-host" id="pmkPagesHost"></div>
+        </div>
+        <div class="pmk-measure-stage" id="pmkMeasureStage" aria-hidden="true"></div>
+      </section>
+
+      <!-- Right Column: 376px Control Dock (2 Tabs) -->
+      <aside class="pmk-dock" id="pmkDock" aria-label="Markdown to PDF Settings">
+        <div class="pmk-dock-head">
+          <h2 class="pmk-dock-head-title" data-i18n="pmk_dock_title">PDF Style &amp; Export</h2>
+          <button type="button" class="pmk-dock-toggle-btn" id="btnPmkDockToggle" aria-expanded="false" data-i18n="pmk_dock_title">PDF Style &amp; Export</button>
+        </div>
+
+        <div class="pmk-mob-top-actions" aria-label="Mobile top quick actions">
+          <button type="button" class="pmk-btn pmk-btn-primary" id="btnPmkTopMobDownload">
+            <span data-i18n="pmk_export_cta">Convert &amp; Download PDF</span>
+          </button>
+        </div>
+
+        <div class="pmk-dock-tabs" role="tablist" aria-label="Control tabs">
+          <button type="button" class="pmk-dock-tab is-active" id="btnPmkTabStyle" data-pmk-tab="style" role="tab" aria-selected="true" data-i18n="pmk_tab_style">Style &amp; Typography</button>
+          <button type="button" class="pmk-dock-tab" id="btnPmkTabPage" data-pmk-tab="page" role="tab" aria-selected="false" data-i18n="pmk_tab_page">Page &amp; Export</button>
+        </div>
+
+        <div class="pmk-dock-body" id="pmkDockBody">
+          <div class="pmk-sheet-head">
+            <span class="pmk-sheet-title" data-i18n="pmk_dock_title">PDF Style &amp; Export</span>
+            <button type="button" class="pmk-sheet-close" id="btnPmkSheetClose" aria-label="Close panel" title="Close panel">×</button>
+          </div>
+
+          <!-- Tab 1: Style & Typography -->
+          <div class="pmk-tab-pane" id="pmkPaneStyle">
+            <div class="pmk-section-box">
+              <span class="pmk-label" data-i18n="pmk_theme_title">Instant Design Theme</span>
+              <div class="pmk-theme-grid" id="pmkThemeGrid">
+                <button type="button" class="pmk-theme-card is-active" data-theme-id="classic">
+                  <span class="pmk-theme-swatch" style="background:#ffffff">
+                    <span class="pmk-theme-bar-a" style="background:#1a5fff"></span>
+                    <span class="pmk-theme-bar-b" style="background:#334155"></span>
+                  </span>
+                  <span class="pmk-theme-name" data-i18n="pmk_theme_classic">Classic White Print</span>
+                </button>
+                <button type="button" class="pmk-theme-card" data-theme-id="academic">
+                  <span class="pmk-theme-swatch" style="background:#f8fafc">
+                    <span class="pmk-theme-bar-a" style="background:#0f3460"></span>
+                    <span class="pmk-theme-bar-b" style="background:#475569"></span>
+                  </span>
+                  <span class="pmk-theme-name" data-i18n="pmk_theme_academic">Academic &amp; Report</span>
+                </button>
+                <button type="button" class="pmk-theme-card" data-theme-id="warm">
+                  <span class="pmk-theme-swatch" style="background:#fbf6ec">
+                    <span class="pmk-theme-bar-a" style="background:#9a3412"></span>
+                    <span class="pmk-theme-bar-b" style="background:#57534e"></span>
+                  </span>
+                  <span class="pmk-theme-name" data-i18n="pmk_theme_warm">Warm Study Note</span>
+                </button>
+                <button type="button" class="pmk-theme-card" data-theme-id="darkcode">
+                  <span class="pmk-theme-swatch" style="background:#0f172a">
+                    <span class="pmk-theme-bar-a" style="background:#38bdf8"></span>
+                    <span class="pmk-theme-bar-b" style="background:#cbd5e1"></span>
+                  </span>
+                  <span class="pmk-theme-name" data-i18n="pmk_theme_dark">Dark Code Theme</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pmk-section-box">
+              <span class="pmk-label" data-i18n="pmk_dir_title">Text Direction</span>
+              <div class="pmk-segmented" id="pmkDirSwitch" role="group" aria-label="Text direction">
+                <button type="button" class="pmk-seg-btn is-active" data-dir="auto">
+                  <svg width="16" height="16" viewBox="0 0 24 24" dir="ltr" aria-hidden="true">
+                    <polygon points="1.2,12 5.4,8.4 5.4,15.6" fill="var(--c-primary-500, #1a5fff)"/>
+                    <path d="M16.7 4.5H11.1a4 4 0 0 0 0 8h.9v7h1.9V6.3h1.2V19.5h1.8V4.5z" fill="currentColor"/>
+                    <polygon points="22.8,12 18.6,8.4 18.6,15.6" fill="var(--c-primary-500, #1a5fff)"/>
+                  </svg>
+                  <span data-i18n="pmk_dir_auto">Auto</span>
+                </button>
+                <button type="button" class="pmk-seg-btn" data-dir="rtl">
+                  <svg width="16" height="16" viewBox="0 0 24 24" dir="ltr" aria-hidden="true">
+                    <path d="M13.3 4.2H7.1a4.2 4.2 0 0 0 0 8.4h1v7.2h1.9V6.1h1.3v13.7h2V4.2z" fill="currentColor"/>
+                    <polygon points="16.6,12 21.8,7.8 21.8,16.2" fill="var(--c-primary-500, #1a5fff)"/>
+                  </svg>
+                  <span data-i18n="pmk_dir_rtl">Arabic (RTL)</span>
+                </button>
+                <button type="button" class="pmk-seg-btn" data-dir="ltr">
+                  <svg width="16" height="16" viewBox="0 0 24 24" dir="ltr" aria-hidden="true">
+                    <polygon points="7.4,12 2.2,7.8 2.2,16.2" fill="var(--c-primary-500, #1a5fff)"/>
+                    <path d="M20.5 4.2H14.3a4.2 4.2 0 0 0 0 8.4h1v7.2h1.9V6.1h1.3v13.7h2V4.2z" fill="currentColor"/>
+                  </svg>
+                  <span data-i18n="pmk_dir_ltr">English (LTR)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pmk-section-box">
+              <label class="pmk-label" for="selPmkFont" data-i18n="pmk_font_title">Font Family (24 AR / EN Fonts)</label>
+              <select id="selPmkFont" class="pmk-select"></select>
+            </div>
+
+            <div class="pmk-section-box">
+              <div class="pmk-section-head">
+                <label class="pmk-label" for="rngPmkFontSize" data-i18n="pmk_fontsize_title">Base Font Size</label>
+                <span class="pmk-val-readout" id="valPmkFontSize" dir="ltr">15px</span>
+              </div>
+              <input type="range" id="rngPmkFontSize" class="pmk-range" min="12" max="20" step="1" value="15">
+            </div>
+
+            <div class="pmk-section-box">
+              <span class="pmk-label" data-i18n="pmk_spacing_title">Line Spacing</span>
+              <div class="pmk-segmented" id="pmkSpacingSwitch" role="group" aria-label="Line spacing">
+                <button type="button" class="pmk-seg-btn" data-spacing="compact" data-i18n="pmk_spacing_compact">Compact</button>
+                <button type="button" class="pmk-seg-btn is-active" data-spacing="normal" data-i18n="pmk_spacing_normal">Normal</button>
+                <button type="button" class="pmk-seg-btn" data-spacing="relaxed" data-i18n="pmk_spacing_relaxed">Relaxed</button>
+              </div>
+            </div>
+
+            <div class="pmk-section-box">
+              <label class="pmk-switch-row" for="chkPmkCodeLines">
+                <span class="pmk-switch-text">
+                  <span class="pmk-switch-label" data-i18n="pmk_code_lines_t">Show Code Line Numbers</span>
+                  <span class="pmk-switch-hint" data-i18n="pmk_code_lines_d">Display sequential 1, 2, 3... line numbers alongside code blocks</span>
+                </span>
+                <span class="pmk-switch">
+                  <input type="checkbox" id="chkPmkCodeLines" checked>
+                  <span class="pmk-switch-track"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tab 2: Page & Export -->
+          <div class="pmk-tab-pane hide" id="pmkPanePage">
+            <div class="pmk-section-box">
+              <span class="pmk-label" data-i18n="pmk_paper_title">Paper Size</span>
+              <div class="pmk-segmented" id="pmkPaperSwitch" role="group" aria-label="Paper size">
+                <button type="button" class="pmk-seg-btn is-active" data-paper="a4" data-i18n="pmk_paper_a4">A4 (210×297 mm)</button>
+                <button type="button" class="pmk-seg-btn" data-paper="letter" data-i18n="pmk_paper_letter">US Letter</button>
+              </div>
+            </div>
+
+            <div class="pmk-section-box">
+              <span class="pmk-label" data-i18n="pmk_orient_title">Orientation</span>
+              <div class="pmk-segmented" id="pmkOrientSwitch" role="group" aria-label="Page orientation">
+                <button type="button" class="pmk-seg-btn is-active" data-orient="portrait" data-i18n="pmk_orient_portrait">Portrait</button>
+                <button type="button" class="pmk-seg-btn" data-orient="landscape" data-i18n="pmk_orient_landscape">Landscape</button>
+              </div>
+            </div>
+
+            <div class="pmk-section-box">
+              <span class="pmk-label" data-i18n="pmk_margins_title">Page Margins</span>
+              <div class="pmk-segmented" id="pmkMarginSwitch" role="group" aria-label="Page margins">
+                <button type="button" class="pmk-seg-btn" data-margin="narrow" data-i18n="pmk_margin_narrow">Narrow 12mm</button>
+                <button type="button" class="pmk-seg-btn is-active" data-margin="medium" data-i18n="pmk_margin_medium">Medium 20mm</button>
+                <button type="button" class="pmk-seg-btn" data-margin="wide" data-i18n="pmk_margin_wide">Wide 28mm</button>
+              </div>
+            </div>
+
+            <div class="pmk-section-box">
+              <label class="pmk-label" for="inpPmkHeader" data-i18n="pmk_header_title">Optional Header Text</label>
+              <div class="pmk-input-wrap">
+                <input type="text" class="pmk-input" id="inpPmkHeader" maxlength="120" autocomplete="off" data-i18n-ph="pmk_header_ph" placeholder="e.g. Study Summary — Term 2">
+                <button type="button" class="pmk-field-clear" id="btnPmkClearHeader" aria-label="Clear">×</button>
+              </div>
+            </div>
+
+            <div class="pmk-section-box">
+              <label class="pmk-switch-row" for="chkPmkPageNums">
+                <span class="pmk-switch-text">
+                  <span class="pmk-switch-label" data-i18n="pmk_pagenums_t">Automatic Page Numbers</span>
+                  <span class="pmk-switch-hint" data-i18n="pmk_pagenums_d">Adds clean page numbers (e.g. 1 / 4) to the bottom footer of every sheet.</span>
+                </span>
+                <span class="pmk-switch">
+                  <input type="checkbox" id="chkPmkPageNums" checked>
+                  <span class="pmk-switch-track"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Footer -->
+        <div class="pmk-dock-footer">
+          <div>
+            <label class="pmk-label" for="inpPmkOutName" data-i18n="pdf_ms_out_filename" style="display:block;margin-bottom:5px;">Output Filename</label>
+            <div class="pmk-input-wrap">
+              <input type="text" class="pmk-input" id="inpPmkOutName" value="markdown-document" maxlength="80" autocomplete="off">
+              <span class="pmk-input-suffix" dir="ltr">.pdf</span>
+            </div>
+          </div>
+
+          <div class="pmk-progress-box hide" id="pmkProgressBox">
+            <div class="pmk-progress-head">
+              <span id="pmkProgressText">Exporting page 1 / 1...</span>
+              <button type="button" class="pmk-btn pmk-btn-sm pmk-btn-danger" id="btnPmkCancel" data-i18n="pdf_ic_cancel">Cancel</button>
+            </div>
+            <div class="pmk-progress-track">
+              <div class="pmk-progress-fill" id="pmkProgressFill"></div>
+            </div>
+          </div>
+
+          <button type="button" class="pmk-btn pmk-btn-primary pmk-btn-cta" id="btnPmkDownload">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n="pmk_export_cta">Convert &amp; Download PDF</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Below-the-Fold Educational & SEO Guide -->
+  <section id="toolGuideSection" class="pmk-guide-section" aria-labelledby="pmkGuideTitle">
+    <div class="pmk-guide-wrap">
+      <!-- Card 1: Overview & Key Advantages -->
+      <article class="pmk-guide-card">
+        <span class="pmk-guide-eyebrow" data-i18n="pdf_guide_eyebrow">100% Private Browser Processing</span>
+        <h2 class="pmk-guide-h2" id="pmkGuideTitle" data-i18n="pmk_guide_title">Turn Notes, Markdown &amp; Code Into Print-Ready PDFs</h2>
+        <p class="pmk-guide-lead" data-i18n="pmk_guide_overview">Type freely, paste lecture notes, or drop source code files directly into your browser without worrying about tricky formatting rules. Preview every A4 or US Letter page live with your favorite Arabic or English font, switch visual themes in one click, and download a crisp PDF with zero uploads.</p>
+
+        <div class="pmk-adv-grid">
+          <div class="pmk-adv-item">
+            <div class="pmk-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 data-i18n="pmk_adv1_t">Zero Server Uploads</h3>
+            <p data-i18n="pmk_adv1_d">Your private study notes, meeting minutes, research drafts, and code never leave your device.</p>
+          </div>
+          <div class="pmk-adv-item">
+            <div class="pmk-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>
+            </div>
+            <h3 data-i18n="pmk_adv2_t">One-Click Formatting</h3>
+            <p data-i18n="pmk_adv2_d">No need to memorize Markdown codes—use clear toolbar buttons for bold text, headings, checklists, tables, and page breaks.</p>
+          </div>
+          <div class="pmk-adv-item">
+            <div class="pmk-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            </div>
+            <h3 data-i18n="pmk_adv3_t">Smart Bilingual RTL &amp; LTR</h3>
+            <p data-i18n="pmk_adv3_d">Mix Arabic and English seamlessly with 24 sharp fonts and automatic paragraph direction detection.</p>
+          </div>
+          <div class="pmk-adv-item">
+            <div class="pmk-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+            </div>
+            <h3 data-i18n="pmk_adv4_t">4 Instant Print Themes</h3>
+            <p data-i18n="pmk_adv4_d">Switch between Classic White Print, Academic &amp; Report, Warm Study Note, and Dark Code Theme on live A4 or Letter pages.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Animated 4-Step Visual Workflow -->
+      <article class="pmk-guide-card">
+        <span class="pmk-guide-eyebrow" data-i18n="pdf_guide_anim_eyebrow">How It Works Step-by-Step</span>
+        <h2 class="pmk-guide-h2" data-i18n="pmk_anim_title">How In-Browser Notes &amp; Markdown Conversion Works</h2>
+        <p class="pmk-guide-lead" data-i18n="pmk_anim_sub">Go from raw notes, checklists, or code snippets to paginated, share-ready PDF sheets in seconds.</p>
+
+        <div class="pmk-anim-stage">
+          <div class="pmk-anim-prog-track" aria-hidden="true">
+            <div class="pmk-anim-prog-fill" style="width: 25%"></div>
+          </div>
+
+          <div class="pmk-anim-grid">
+            <div class="pmk-wf-card is-s1 is-active">
+              <div class="pmk-wf-icon" aria-hidden="true">
+                <svg viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="20" y="10" width="80" height="52" rx="6" fill="var(--bg-card)" stroke="var(--c-primary-400)" stroke-width="2"/>
+                  <path d="M32 25h36M32 36h56M32 47h44" stroke="var(--c-primary-500)" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="pmk_anim_s1_t">1. Write or Drop Files</h3>
+              <p data-i18n="pmk_anim_s1_d">Type your notes or drop .md, .txt, .js, .py, or .csv files straight into the editor.</p>
+            </div>
+
+            <div class="pmk-wf-card is-s2">
+              <div class="pmk-wf-icon" aria-hidden="true">
+                <svg viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="18" y="12" width="84" height="18" rx="4" fill="var(--bg-card)" stroke="var(--c-primary-500)" stroke-width="1.8"/>
+                  <circle cx="32" cy="21" r="3.5" fill="var(--c-primary-500)"/>
+                  <circle cx="46" cy="21" r="3.5" fill="var(--c-primary-400)"/>
+                  <rect x="24" y="38" width="72" height="22" rx="4" fill="var(--bg-card)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3 data-i18n="pmk_anim_s2_t">2. Format With One Click</h3>
+              <p data-i18n="pmk_anim_s2_d">Add headings, checklists, tables, code blocks, or clean manual page breaks effortlessly.</p>
+            </div>
+
+            <div class="pmk-wf-card is-s3">
+              <div class="pmk-wf-icon" aria-hidden="true">
+                <svg viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="26" y="10" width="32" height="44" rx="4" fill="var(--bg-card)" stroke="var(--c-primary-500)" stroke-width="1.8"/>
+                  <rect x="64" y="16" width="32" height="44" rx="4" fill="#fbf6ec" stroke="#b45309" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <h3 data-i18n="pmk_anim_s3_t">3. Pick Theme &amp; Layout</h3>
+              <p data-i18n="pmk_anim_s3_d">Select a visual theme, font, RTL/LTR direction, paper size, margins, and page numbers.</p>
+            </div>
+
+            <div class="pmk-wf-card is-s4">
+              <div class="pmk-wf-icon" aria-hidden="true">
+                <svg viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="32" y="11" width="44" height="52" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2"/>
+                  <path d="M54 25v19M46 37l8 8 8-8" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="86" cy="18" r="11" fill="#10b981"/>
+                  <path d="M81 18l3.5 3.5 6.5-7" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="pmk_anim_s4_t">4. Export Sharp PDF</h3>
+              <p data-i18n="pmk_anim_s4_d">Download high-resolution paginated A4 or US Letter PDF sheets ready for sharing or printing.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Before & After Visual Comparison -->
+      <article class="pmk-guide-card">
+        <span class="pmk-guide-eyebrow" data-i18n="pdf_guide_ba_eyebrow">Visual Output Comparison</span>
+        <h2 class="pmk-guide-h2" data-i18n="pmk_ba_title">Plain Raw Text &amp; Symbols vs. Styled Paginated PDF</h2>
+        <p class="pmk-guide-lead" data-i18n="pmk_ba_sub">Turn cluttered plain text, Markdown notes, and code snippets into structured, easy-to-read PDF pages with zero manual page layout work.</p>
+
+        <div class="pmk-ba-grid">
+          <div class="pmk-ba-box is-before">
+            <div class="pmk-ba-head">
+              <span class="pmk-ba-tag" data-i18n="pdf_guide_before_lbl">Before</span>
+            </div>
+            <svg class="pmk-ba-svg" viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before: unstyled plain Markdown and code text">
+              <rect x="64" y="16" width="292" height="118" rx="8" fill="var(--bg-subtle)" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M88 40h188M88 60h236M88 80h162M88 100h214M88 118h140" stroke="var(--text-faint)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+            </svg>
+            <h3 data-i18n="pmk_ba_before_t">Plain Symbols &amp; Unbroken Text</h3>
+            <p data-i18n="pmk_ba_before_d">Raw .txt and .md notes show asterisks, hash marks, unstyled code lines, and mixed text directions without clear page boundaries.</p>
+          </div>
+
+          <div class="pmk-ba-box is-after">
+            <div class="pmk-ba-head">
+              <span class="pmk-ba-tag" data-i18n="pdf_guide_after_lbl">After</span>
+            </div>
+            <svg class="pmk-ba-svg" viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="After: formatted A4 PDF pages with headings, tables, and code styling">
+              <rect x="76" y="16" width="124" height="118" rx="6" fill="var(--bg-card)" stroke="#10b981" stroke-width="2"/>
+              <path d="M92 34h72" stroke="var(--c-primary-500)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M92 52h92M92 66h80" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="92" y="80" width="92" height="32" rx="4" fill="#0f172a"/>
+              <rect x="220" y="16" width="124" height="118" rx="6" fill="var(--bg-card)" stroke="#10b981" stroke-width="2"/>
+              <rect x="236" y="32" width="92" height="44" rx="4" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <path d="M236 48h92M282 32v44" stroke="var(--border-strong)" stroke-width="1.4"/>
+              <circle cx="318" cy="108" r="14" fill="#10b981"/>
+              <path d="M312 108l4 4 8-8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 data-i18n="pmk_ba_after_t">Clean Paginated PDF Sheets</h3>
+            <p data-i18n="pmk_ba_after_d">Headings, shaded tables, color-highlighted code blocks, neat checklists, and bilingual paragraphs flow onto crisp numbered pages.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: How It Works in 3 Simple Steps -->
+      <article class="pmk-guide-card">
+        <span class="pmk-guide-eyebrow" data-i18n="pdf_guide_steps_eyebrow">Quick Start Guide</span>
+        <h2 class="pmk-guide-h2" data-i18n="pmk_steps_title">How It Works in 3 Simple Steps</h2>
+        <div class="pmk-steps-grid">
+          <div class="pmk-step-card">
+            <span class="pmk-step-num">01</span>
+            <h3 data-i18n="pmk_step1_t">Write, Paste, or Import</h3>
+            <p data-i18n="pmk_step1_d">Type your notes in the left editor or drop any .md, .txt, or code file and shape sections with 1-click toolbar buttons.</p>
+          </div>
+          <div class="pmk-step-card">
+            <span class="pmk-step-num">02</span>
+            <h3 data-i18n="pmk_step2_t">Customize Theme &amp; Page Setup</h3>
+            <p data-i18n="pmk_step2_d">Choose from 4 visual themes, 24 Arabic and English fonts, Auto RTL/LTR direction, A4 or US Letter size, and margins.</p>
+          </div>
+          <div class="pmk-step-card">
+            <span class="pmk-step-num">03</span>
+            <h3 data-i18n="pmk_step3_t">Convert &amp; Download PDF</h3>
+            <p data-i18n="pmk_step3_d">Inspect the live paginated preview on screen, then click Convert &amp; Download PDF to save your document immediately.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: 10-Question FAQ Accordion -->
+      <article class="pmk-guide-card">
+        <span class="pmk-guide-eyebrow" data-i18n="pdf_guide_faq_eyebrow">Frequently Asked Questions</span>
+        <h2 class="pmk-guide-h2" data-i18n="pmk_faq_title">Everything About Markdown &amp; Notes to PDF</h2>
+        <p class="pmk-guide-lead" data-i18n="pmk_faq_sub">Helpful answers about toolbar buttons, Arabic/English alignment, themes, page breaks, file imports, and local privacy.</p>
+
+        <div class="pmk-faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq1">Are my notes, files, or code ever sent to a server?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa1">Never. Everything you type, paste, or import stays completely inside your own browser tab. Your private notes, assignments, and source files never leave your phone or computer.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq2">Do I need to memorize Markdown symbols to format my PDF?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa2">No. You can highlight any words and tap the top formatting buttons for Bold, Headings, Lists, Checklists, Tables, Quotes, or Code Blocks—or just type plain notes and convert them straight to PDF.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq3">Does this support both Arabic and English writing cleanly?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa3">Yes. Choose Auto direction to automatically align Arabic paragraphs from right to left and English paragraphs from left to right inside the exact same document, or pick Arabic (RTL) or English (LTR) for the whole PDF.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq4">Can I import existing text, Markdown, or code files directly?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa4">Yes. Click Import File or drop .md, .txt, .js, .ts, .py, .html, .css, .json, .csv, .xml, or .log files up to 5 MB right onto the editor to load them immediately.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq5">How can I force a specific paragraph or section to start on a new page?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa5">Place your cursor where you want the new page to start and click the Page Break button on the toolbar (or type ---page--- on its own line).</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq6">What document themes are included for printing and reading?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa6">You can switch in one click between Classic White Print for clean office handouts, Academic &amp; Report for formal papers, Warm Study Note for comfortable reading, and Dark Code Theme for technical snippets.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq7">Can I customize paper size, margins, headers, and page numbers?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa7">Yes. Open the Page &amp; Export tab to choose A4 or US Letter, Portrait or Landscape, Narrow/Medium/Wide margins, an optional top header, and automatic bottom page numbers.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq8">Are tables and task checklists formatted cleanly in the exported PDF?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa8">Yes. Tables render with crisp borders and shaded header rows, and task checklists appear with neat checked or empty boxes that look clear both on screen and on paper.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq9">Can I inspect each PDF page closely before downloading?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa9">Yes. The center pane shows your real paginated sheets live as you type, and you can zoom in at 75%, 100%, or 125%—or tap any page's magnifying glass icon to open the full-screen preview.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pmk_fq10">Does formatting or importing work with Undo and keyboard shortcuts?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pmk_fa10">Yes. You can undo or redo text edits anytime with Ctrl+Z and Ctrl+Y, bold text with Ctrl+B, italicize with Ctrl+I, and download your PDF immediately with Ctrl+S.</p></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sticky Mobile Quick Bar (<= 1024px) -->
+  <div class="pmk-mobile-bar" aria-label="Mobile quick actions">
+    <button type="button" class="pmk-btn" id="btnPmkMobImport">
+      <span data-i18n="pmk_mob_import">Import File</span>
+    </button>
+    <button type="button" class="pmk-btn" id="btnPmkMobUndo" disabled>
+      <span data-i18n="tc_undo">Undo</span>
+    </button>
+    <button type="button" class="pmk-btn pmk-btn-primary" id="btnPmkMobDownload">
+      <span data-i18n="pmk_mob_download">Download PDF</span>
+    </button>
+  </div>
+
+  <!-- Unified 94vh Full-Resolution Page Preview Modal -->
+  <div class="pmk-modal" id="pmkPreviewModal" role="dialog" aria-modal="true" aria-labelledby="pmkModalTitle">
+    <div class="pmk-modal-dialog" id="pmkModalDialog">
+      <div class="pmk-modal-head">
+        <h2 class="pmk-modal-title" id="pmkModalTitle">Page Preview</h2>
+        <div class="pmk-topbar-group">
+          <div class="pmk-modal-zoom-group" role="group" aria-label="Preview zoom">
+            <button type="button" class="pmk-btn pmk-modal-zoom-btn" id="btnPmkModalZoomOut" data-i18n-aria-label="pwm_modal_zoom_out" data-i18n-title="pwm_modal_zoom_out" aria-label="Zoom Out" title="Zoom Out">−</button>
+            <button type="button" class="pmk-btn pmk-modal-zoom-btn pmk-modal-zoom-fit" id="btnPmkModalZoomFit" data-i18n="pdf_modal_fit">Fit</button>
+            <button type="button" class="pmk-btn pmk-modal-zoom-btn" id="btnPmkModalZoomIn" data-i18n-aria-label="pwm_modal_zoom_in" data-i18n-title="pwm_modal_zoom_in" aria-label="Zoom In" title="Zoom In">+</button>
+          </div>
+          <button type="button" class="pmk-btn pmk-modal-zoom-btn" id="btnPmkModalClose" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="pmk-modal-body" id="pmkModalBody">
+        <div class="pmk-modal-stage" id="pmkModalStage">
+          <canvas class="pmk-modal-canvas" id="pmkModalCanvas"></canvas>
+        </div>
+      </div>
+      <div class="pmk-modal-foot">
+        <button type="button" class="pmk-btn pmk-btn-sm" id="btnPmkModalPrev" data-i18n="pdf_ms_prev_page">Previous</button>
+        <span class="pmk-meta-stats" id="pmkModalCounter">1 / 1</span>
+        <button type="button" class="pmk-btn pmk-btn-sm" id="btnPmkModalNext" data-i18n="pdf_ms_next_page">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/pdf-markdown.js"></script>
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      var guideLink = document.getElementById('pmkHeadGuideLink');
+      var guideTarget = document.getElementById('toolGuideSection');
+      if (guideLink && guideTarget) {
+        guideLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          var headerEl = document.querySelector('.site-header');
+          var headerH = headerEl ? headerEl.getBoundingClientRect().height : 72;
+          var top = guideTarget.getBoundingClientRect().top + window.scrollY - headerH - 8;
+          window.scrollTo({
+            top: Math.max(0, top),
+            behavior: (reduceMotion && reduceMotion.matches) ? 'auto' : 'smooth'
+          });
+        });
+      }
+
+      var wfCards = document.querySelectorAll('.pmk-wf-card');
+      var wfFill = document.querySelector('.pmk-anim-prog-fill');
+      var wfStage = document.querySelector('.pmk-anim-stage');
+      if (wfCards.length && wfFill && !(reduceMotion && reduceMotion.matches)) {
+        var stepIdx = 0;
+        var timer = null;
+        var setStep = function (idx) {
+          stepIdx = idx % wfCards.length;
+          for (var i = 0; i < wfCards.length; i++) {
+            wfCards[i].classList.toggle('is-active', i === stepIdx);
+          }
+          wfFill.style.width = (((stepIdx + 1) / wfCards.length) * 100) + '%';
+        };
+        var startLoop = function () {
+          if (timer) return;
+          timer = window.setInterval(function () {
+            setStep(stepIdx + 1);
+          }, 3000);
+        };
+        var stopLoop = function () {
+          if (timer) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        };
+        if (wfStage && 'IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            if (entries[0] && entries[0].isIntersecting) startLoop();
+            else stopLoop();
+          }, { threshold: 0.15 });
+          obs.observe(wfStage);
+        } else {
+          startLoop();
+        }
+      }
+    }());
+  </script>
+</body>
+</html>

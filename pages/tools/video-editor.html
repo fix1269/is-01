@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Video &amp; Reels Studio — imgsfix</title>
+  <meta name="description" content="Pro Video &amp; Reels Studio: edit videos up to 5 minutes, photos, logos &amp; SVGs on a multi-track timeline with transitions, 24+ Arabic &amp; English fonts, visual effects, 18+ color presets, music mixing, and MP4 export.">
+  <link rel="stylesheet" href="/assets/cairo.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Amiri:wght@700&family=Anton&family=Aref+Ruqaa:wght@400;700&family=Bangers&family=Bebas+Neue&family=Changa:wght@700;800&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@700&family=Lalezar&family=Lemonada:wght@600;700&family=Luckiest+Guy&family=Montserrat:wght@800;900&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&family=Poppins:wght@800&family=Readex+Pro:wght@700&family=Reem+Kufi:wght@600;700&family=Roboto:wght@900&family=Tajawal:wght@700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Amiri:wght@700&family=Anton&family=Aref+Ruqaa:wght@400;700&family=Bangers&family=Bebas+Neue&family=Changa:wght@700;800&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@700&family=Lalezar&family=Lemonada:wght@600;700&family=Luckiest+Guy&family=Montserrat:wght@800;900&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@700;900&family=Poppins:wght@800&family=Readex+Pro:wght@700&family=Reem+Kufi:wght@600;700&family=Roboto:wght@900&family=Tajawal:wght@700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="ve-page">
+  <main class="ve-section">
+    <div class="container ve-container">
+      <!-- Hidden File Inputs -->
+      <input type="file" id="veMediaInput" class="ve-file-input" multiple accept="video/*,image/*">
+      <input type="file" id="veStartPickInput" class="ve-file-input" multiple accept="video/*,image/*">
+      <input type="file" id="veStartBrowseInput" class="ve-file-input" multiple accept=".vproj,.json,application/json,video/*,image/*">
+      <input type="file" id="veLogoInput" class="ve-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg">
+      <input type="file" id="veStickerInput" class="ve-file-input" accept="video/*,image/*">
+      <input type="file" id="veAudioInput" class="ve-file-input" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac,audio/flac,audio/webm,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm">
+      <input type="file" id="veSrtInput" class="ve-file-input" accept=".srt,text/plain">
+      <input type="file" id="veProjInput" class="ve-file-input" accept=".vproj,.json,application/json">
+      <input type="file" id="veRelinkInput" class="ve-file-input" multiple accept="video/*,audio/*,image/*">
+
+      <!-- Error Banner -->
+      <div class="ve-error-banner hide" id="veErrorBanner" role="alert"></div>
+
+      <!-- Full-Viewport Zero-Scroll Studio Workspace (Always Ready Underneath Modal) -->
+      <div class="ve-workspace" id="veWorkspace">
+        <!-- Keyboard Shortcuts Popover (Non-Blocking, Zero Height Cost) -->
+        <div class="ve-shortcuts-popover hide" id="veShortcutsPopover" role="dialog" data-i18n-aria-label="ve_btn_shortcuts" aria-label="Keyboard Shortcuts">
+          <div class="esp-head">
+            <h4 data-i18n="ve_btn_shortcuts">Keyboard Shortcuts</h4>
+            <button type="button" class="esp-close" id="btnVeCloseShortcuts" data-i18n-aria-label="ve_btn_close" aria-label="Close">×</button>
+          </div>
+          <p class="ve-shortcuts-pop-text" data-i18n="ve_shortcuts_legend">Space Play/Pause · C Scissors · S / Ctrl+B Split · Q Quality · Left/Right -1/+1 Frame · Shift+Arrows -1s/+1s · Del Delete · Ctrl+D Duplicate · Ctrl+Z/Y Undo/Redo · M Mute · Esc Deselect/Close · Ctrl+S Save .vproj</p>
+        </div>
+
+        <!-- Relink Missing Media Banner (for .vproj files referencing local video/audio) -->
+        <div class="ve-relink-bar hide" id="veRelinkBar" role="status"></div>
+
+        <!-- Real-Time MP4 Export Progress Bar -->
+        <div class="ve-export-progress hide" id="veExportProgress" aria-live="polite">
+          <div class="ve-prog-top">
+            <span id="veExportStatus" data-i18n="ve_exporting">Exporting MP4 video…</span>
+            <div class="ve-tl-group">
+              <strong id="veExportPct" dir="ltr">0%</strong>
+              <button type="button" class="ve-mini-btn" id="btnVeCancelExport" data-i18n="ve_btn_cancel">Cancel</button>
+            </div>
+          </div>
+          <div class="ve-prog-track"><div class="ve-prog-fill" id="veExportFill"></div></div>
+        </div>
+
+        <!-- 3-Column Max-Stage Studio Shell: [#veIconRail (64px)] | [.ve-workspace-column (1fr)] | [#veActionsRail (88px)] -->
+        <div class="ve-studio-shell" id="veStudioShell">
+          <!-- Column 1: Full-Height Vertical Icon Rail (64px Desktop / Fixed Bottom Bar on Mobile) -->
+          <nav class="ve-rail ve-icon-rail" id="veIconRail" data-i18n-aria-label="ve_aria_rail" aria-label="Studio Tool Rail">
+            <button type="button" class="ve-rail-btn is-active" data-ve-tab="select" aria-pressed="true" data-i18n-title="ve_title_select" title="Select / Transform">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/>
+              </svg>
+              <span class="ve-rail-lbl" data-i18n="ve.rail.select">Select</span>
+            </button>
+            <button type="button" class="ve-rail-btn" data-ve-tab="text" aria-pressed="false" data-i18n-title="ve_drawer_text" title="Text &amp; Fonts">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
+              </svg>
+              <span class="ve-rail-lbl" data-i18n="ve.rail.text">Text</span>
+            </button>
+            <button type="button" class="ve-rail-btn" data-ve-tab="image" aria-pressed="false" data-i18n-title="ve_drawer_image" title="Images &amp; Logos">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <span class="ve-rail-lbl" data-i18n="ve.rail.images">Images</span>
+            </button>
+            <button type="button" class="ve-rail-btn" data-ve-tab="stickers" aria-pressed="false" data-i18n-title="ve_drawer_stickers" title="Stickers &amp; Shapes">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+              <span class="ve-rail-lbl" data-i18n="ve.rail.stickers">Stickers</span>
+            </button>
+            <button type="button" class="ve-rail-btn" data-ve-tab="filters" aria-pressed="false" data-i18n-title="ve_drawer_filters" title="Filters &amp; VFX">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.8L20 10.7l-5 3.6 1.9 5.7L12 16.4 7.1 20 9 14.3l-5-3.6 6.1-1.9z"/>
+              </svg>
+              <span class="ve-rail-lbl" data-i18n="ve.rail.filters">Filters</span>
+            </button>
+            <button type="button" class="ve-rail-btn" data-ve-tab="audio" aria-pressed="false" data-i18n-title="ve_drawer_audio" title="Audio &amp; Music">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+              <span class="ve-rail-lbl" data-i18n="ve.rail.audio">Audio</span>
+            </button>
+            <button type="button" class="ve-rail-btn" data-ve-tab="clip" aria-pressed="false" data-i18n-title="ve_drawer_clip" title="Clip &amp; Speed">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 5v14"/><path d="M16 5v14"/>
+              </svg>
+              <span class="ve-rail-lbl" data-i18n="ve.rail.clip">Clip</span>
+            </button>
+          </nav>
+
+          <!-- Collapsible Tool Settings Overlay Drawer (Closed by Default, Opens Next to Rail) -->
+          <aside class="ve-drawer" id="veDrawer" data-i18n-aria-label="ve_aria_drawer" aria-label="Tool Settings Drawer" aria-hidden="true">
+            <div class="ve-drawer-head">
+              <strong id="veDrawerTitle" data-i18n="ve_drawer_text">Text &amp; Fonts</strong>
+              <button type="button" class="ve-drawer-close" id="btnVeCloseDrawer" data-i18n-aria-label="ve_btn_close" aria-label="Close">×</button>
+            </div>
+
+            <div class="ve-dock-body">
+                <!-- Panel: Text & Fonts (Track 2) -->
+                <div class="ve-tab-panel" role="tabpanel" data-ve-panel="text">
+                  <div class="ve-card-head">
+                    <h3>
+                      <span class="ve-track-badge is-t2" dir="ltr">T2</span>
+                      <span data-i18n="ve_card_overlay_t">Arabic/English Text &amp; Typography</span>
+                    </h3>
+                    <div class="ve-tl-group">
+                      <button type="button" class="btn btn-secondary btn-sm ve-mini-btn" id="btnVeImportSrt" data-i18n="ve_btn_import_srt">+ Import .SRT</button>
+                      <button type="button" class="btn btn-primary btn-sm ve-mini-btn" id="btnVeAddText" data-i18n="ve_btn_add_text">+ Text</button>
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <label class="ve-sublabel" for="veTextInput" data-i18n="ve_lbl_text_content">Text Content (EN / AR)</label>
+                      <input type="text" id="veTextInput" class="ve-input" dir="auto" value="WATCH THIS! شاهد الآن">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <label class="ve-sublabel" for="veFontSelect" data-i18n="ve_lbl_font">Font (24+ AR &amp; EN)</label>
+                      <select id="veFontSelect" class="ve-select"></select>
+                    </div>
+                  </div>
+
+                  <p class="ve-sublabel" data-i18n="ve_lbl_text_styles">1-Click CapCut Text Styles</p>
+                  <div class="ve-chip-scroll" id="veTextStyleChips"></div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veTextFill1" data-i18n="ve_lbl_fill">Fill / Grad</label></div>
+                      <div class="ve-color-row">
+                        <input type="color" id="veTextFill1" class="ve-color-input" value="#ffffff">
+                        <input type="color" id="veTextFill2" class="ve-color-input" value="#38bdf8">
+                      </div>
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veTextStroke" data-i18n="ve_lbl_stroke">Outline / Pill</label></div>
+                      <div class="ve-color-row">
+                        <input type="color" id="veTextStroke" class="ve-color-input" value="#000000">
+                        <input type="color" id="veTextBg" class="ve-color-input" value="#2563eb">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veTextAnim" data-i18n="ve_lbl_anim_in">In Animation</label>
+                      </div>
+                      <select id="veTextAnim" class="ve-select">
+                        <option value="none" data-i18n="ve_anim_none">None</option>
+                        <option value="fade" data-i18n="ve_anim_fade">Fade</option>
+                        <option value="pop" data-i18n="ve_anim_pop">Pop</option>
+                        <option value="bounce" data-i18n="ve_anim_bounce">Bounce</option>
+                        <option value="slide" data-i18n="ve_anim_slide">Slide Up</option>
+                        <option value="typewriter" data-i18n="ve_anim_type">Typewriter</option>
+                      </select>
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veTextAnimOut" data-i18n="ve_lbl_anim_out">Out Animation</label>
+                      </div>
+                      <select id="veTextAnimOut" class="ve-select">
+                        <option value="none" data-i18n="ve_anim_none">None</option>
+                        <option value="fade" data-i18n="ve_anim_fade">Fade</option>
+                        <option value="pop" data-i18n="ve_anim_pop">Pop</option>
+                        <option value="slide" data-i18n="ve_anim_slide">Slide Up</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veOverlaySize" data-i18n="ve_lbl_size">Size</label>
+                        <span class="ve-val-badge" id="veOverlaySizeVal" dir="ltr">72 px</span>
+                      </div>
+                      <input type="range" id="veOverlaySize" class="ve-range" min="24" max="220" step="2" value="72">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veOverlayOpacity" data-i18n="ve_lbl_opacity">Opacity</label>
+                        <span class="ve-val-badge" id="veOverlayOpacityVal" dir="ltr">100%</span>
+                      </div>
+                      <input type="range" id="veOverlayOpacity" class="ve-range" min="10" max="100" step="5" value="100">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veTextScale" data-i18n="ve_lbl_scale">Scale</label>
+                        <span class="ve-val-badge" id="veTextScaleVal" dir="ltr">100%</span>
+                      </div>
+                      <input type="range" id="veTextScale" class="ve-range" min="20" max="300" step="5" value="100">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veTextRot" data-i18n="ve_lbl_rotation">Rotation</label>
+                        <span class="ve-val-badge" id="veTextRotVal" dir="ltr">0°</span>
+                      </div>
+                      <input type="range" id="veTextRot" class="ve-range" min="-180" max="180" step="1" value="0">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veTextPosX" data-i18n="ve_lbl_pos_x">Horizontal (X)</label>
+                        <span class="ve-val-badge" id="veTextPosXVal" dir="ltr">50%</span>
+                      </div>
+                      <input type="range" id="veTextPosX" class="ve-range" min="4" max="96" step="1" value="50">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veTextPosY" data-i18n="ve_lbl_pos_y">Vertical (Y)</label>
+                        <span class="ve-val-badge" id="veTextPosYVal" dir="ltr">50%</span>
+                      </div>
+                      <input type="range" id="veTextPosY" class="ve-range" min="4" max="96" step="1" value="50">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel: Images & Logos Overlay (Track 2) -->
+                <div class="ve-tab-panel" role="tabpanel" data-ve-panel="image">
+                  <div class="ve-card-head">
+                    <h3>
+                      <span class="ve-track-badge is-t2" dir="ltr">T2</span>
+                      <span data-i18n="ve_card_image_t">Image &amp; Brand Logo Overlay</span>
+                    </h3>
+                    <button type="button" class="btn btn-primary btn-sm ve-mini-btn" id="btnVeAddLogo" data-i18n="ve_btn_upload_logo">+ Upload Image / SVG</button>
+                  </div>
+
+                  <div class="ve-logo-drop" id="veLogoDropzone" tabindex="0" role="button" data-i18n-aria-label="ve_btn_upload_logo" aria-label="Upload logo or image overlay">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <span data-i18n="ve.drop.imageOrSvg">Drop a PNG, JPG, WebP image or SVG logo here</span>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veImgSize" data-i18n="ve_lbl_size">Size</label>
+                        <span class="ve-val-badge" id="veImgSizeVal" dir="ltr">240 px</span>
+                      </div>
+                      <input type="range" id="veImgSize" class="ve-range" min="36" max="640" step="4" value="240">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veImgOpacity" data-i18n="ve_lbl_opacity">Opacity</label>
+                        <span class="ve-val-badge" id="veImgOpacityVal" dir="ltr">100%</span>
+                      </div>
+                      <input type="range" id="veImgOpacity" class="ve-range" min="10" max="100" step="5" value="100">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veImgRadius" data-i18n="ve_lbl_radius">Corner Radius</label>
+                        <span class="ve-val-badge" id="veImgRadiusVal" dir="ltr">0%</span>
+                      </div>
+                      <input type="range" id="veImgRadius" class="ve-range" min="0" max="50" step="2" value="0">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veImgShadow" data-i18n="ve_lbl_shadow">Drop Shadow</label>
+                        <span class="ve-val-badge" id="veImgShadowVal" dir="ltr">0 px</span>
+                      </div>
+                      <input type="range" id="veImgShadow" class="ve-range" min="0" max="40" step="2" value="0">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veImgScale" data-i18n="ve_lbl_scale">Scale</label>
+                        <span class="ve-val-badge" id="veImgScaleVal" dir="ltr">100%</span>
+                      </div>
+                      <input type="range" id="veImgScale" class="ve-range" min="20" max="300" step="5" value="100">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veImgRot" data-i18n="ve_lbl_rotation">Rotation</label>
+                        <span class="ve-val-badge" id="veImgRotVal" dir="ltr">0°</span>
+                      </div>
+                      <input type="range" id="veImgRot" class="ve-range" min="-180" max="180" step="1" value="0">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veImgPosX" data-i18n="ve_lbl_pos_x">Horizontal (X)</label>
+                        <span class="ve-val-badge" id="veImgPosXVal" dir="ltr">50%</span>
+                      </div>
+                      <input type="range" id="veImgPosX" class="ve-range" min="4" max="96" step="1" value="50">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veImgPosY" data-i18n="ve_lbl_pos_y">Vertical (Y)</label>
+                        <span class="ve-val-badge" id="veImgPosYVal" dir="ltr">50%</span>
+                      </div>
+                      <input type="range" id="veImgPosY" class="ve-range" min="4" max="96" step="1" value="50">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-3">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veImgBlend" data-i18n="ve_lbl_blend">Blend Mode</label></div>
+                      <select id="veImgBlend" class="ve-select">
+                        <option value="source-over" data-i18n="ve_blend_normal">Normal</option>
+                        <option value="screen" data-i18n="ve_blend_screen">Screen</option>
+                        <option value="multiply" data-i18n="ve_blend_multiply">Multiply</option>
+                        <option value="overlay" data-i18n="ve_blend_overlay">Overlay</option>
+                        <option value="lighten" data-i18n="ve_blend_lighten">Lighten</option>
+                      </select>
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veImgAnim" data-i18n="ve_lbl_anim_in">In Animation</label></div>
+                      <select id="veImgAnim" class="ve-select">
+                        <option value="none" data-i18n="ve_anim_none">None</option>
+                        <option value="fade" data-i18n="ve_anim_fade">Fade</option>
+                        <option value="pop" data-i18n="ve_anim_pop">Pop</option>
+                        <option value="bounce" data-i18n="ve_anim_bounce">Bounce</option>
+                        <option value="slide" data-i18n="ve_anim_slide">Slide Up</option>
+                      </select>
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veImgAnimOut" data-i18n="ve_lbl_anim_out">Out Animation</label></div>
+                      <select id="veImgAnimOut" class="ve-select">
+                        <option value="none" data-i18n="ve_anim_none">None</option>
+                        <option value="fade" data-i18n="ve_anim_fade">Fade</option>
+                        <option value="pop" data-i18n="ve_anim_pop">Pop</option>
+                        <option value="slide" data-i18n="ve_anim_slide">Slide Up</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel: Stickers, CTR Arrows & PiP Overlays (Track 2) -->
+                <div class="ve-tab-panel" role="tabpanel" data-ve-panel="stickers">
+                  <div class="ve-card-head">
+                    <h3>
+                      <span class="ve-track-badge is-t2" dir="ltr">T2</span>
+                      <span data-i18n="ve_card_stickers_t">Shapes, CTR Arrows &amp; PiP Overlays</span>
+                    </h3>
+                    <button type="button" class="btn btn-primary btn-sm ve-mini-btn" id="btnVeUploadSticker" data-i18n="ve_btn_upload_svg">+ PiP Video / Image</button>
+                  </div>
+
+                  <p class="ve-sublabel" data-i18n="ve_lbl_shapes_stickers">Shapes, CTR Arrows &amp; Creator Stickers</p>
+                  <div class="ve-sticker-grid" id="veStickerLibrary"></div>
+
+                  <div class="ve-ctrl-grid-3">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veStickerColor" data-i18n="ve_lbl_sticker_color">Shape Color / Outline</label></div>
+                      <div class="ve-color-row">
+                        <input type="color" id="veStickerColor" class="ve-color-input" value="#ef4444">
+                        <input type="color" id="veStickerStroke" class="ve-color-input" value="#ffffff">
+                      </div>
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerAnim" data-i18n="ve_lbl_anim_in">In Animation</label>
+                      </div>
+                      <select id="veStickerAnim" class="ve-select">
+                        <option value="none" data-i18n="ve_anim_none">None</option>
+                        <option value="fade" data-i18n="ve_anim_fade">Fade</option>
+                        <option value="pop" data-i18n="ve_anim_pop">Pop</option>
+                        <option value="bounce" data-i18n="ve_anim_bounce">Bounce</option>
+                        <option value="slide" data-i18n="ve_anim_slide">Slide Up</option>
+                      </select>
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerAnimOut" data-i18n="ve_lbl_anim_out">Out Animation</label>
+                      </div>
+                      <select id="veStickerAnimOut" class="ve-select">
+                        <option value="none" data-i18n="ve_anim_none">None</option>
+                        <option value="fade" data-i18n="ve_anim_fade">Fade</option>
+                        <option value="pop" data-i18n="ve_anim_pop">Pop</option>
+                        <option value="slide" data-i18n="ve_anim_slide">Slide Up</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerSize" data-i18n="ve_lbl_size">Size</label>
+                        <span class="ve-val-badge" id="veStickerSizeVal" dir="ltr">120 px</span>
+                      </div>
+                      <input type="range" id="veStickerSize" class="ve-range" min="36" max="480" step="4" value="120">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerOpacity" data-i18n="ve_lbl_opacity">Opacity</label>
+                        <span class="ve-val-badge" id="veStickerOpacityVal" dir="ltr">100%</span>
+                      </div>
+                      <input type="range" id="veStickerOpacity" class="ve-range" min="10" max="100" step="5" value="100">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerScale" data-i18n="ve_lbl_scale">Scale</label>
+                        <span class="ve-val-badge" id="veStickerScaleVal" dir="ltr">100%</span>
+                      </div>
+                      <input type="range" id="veStickerScale" class="ve-range" min="20" max="300" step="5" value="100">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerRot" data-i18n="ve_lbl_rotation">Rotation</label>
+                        <span class="ve-val-badge" id="veStickerRotVal" dir="ltr">0°</span>
+                      </div>
+                      <input type="range" id="veStickerRot" class="ve-range" min="-180" max="180" step="1" value="0">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerPosX" data-i18n="ve_lbl_pos_x">Horizontal (X)</label>
+                        <span class="ve-val-badge" id="veStickerPosXVal" dir="ltr">50%</span>
+                      </div>
+                      <input type="range" id="veStickerPosX" class="ve-range" min="4" max="96" step="1" value="50">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerPosY" data-i18n="ve_lbl_pos_y">Vertical (Y)</label>
+                        <span class="ve-val-badge" id="veStickerPosYVal" dir="ltr">50%</span>
+                      </div>
+                      <input type="range" id="veStickerPosY" class="ve-range" min="4" max="96" step="1" value="50">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerRadius" data-i18n="ve_lbl_radius">Corner Radius</label>
+                        <span class="ve-val-badge" id="veStickerRadiusVal" dir="ltr">0%</span>
+                      </div>
+                      <input type="range" id="veStickerRadius" class="ve-range" min="0" max="50" step="2" value="0">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veStickerBlend" data-i18n="ve_lbl_blend">Blend Mode</label>
+                      </div>
+                      <select id="veStickerBlend" class="ve-select">
+                        <option value="source-over" data-i18n="ve_blend_normal">Normal</option>
+                        <option value="screen" data-i18n="ve_blend_screen">Screen</option>
+                        <option value="multiply" data-i18n="ve_blend_multiply">Multiply</option>
+                        <option value="overlay" data-i18n="ve_blend_overlay">Overlay</option>
+                        <option value="lighten" data-i18n="ve_blend_lighten">Lighten</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel: Filters & VFX (FX Track + Color Grading) -->
+                <div class="ve-tab-panel" role="tabpanel" data-ve-panel="filters">
+                  <div class="ve-card-head">
+                    <h3>
+                      <span class="ve-track-badge is-fx" dir="ltr">FX</span>
+                      <span data-i18n="ve_card_vfx_t">Live VFX &amp; 18+ Color Grading Filters</span>
+                    </h3>
+                    <div class="ve-tl-group">
+                      <button type="button" class="btn btn-primary btn-sm ve-mini-btn" id="btnVeAddVfx" data-i18n="ve_btn_add_vfx">+ Timed VFX</button>
+                      <button type="button" class="ve-mini-btn" id="btnVeResetColor" data-i18n="ve_btn_reset">Reset</button>
+                    </div>
+                  </div>
+
+                  <p class="ve-sublabel" data-i18n="ve_lbl_vfx">Video Effects (VFX)</p>
+                  <div class="ve-chip-scroll" id="veVfxChips"></div>
+
+                  <div class="ve-ctrl-block">
+                    <div class="ve-ctrl-top"><label for="veVfxIntensity" data-i18n="ve_lbl_vfx_intensity">VFX Intensity</label><span class="ve-val-badge" id="veVfxIntensityVal" dir="ltr">75%</span></div>
+                    <input type="range" id="veVfxIntensity" class="ve-range" min="10" max="100" step="5" value="75">
+                  </div>
+
+                  <p class="ve-sublabel" data-i18n="ve_lbl_lut">Color Grading Presets (18+)</p>
+                  <div class="ve-chip-scroll" id="veFilterChips"></div>
+
+                  <div class="ve-ctrl-grid-3">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veColBright" data-i18n="ve_lbl_bright">Brightness</label><span class="ve-val-badge" id="veColBrightVal" dir="ltr">100%</span></div>
+                      <input type="range" id="veColBright" class="ve-range" min="50" max="160" step="2" value="100">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veColContrast" data-i18n="ve_lbl_contrast">Contrast</label><span class="ve-val-badge" id="veColContrastVal" dir="ltr">100%</span></div>
+                      <input type="range" id="veColContrast" class="ve-range" min="50" max="170" step="2" value="100">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veColSat" data-i18n="ve_lbl_sat">Saturation</label><span class="ve-val-badge" id="veColSatVal" dir="ltr">100%</span></div>
+                      <input type="range" id="veColSat" class="ve-range" min="0" max="200" step="5" value="100">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veColSharpen" data-i18n="ve_lbl_sharpen">Sharpen</label><span class="ve-val-badge" id="veColSharpenVal" dir="ltr">0%</span></div>
+                      <input type="range" id="veColSharpen" class="ve-range" min="0" max="100" step="5" value="0">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top"><label for="veColVignette" data-i18n="ve_lbl_vignette">Vignette</label><span class="ve-val-badge" id="veColVignetteVal" dir="ltr">0%</span></div>
+                      <input type="range" id="veColVignette" class="ve-range" min="0" max="100" step="5" value="0">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel: Audio & Music Mixer (Track 3) -->
+                <div class="ve-tab-panel" role="tabpanel" data-ve-panel="audio">
+                  <div class="ve-card-head">
+                    <h3>
+                      <span class="ve-track-badge is-t3" dir="ltr">T3</span>
+                      <span data-i18n="ve_card_audio_t">Audio, Music &amp; Voiceover Mixer</span>
+                    </h3>
+                    <div class="ve-tl-group">
+                      <button type="button" class="ve-mini-btn" id="btnVeMuteAudioClip" data-i18n="ve_btn_mute_clip">Mute Clip</button>
+                      <button type="button" class="ve-mini-btn" id="btnVeMuteVideo" data-i18n="ve_btn_mute_vid">Mute Video [M]</button>
+                      <button type="button" class="ve-mini-btn" id="btnVeClearAudio" data-i18n="ve_btn_remove_music">Clear Music</button>
+                    </div>
+                  </div>
+
+                  <div class="at-bed-box">
+                    <div class="at-bed-info">
+                      <strong id="veMusicTitle" data-i18n="ve_music_empty">No music or voiceover added</strong>
+                      <span id="veMusicMeta" dir="ltr">--</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm ve-mini-btn" id="btnVeAddAudio" data-i18n="ve_btn_add_music">+ Add Music / Voice</button>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veVidVol" data-i18n="ve_lbl_vid_vol">Original Video Volume</label>
+                        <span class="ve-val-badge" id="veVidVolVal" dir="ltr">100%</span>
+                      </div>
+                      <input type="range" id="veVidVol" class="ve-range" min="0" max="100" step="5" value="100">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veMusicVol" data-i18n="ve_lbl_music_vol">Music / Voice Volume</label>
+                        <span class="ve-val-badge" id="veMusicVolVal" dir="ltr">65%</span>
+                      </div>
+                      <input type="range" id="veMusicVol" class="ve-range" min="0" max="200" step="5" value="65">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veMusicFadeIn" data-i18n="ve_lbl_fade_in">Music Fade In</label>
+                        <span class="ve-val-badge" id="veMusicFadeInVal" dir="ltr">1.0 s</span>
+                      </div>
+                      <input type="range" id="veMusicFadeIn" class="ve-range" min="0" max="8" step="0.2" value="1.0">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veMusicFadeOut" data-i18n="ve_lbl_fade_out">Music Fade Out</label>
+                        <span class="ve-val-badge" id="veMusicFadeOutVal" dir="ltr">1.5 s</span>
+                      </div>
+                      <input type="range" id="veMusicFadeOut" class="ve-range" min="0" max="8" step="0.2" value="1.5">
+                    </div>
+                  </div>
+
+                  <div class="ve-sfx-box">
+                    <p class="ve-sublabel" id="veSfxTitle" data-i18n="ve_sfx_title">Quick SFX (Insert at Playhead)</p>
+                    <div class="ve-sfx-grid">
+                      <button type="button" class="ve-sfx-btn" data-ve-sfx="whoosh" data-i18n="ve_sfx_whoosh">Whoosh</button>
+                      <button type="button" class="ve-sfx-btn" data-ve-sfx="pop" data-i18n="ve_sfx_pop">Pop</button>
+                      <button type="button" class="ve-sfx-btn" data-ve-sfx="ding" data-i18n="ve_sfx_ding">Ding</button>
+                      <button type="button" class="ve-sfx-btn" data-ve-sfx="swoosh" data-i18n="ve_sfx_swoosh">Swoosh</button>
+                      <button type="button" class="ve-sfx-btn" data-ve-sfx="click" data-i18n="ve_sfx_click">Click</button>
+                      <button type="button" class="ve-sfx-btn" data-ve-sfx="bass" data-i18n="ve_sfx_bass">Bass Drop</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel: Clip Speed, Transform & Transitions (Track 1) -->
+                <div class="ve-tab-panel" role="tabpanel" data-ve-panel="clip">
+                  <div class="ve-card-head">
+                    <h3>
+                      <span class="ve-track-badge" dir="ltr">T1</span>
+                      <span data-i18n="ve_card_clip_t">Clip Transform, Speed &amp; Transitions</span>
+                    </h3>
+                    <span class="ve-val-badge" id="veClipNameBadge">--</span>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veClipSpeed" data-i18n="ve_lbl_speed">Clip Speed</label>
+                        <span class="ve-val-badge" id="veClipSpeedVal" dir="ltr">1.00x</span>
+                      </div>
+                      <input type="range" id="veClipSpeed" class="ve-range" min="0.25" max="3.0" step="0.05" value="1.0">
+                    </div>
+
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veClipFraming" data-i18n="ve_lbl_framing">Framing</label>
+                      </div>
+                      <select id="veClipFraming" class="ve-select">
+                        <option value="cover" data-i18n="ve_fit_cover">Fill Canvas (Cover)</option>
+                        <option value="contain" data-i18n="ve_fit_contain">Fit Whole Frame</option>
+                        <option value="zoom" data-i18n="ve_fit_zoom">Zoom 1.25x Punch</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="ve-tl-group">
+                    <button type="button" class="ve-mini-btn" id="btnVeRotate90" data-i18n="ve_btn_rotate">Rotate 90°</button>
+                    <button type="button" class="ve-mini-btn" id="btnVeFlipH" data-i18n="ve_btn_fliph">Flip H</button>
+                    <button type="button" class="ve-mini-btn" id="btnVeFlipV" data-i18n="ve_btn_flipv">Flip V</button>
+                    <button type="button" class="ve-mini-btn ve-lock-btn" id="btnVeClipLockVideo" data-ve-lock-video aria-pressed="false" data-i18n="ve_btn_lock_video">🔓 Lock Video</button>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veClipScale" data-i18n="ve_lbl_scale">Scale</label>
+                        <span class="ve-val-badge" id="veClipScaleVal" dir="ltr">100%</span>
+                      </div>
+                      <input type="range" id="veClipScale" class="ve-range" min="20" max="300" step="5" value="100">
+                    </div>
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veClipRot" data-i18n="ve_lbl_rotation">Rotation</label>
+                        <span class="ve-val-badge" id="veClipRotVal" dir="ltr">0°</span>
+                      </div>
+                      <input type="range" id="veClipRot" class="ve-range" min="-180" max="180" step="1" value="0">
+                    </div>
+                  </div>
+
+                  <div class="ve-ctrl-grid-2">
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veTransType" data-i18n="ve_lbl_transition">Transition to Next Clip</label>
+                      </div>
+                      <select id="veTransType" class="ve-select">
+                        <option value="none" data-i18n="ve_tr_none">None (Hard Cut)</option>
+                        <option value="dissolve" data-i18n="ve_tr_dissolve">Cross Dissolve / Fade</option>
+                        <option value="slide" data-i18n="ve_tr_slide">Slide Left</option>
+                        <option value="zoom" data-i18n="ve_tr_zoom">Zoom In</option>
+                        <option value="flash" data-i18n="ve_tr_flash">Beat Flash</option>
+                        <option value="wipe" data-i18n="ve_tr_wipe">Wipe Reveal</option>
+                      </select>
+                    </div>
+
+                    <div class="ve-ctrl-block">
+                      <div class="ve-ctrl-top">
+                        <label for="veTransDur" data-i18n="ve_lbl_trans_dur">Transition Duration</label>
+                        <span class="ve-val-badge" id="veTransDurVal" dir="ltr">0.5 s</span>
+                      </div>
+                      <input type="range" id="veTransDur" class="ve-range" min="0.2" max="1.5" step="0.1" value="0.5">
+                    </div>
+                  </div>
+
+                  <div class="ve-bg-section">
+                    <p class="ve-sublabel" data-i18n="ve_bg_title">Canvas Background</p>
+                    <div class="ve-bg-modes" role="group" data-i18n-aria-label="ve_bg_title" aria-label="Canvas Background">
+                      <button type="button" class="ve-chip is-active" data-ve-bg-mode="solid" data-i18n="ve_bg_solid">Solid Color</button>
+                      <button type="button" class="ve-chip" data-ve-bg-mode="gradient" data-i18n="ve_bg_gradient">Gradient</button>
+                      <button type="button" class="ve-chip" data-ve-bg-mode="blur" data-i18n="ve_bg_blur">Smart Photo Blur</button>
+                    </div>
+                    <div class="ve-bg-swatches">
+                      <button type="button" class="ve-bg-swatch is-active" data-ve-bg-swatch="#050811" style="--ve-sw:#050811;" aria-label="#050811"></button>
+                      <button type="button" class="ve-bg-swatch" data-ve-bg-swatch="#ffffff" style="--ve-sw:#ffffff;" aria-label="#ffffff"></button>
+                      <button type="button" class="ve-bg-swatch" data-ve-bg-swatch="#1e293b" style="--ve-sw:#1e293b;" aria-label="#1e293b"></button>
+                      <button type="button" class="ve-bg-swatch" data-ve-bg-swatch="#0f172a" style="--ve-sw:#0f172a;" aria-label="#0f172a"></button>
+                      <button type="button" class="ve-bg-swatch" data-ve-bg-swatch="#fdf8f6" style="--ve-sw:#fdf8f6;" aria-label="#fdf8f6"></button>
+                      <button type="button" class="ve-bg-swatch" data-ve-bg-swatch="#dc2626" style="--ve-sw:#dc2626;" aria-label="#dc2626"></button>
+                      <input type="color" id="veCanvasBgColor" class="ve-color-input" value="#050811" data-i18n-aria-label="ve_bg_solid" aria-label="Solid Color">
+                    </div>
+                    <div class="ve-bg-gradients">
+                      <button type="button" class="ve-grad-chip is-sunset" data-ve-bg-grad="sunset" aria-label="Sunset"></button>
+                      <button type="button" class="ve-grad-chip is-neon" data-ve-bg-grad="neon" aria-label="Neon"></button>
+                      <button type="button" class="ve-grad-chip is-royal" data-ve-bg-grad="royal" aria-label="Royal"></button>
+                      <button type="button" class="ve-grad-chip is-pastel" data-ve-bg-grad="pastel" aria-label="Pastel"></button>
+                      <button type="button" class="ve-grad-chip is-emerald" data-ve-bg-grad="emerald" aria-label="Emerald"></button>
+                      <button type="button" class="ve-grad-chip is-gold" data-ve-bg-grad="gold" aria-label="Gold"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+          <!-- Column 2: Max-Stage Workspace [Stage minmax(0,1fr) | Splitter 6px | Timeline var(--ve-tl-h, 148px)] -->
+          <div class="ve-workspace-column">
+            <!-- Row 1: Proportional Center Stage Viewport -->
+            <div class="ve-main-area">
+              <!-- Proportional Center Video Stage Monitor -->
+              <div class="ve-stage-area">
+                <div class="ve-monitor-card" id="veMonitorCard">
+                <div class="ve-stage-viewport" id="veStageViewport">
+                  <canvas id="veStageCanvas" class="ve-stage-canvas" width="1080" height="1920"></canvas>
+
+                  <!-- Non-blocking Background 360p Proxy Build Pill -->
+                  <div class="ve-proxy-pill hide" id="veProxyPill" role="status" aria-live="polite">
+                    <span class="ve-proxy-dot" aria-hidden="true"></span>
+                    <span id="veProxyLabel" data-i18n="ve_proxy_building">Building fast preview proxy...</span>
+                  </div>
+
+                  <!-- Smart On-Demand Floating Context Bar (Shown ONLY When Element Gizmo Active) -->
+                  <div class="ve-floating-ctx hide" id="veFloatingCtx" role="toolbar" data-i18n-aria-label="ve_aria_ctx_bar" aria-label="Selected Layer Actions">
+                    <span class="ve-ctx-badge" id="veCtxLabel">Layer</span>
+                    <button type="button" class="ve-ctx-btn" id="btnVeCtxCenter" data-i18n="ve.ctx.center">Center</button>
+                    <button type="button" class="ve-ctx-btn" id="btnVeCtxReset" data-i18n="ve.ctx.resetScale">Reset Size</button>
+                    <button type="button" class="ve-ctx-btn ve-lock-btn" id="btnVeCtxLockVideo" data-ve-lock-video aria-pressed="false" data-i18n="ve_btn_lock_video">🔓 Lock Video</button>
+                    <button type="button" class="ve-ctx-btn" id="btnVeCtxSplit" data-i18n="ve_btn_split">Split [S]</button>
+                    <button type="button" class="ve-ctx-btn" id="btnVeCtxDup" data-i18n="ve.ctx.duplicate">Duplicate</button>
+                    <button type="button" class="ve-ctx-btn is-danger" id="btnVeCtxDel" data-i18n="ve.ctx.delete">Delete</button>
+                  </div>
+                </div>
+
+                <div class="ve-transport-row">
+                  <div class="ve-stage-left">
+                    <span class="ve-stage-meta-inline" id="veStageDim" dir="ltr">1080×1920</span>
+                    <button type="button" class="ve-toggle-pill ve-stage-safe-btn" id="btnVeSafeZone" aria-pressed="false" data-i18n="ve_btn_safezone">Safe Zones</button>
+                    <div class="ve-qual-wrap">
+                      <button type="button" class="ve-toggle-pill ve-qual-btn" id="btnVePlaybackQual" aria-expanded="false" data-i18n-aria-label="ve_aria_playback_qual" data-i18n-title="ve_qual_export_note" title="Preview only · MP4 export renders full 720p/1080p" aria-label="Playback Resolution">360p</button>
+                      <div class="ve-qual-popover hide" id="veQualPopover" role="menu" data-i18n-aria-label="ve_aria_playback_qual" aria-label="Playback Resolution">
+                        <div class="ve-qual-note" data-i18n="ve_qual_export_note">Preview only · MP4 export renders full 720p/1080p</div>
+                        <button type="button" class="ve-qual-opt" role="menuitem" data-ve-qual="auto"><span data-i18n="ve_qual_auto">Auto</span><span class="ve-qual-check"></span></button>
+                        <button type="button" class="ve-qual-opt" role="menuitem" data-ve-qual="480"><span>480p</span><span class="ve-qual-check"></span></button>
+                        <button type="button" class="ve-qual-opt is-active" role="menuitem" data-ve-qual="360"><span>360p</span><span class="ve-qual-check">✓</span></button>
+                        <button type="button" class="ve-qual-opt" role="menuitem" data-ve-qual="240"><span>240p</span><span class="ve-qual-check"></span></button>
+                        <button type="button" class="ve-qual-opt" role="menuitem" data-ve-qual="144"><span>144p</span><span class="ve-qual-check"></span></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ve-tp-btns" dir="ltr">
+                    <button type="button" class="btn btn-secondary btn-sm ve-tp-btn" id="btnVeBack1s" data-i18n-title="ve_title_back1s" title="-1s (Shift+Left)">-1s</button>
+                    <button type="button" class="btn btn-secondary btn-sm ve-tp-btn" id="btnVeBack1f" data-i18n-title="ve_title_back1f" title="-1 Frame (Left)">-1f</button>
+                    <button type="button" class="btn btn-primary btn-sm ve-tp-btn" id="btnVePlayPause" data-i18n-title="ve_title_play" title="Play / Pause (Space)">
+                      <span id="vePlayIcon" aria-hidden="true">▶</span>
+                      <span id="vePlayLabel" data-i18n="ve_btn_play">Play</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm ve-tp-btn" id="btnVeFwd1f" data-i18n-title="ve_title_fwd1f" title="+1 Frame (Right)">+1f</button>
+                    <button type="button" class="btn btn-secondary btn-sm ve-tp-btn" id="btnVeFwd1s" data-i18n-title="ve_title_fwd1s" title="+1s (Shift+Right)">+1s</button>
+                  </div>
+                  <div class="ve-stage-right">
+                    <div class="ve-preview-zoom" dir="ltr">
+                      <span class="ve-sublabel" data-i18n="ve_prev_zoom">Preview</span>
+                      <button type="button" class="ve-mini-btn ve-pz-btn" id="btnVePrevZoomOut" data-i18n-aria-label="ve_aria_prev_zout" aria-label="Zoom Out Preview">−</button>
+                      <select id="vePrevZoomPreset" class="ve-select-compact ve-pz-select" data-i18n-aria-label="ve_aria_prev_preset" aria-label="Preview Zoom Preset">
+                        <option value="fit" data-i18n="ve_prev_fit">Fit</option>
+                        <option value="0.5">50%</option>
+                        <option value="1">100%</option>
+                        <option value="1.5">150%</option>
+                        <option value="2">200%</option>
+                      </select>
+                      <input type="range" id="vePrevZoomSlider" class="ve-zoom-slider ve-pz-slider" min="0.5" max="2" step="0.05" value="1" data-i18n-aria-label="ve_aria_prev_slider" aria-label="Preview Zoom Level">
+                      <span class="ve-val-badge" id="vePrevZoomReadout">Fit</span>
+                      <button type="button" class="ve-mini-btn ve-pz-btn" id="btnVePrevZoomIn" data-i18n-aria-label="ve_aria_prev_zin" aria-label="Zoom In Preview">+</button>
+                      <button type="button" class="ve-mini-btn" id="btnVePrevPan" aria-pressed="false" data-i18n="ve_prev_pan" data-i18n-title="ve_title_prev_pan" title="Pan Zoomed Preview">Pan</button>
+                    </div>
+                    <div class="ve-timecode-pill" dir="ltr">
+                      <span id="veTcNow">00:00.00</span> / <span id="veTcTotal">00:00.00</span>
+                    </div>
+                    <button type="button" class="ve-mini-btn ve-fullscreen-btn" id="btnVeFullscreen" aria-pressed="false" data-i18n-title="ve_btn_fullscreen" data-i18n-aria-label="ve_btn_fullscreen" title="Fullscreen / Theater Preview (F)" aria-label="Fullscreen / Theater Preview (F)">⛶</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Quick-Action Touch Shortcut Bar (<= 768px only) -->
+          <div class="ve-mobile-quickbar">
+            <button type="button" class="btn btn-primary btn-sm" id="btnMobPlay" data-i18n="ve_mob_play">Play / Pause</button>
+            <button type="button" class="btn btn-secondary btn-sm ve-scissors-btn" id="btnMobScissors" aria-pressed="false" data-i18n="ve_mob_scissors">Scissors [C]</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnMobSplit" data-i18n="ve_mob_split">Split</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnMobDelete" data-i18n="ve_mob_delete">Delete</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnMobAddText" data-i18n="ve_mob_text">+ Text</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnMobUndo" data-i18n="ve_btn_undo">Undo</button>
+            <button type="button" class="btn btn-primary btn-sm ve-mob-export-btn" id="btnMobExport" data-i18n="ve_mob_export">Export MP4</button>
+          </div>
+
+          <div id="veTlSplitter" class="ve-tl-splitter" role="separator" aria-orientation="horizontal" tabindex="0" aria-valuemin="128" aria-valuemax="340" aria-valuenow="148" aria-label="Resize timeline"></div>
+
+          <!-- Row 3: Resizable Multi-Track Non-Linear Video Timeline -->
+          <div class="ve-timeline-card" id="veTimelineCard">
+            <div class="ve-tl-toolbar">
+              <div class="ve-tl-group">
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn ve-scissors-btn" id="btnVeScissors" aria-pressed="false" data-i18n-title="ve_title_scissors" title="Razor Cut Tool (C)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                  </svg>
+                  <span data-i18n="ve_btn_scissors">Scissors [C]</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeSplit" data-i18n="ve_btn_split">Split [S]</button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn is-danger" id="btnVeDelete" data-i18n="ve_btn_delete">Delete [Del]</button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeCloseGaps" data-i18n="ve_btn_close_gaps">Close Gaps</button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeDuplicate" data-i18n="ve_btn_dup">Duplicate</button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeFreeze" data-i18n="ve_btn_freeze">Freeze Frame</button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn ve-lock-btn" id="btnVeLockVideo" data-ve-lock-video aria-pressed="false" data-i18n="ve_btn_lock_video">🔓 Lock Video</button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeMoveLeft" data-i18n-title="ve_title_move_left" title="Move Clip Left">◀</button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeMoveRight" data-i18n-title="ve_title_move_right" title="Move Clip Right">▶</button>
+              </div>
+              <div class="ve-tl-group">
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeUndo" disabled data-i18n="ve_btn_undo">Undo</button>
+                <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeRedo" disabled data-i18n="ve_btn_redo">Redo</button>
+                <div class="ve-zoom-cluster" dir="ltr">
+                  <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeZoomOut" data-i18n-aria-label="ve_aria_tl_zout" aria-label="Zoom Out">−</button>
+                  <input type="range" id="veZoomSlider" class="ve-zoom-slider" min="1" max="20" step="0.25" value="1" data-i18n-aria-label="ve_aria_tl_slider" aria-label="Timeline Zoom">
+                  <span class="ve-val-badge" id="veZoomReadout">1.0x</span>
+                  <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeZoomIn" data-i18n-aria-label="ve_aria_tl_zin" aria-label="Zoom In">+</button>
+                  <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeZoomFit" data-i18n="ve_btn_fit">Fit All</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ve-tl-scroll" dir="ltr">
+              <div class="ve-tl-stage" id="veTlStage" dir="ltr">
+                <canvas id="veTlCanvas" class="ve-tl-canvas"></canvas>
+                <button type="button" class="ve-handle ve-handle-start is-hidden" id="veHandleStart" data-i18n-aria-label="ve_aria_trim_start" aria-label="Trim Start Handle">
+                  <span class="ve-handle-grip">⟨</span>
+                  <span class="ve-handle-line"></span>
+                </button>
+                <button type="button" class="ve-handle ve-handle-end is-hidden" id="veHandleEnd" data-i18n-aria-label="ve_aria_trim_end" aria-label="Trim End Handle">
+                  <span class="ve-handle-grip">⟩</span>
+                  <span class="ve-handle-line"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ve-pan-row" id="vePanRow" dir="ltr">
+              <span class="ve-sublabel" data-i18n="ve_pan_lbl">Timeline Pan</span>
+              <input type="range" id="vePanSlider" class="ve-pan-slider" min="0" max="1" step="0.001" value="0" data-i18n-aria-label="ve_aria_pan" aria-label="Timeline Horizontal Pan">
+            </div>
+          </div>
+          </div><!-- /.ve-workspace-column -->
+
+          <!-- Column 3: Slim Vertical Project & Export Actions Rail (88px Desktop / Wrapped Top Bar <= 768px) -->
+          <aside class="ve-actions-rail" id="veActionsRail" aria-label="Project &amp; Export Controls">
+            <div class="ve-actions-group">
+              <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeResetAll" data-i18n="ve.top.newProject" data-i18n-title="ve_title_new">New Project</button>
+              <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeOpenProj" data-i18n="ve.top.openProject" data-i18n-title="ve_title_open_proj">Open .vproj</button>
+              <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeSaveProj" title="Save Project (.vproj) — Ctrl+S" data-i18n="ve.top.saveProject" data-i18n-title="ve_title_save_proj">Save .vproj</button>
+              <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeAddMedia" data-i18n="ve.top.importMedia" data-i18n-title="ve_title_add_media">Add Media</button>
+            </div>
+
+            <div class="ve-aspect-group" role="group" data-i18n-aria-label="ve_aspect_aria" aria-label="Aspect Ratio">
+              <button type="button" class="ve-aspect-btn is-active" data-ve-aspect="9:16" data-i18n-title="ve_preset_9_16">9:16</button>
+              <button type="button" class="ve-aspect-btn" data-ve-aspect="16:9" data-i18n-title="ve_preset_16_9">16:9</button>
+              <button type="button" class="ve-aspect-btn" data-ve-aspect="1:1" data-i18n-title="ve_preset_1_1">1:1</button>
+              <button type="button" class="ve-aspect-btn" data-ve-aspect="4:5" data-i18n-title="ve_preset_4_5">4:5</button>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm ve-tl-btn" id="btnVeShortcuts" data-i18n="ve_btn_shortcuts" data-i18n-title="ve_title_shortcuts" aria-expanded="false">⌨ Shortcuts</button>
+
+            <div class="ve-export-group">
+              <select id="veExportRes" class="ve-select-compact" data-i18n-aria-label="ve_aria_export_res" aria-label="Export Resolution">
+                <option value="720p">720p HD</option>
+                <option value="1080p" selected>1080p Full HD</option>
+              </select>
+              <select id="veExportFps" class="ve-select-compact" data-i18n-aria-label="ve_aria_export_fps" aria-label="Export Frame Rate">
+                <option value="30" selected>30 fps</option>
+                <option value="60">60 fps</option>
+              </select>
+            </div>
+
+            <div class="ve-actions-bottom">
+              <span class="ve-limit-badge" id="veLimitBadge" title="Designed for short-form videos &amp; Reels (up to 5 minutes) for fast, smooth editing." data-i18n="ve_limit_pill" data-i18n-title="ve.hint.maxDuration">Max 5 min</span>
+              <button type="button" class="btn btn-primary ve-export-btn" id="btnVeExportMp4">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span data-i18n="ve.top.exportMp4">Export MP4</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Centered Backdrop-Blur Start Project Modal (Matching Advanced Editor UX) -->
+  <div class="editor-start-overlay ve-start-overlay" id="veStartScreen" role="dialog" aria-modal="true" aria-labelledby="veStartTitle">
+    <div class="editor-start-modal ve-start-modal">
+      <button type="button" class="editor-start-close" id="btnVeStartClose" data-i18n-aria-label="ve_btn_close" aria-label="Close">×</button>
+      <div class="editor-start-header">
+        <span class="badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M15 4v16"/><polygon points="10.5 9.5 14.5 12 10.5 14.5 10.5 9.5"/>
+          </svg>
+          <span data-i18n="t_video_editor_t">Pro Video &amp; Reels Studio</span>
+        </span>
+        <h2 id="veStartTitle" data-i18n="ve.modal.title">Start Your New Project</h2>
+        <p data-i18n="ve.modal.subtitle">Create and edit short videos &amp; Reels up to 5 minutes. Choose a video size, continue a recent project, or open media from your device.</p>
+      </div>
+
+      <div class="editor-start-grid">
+        <!-- Primary Column: New Project Setup -->
+        <div class="editor-start-card editor-start-card-primary">
+          <div class="esc-head">
+            <div class="ve-start-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </div>
+            <div>
+              <h3 data-i18n="ve.modal.newCardTitle">New Project</h3>
+              <p data-i18n="ve_start_blank_d">Choose a ready preset and optionally attach your first video or image clip.</p>
+            </div>
+          </div>
+
+          <div class="ve-start-aspect-row" role="group" data-i18n-aria-label="ve_aspect_aria" aria-label="Aspect Ratio">
+            <button type="button" class="ve-aspect-pill is-active" data-ve-start-aspect="9:16" data-i18n="ve_preset_9_16">Reels / TikTok 9:16</button>
+            <button type="button" class="ve-aspect-pill" data-ve-start-aspect="16:9" data-i18n="ve_preset_16_9">YouTube 16:9</button>
+            <button type="button" class="ve-aspect-pill" data-ve-start-aspect="1:1" data-i18n="ve_preset_1_1">Square 1:1</button>
+            <button type="button" class="ve-aspect-pill" data-ve-start-aspect="4:5" data-i18n="ve_preset_4_5">Portrait 4:5</button>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block ve-start-cta" id="btnVeStartBlank" data-i18n="ve.modal.startBtn">Start Editing</button>
+
+          <div class="ve-start-media-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnVeStartPickMedia" data-i18n="ve_start_pick_media">+ Choose Video / Photo</button>
+            <span class="ve-start-picked" id="veStartPickedLabel" data-i18n="ve_start_no_media">Blank timeline</span>
+          </div>
+        </div>
+
+        <!-- Secondary Column: Recent Projects / Demo + Open File / Media -->
+        <div class="editor-start-side">
+          <!-- Card 1: Recent Projects & Demo Reel -->
+          <div class="editor-start-card editor-recent-card">
+            <div class="esc-head">
+              <div class="ve-start-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="ve.modal.recentTitle">Recent Projects</h3>
+                <p data-i18n="ve_recent_d">Reopen a recent project or try the Demo Reel.</p>
+              </div>
+            </div>
+            <div class="recent-projects-list ve-recent-list" id="veRecentList"></div>
+            <button type="button" class="btn btn-secondary btn-sm btn-block" id="btnVeDemo" data-i18n="ve.modal.demoBtn">Load Demo Reel</button>
+          </div>
+
+          <!-- Card 2: Open Project or Media from Device -->
+          <div class="editor-start-card ve-start-drop" id="veDropzone" tabindex="0" role="button" data-i18n-aria-label="ve_start_browse_aria" aria-label="Open project or media from device">
+            <div class="esc-head">
+              <div class="ve-start-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="ve.modal.openCardTitle">Open Project or Media from Device</h3>
+                <p data-i18n="ve_start_open_media_d">Drop or browse a saved .vproj timeline file or any video/image clip (MP4, WebM, MOV, PNG, JPG, WebP, SVG).</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-block" id="btnVeBrowse" data-i18n="ve.modal.browseBtn">Browse Files</button>
+            <p class="start-file-hint" data-i18n="ve_start_file_hint">Supported: .vproj · Videos up to 5 min (MP4, MOV, WebM, and more) · PNG, JPG, WebP, SVG</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/video-editor.js"></script>
+</body>
+</html>

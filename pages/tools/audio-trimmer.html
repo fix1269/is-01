@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Editor Studio — imgsfix</title>
+  <meta name="description" content="Edit audio or extract soundtracks from videos (MP4, WebM, MOV, MKV) on a multi-track DAW timeline: live mic recording, scissors cut, strip silence, voice clarity, auto-ducking, 3-band EQ, reverb, .aproj save/load, and MP3/WAV/OGG Master Mix export 100% locally.">
+  <link rel="stylesheet" href="/assets/cairo.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="at-page">
+  <main class="ae-section">
+    <div class="container ae-container">
+      <!-- Hidden File Inputs -->
+      <input type="file" id="atFileInput" class="at-file-input" multiple accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,.mp4,.mov,.mkv">
+      <input type="file" id="atAddFileInput" class="at-file-input" multiple accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,.mp4,.mov,.mkv">
+      <input type="file" id="atBedFileInput" class="at-file-input" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,.mp4,.mov,.mkv">
+      <input type="file" id="atProjInput" class="at-file-input" accept=".aproj,.json,application/json">
+      <input type="file" id="atStartBrowseInput" class="at-file-input" multiple accept=".aproj,.json,application/json,audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,.mp4,.mov,.mkv">
+
+      <!-- Error Banner -->
+      <div class="at-error-banner ae-error-banner hide" id="atErrorBanner" role="alert"></div>
+
+      <!-- Decoding Overlay -->
+      <div class="ae-loading-overlay hide" id="atLoadingCard" aria-live="polite">
+        <div class="ae-loading-box">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="atLoadingText" data-i18n="at_decoding">Decoding audio track locally…</p>
+        </div>
+      </div>
+
+      <!-- Full-Viewport Zero-Scroll Audio Studio Workspace -->
+      <div class="ae-workspace" id="atWorkspace">
+
+        <!-- 2-Column Studio Shell: Side Icon Rail | Workspace Column [Top 46px | Stage 1fr | Transport 48px] -->
+        <div class="ae-studio-shell" id="aeStudioShell">
+          <!-- Column 1: Slim Full-Height Vertical Icon Rail -->
+          <nav class="ae-rail ae-icon-rail" data-i18n-aria-label="at_aria_rail" aria-label="Audio Studio Tool Rail">
+            <button type="button" class="ae-rail-btn is-active" data-ae-tab="select" aria-pressed="true" data-i18n-title="at_rail_select_t" title="Select &amp; Trim">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/>
+              </svg>
+              <span class="ae-rail-lbl" data-i18n="at_rail_select">Select</span>
+            </button>
+            <button type="button" class="ae-rail-btn" data-ae-tab="clip" aria-pressed="false" data-i18n-title="at_rail_clip_t" title="Clip FX &amp; Strip Silence">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+              <span class="ae-rail-lbl" data-i18n="at_rail_clip">Clip FX</span>
+            </button>
+            <button type="button" class="ae-rail-btn" data-ae-tab="voice" aria-pressed="false" data-i18n-title="at_rail_voice_t" title="Voice Pro, Mic &amp; Track 2">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+              <span class="ae-rail-lbl" data-i18n="at_rail_voice">Voice Pro</span>
+            </button>
+            <button type="button" class="ae-rail-btn" data-ae-tab="eq" aria-pressed="false" data-i18n-title="at_rail_eq_t" title="Master EQ &amp; Reverb">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 9v6"/><path d="M22 12h-2"/>
+              </svg>
+              <span class="ae-rail-lbl" data-i18n="at_rail_eq">Master EQ</span>
+            </button>
+            <button type="button" class="ae-rail-btn" data-ae-tab="export" aria-pressed="false" data-i18n-title="at_rail_export_t" title="Export &amp; Project">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span class="ae-rail-lbl" data-i18n="at_rail_export">Export</span>
+            </button>
+          </nav>
+
+          <!-- Collapsible Tool Settings Overlay Drawer (Closed by Default) -->
+          <aside class="ae-drawer" id="aeDrawer" data-i18n-aria-label="at_aria_drawer" aria-label="Audio Inspector Drawer" aria-hidden="true">
+            <div class="ae-drawer-head">
+              <strong id="aeDrawerTitle" data-i18n="at_card_clip_t">Clip Inspector</strong>
+              <button type="button" class="ae-drawer-close" id="btnAeCloseDrawer" data-i18n-aria-label="at_btn_close" aria-label="Close">×</button>
+            </div>
+
+            <div class="ae-dock-body">
+              <!-- Drawer Panel 1: Clip FX & Auto Strip Silence -->
+              <div class="ae-tab-panel" role="tabpanel" data-ae-panel="clip">
+                <div class="at-card-head">
+                  <h3>
+                    <span class="at-track-tag" dir="ltr">T1</span>
+                    <span data-i18n="at_card_clip_t">Per-Clip Inspector</span>
+                  </h3>
+                  <div class="at-card-actions">
+                    <button type="button" class="at-reset-mini" id="btnAtMoveLeft" data-i18n-title="at_title_move_left" title="Move Clip Left">◀</button>
+                    <button type="button" class="at-reset-mini" id="btnAtMoveRight" data-i18n-title="at_title_move_right" title="Move Clip Right">▶</button>
+                    <button type="button" class="at-reset-mini" id="btnAtDupClip" data-i18n="at_btn_duplicate">Duplicate</button>
+                    <button type="button" class="at-reset-mini" id="btnAtResetClip" data-i18n="at_btn_reset">Reset</button>
+                  </div>
+                </div>
+
+                <div class="at-clip-banner">
+                  <strong id="atClipInspectorName">--</strong>
+                  <span class="at-val-badge" id="atClipInspectorDur" dir="ltr">0.00 s</span>
+                </div>
+
+                <div class="at-ctrl-grid-2">
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atClipGainSlider" data-i18n="at_lbl_clip_gain">Clip Volume</label>
+                      <span class="at-val-badge" id="atClipGainReadout" dir="ltr">100%</span>
+                    </div>
+                    <input type="range" id="atClipGainSlider" class="at-range" min="0" max="300" step="5" value="100">
+                  </div>
+
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atClipXfadeSlider" data-i18n="at_lbl_crossfade">Crossfade</label>
+                      <span class="at-val-badge" id="atClipXfadeReadout" dir="ltr">0.0 s</span>
+                    </div>
+                    <input type="range" id="atClipXfadeSlider" class="at-range" min="0" max="3" step="0.1" value="0">
+                  </div>
+
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atClipFadeInSlider" data-i18n="at_lbl_fade_in">Fade In</label>
+                      <span class="at-val-badge" id="atClipFadeInReadout" dir="ltr">0.0 s</span>
+                    </div>
+                    <input type="range" id="atClipFadeInSlider" class="at-range" min="0" max="10" step="0.1" value="0">
+                  </div>
+
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atClipFadeOutSlider" data-i18n="at_lbl_fade_out">Fade Out</label>
+                      <span class="at-val-badge" id="atClipFadeOutReadout" dir="ltr">0.0 s</span>
+                    </div>
+                    <input type="range" id="atClipFadeOutSlider" class="at-range" min="0" max="10" step="0.1" value="0">
+                  </div>
+
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atClipSpeedSlider" data-i18n="at_lbl_speed">Clip Speed</label>
+                      <span class="at-val-badge" id="atClipSpeedReadout" dir="ltr">1.00x</span>
+                    </div>
+                    <input type="range" id="atClipSpeedSlider" class="at-range" min="0.5" max="2.0" step="0.05" value="1.0">
+                  </div>
+
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atClipPitchSlider" data-i18n="at_lbl_pitch">Pitch Shift</label>
+                      <span class="at-val-badge" id="atClipPitchReadout" dir="ltr">0 st</span>
+                    </div>
+                    <input type="range" id="atClipPitchSlider" class="at-range" min="-12" max="12" step="1" value="0">
+                  </div>
+                </div>
+
+                <div class="at-silence-wrap ae-drawer-subcard">
+                  <span class="at-silence-lbl" data-i18n="at_lbl_silence">+ Silence</span>
+                  <div class="ae-silence-btns">
+                    <button type="button" class="at-silence-btn" data-at-silence="1" dir="ltr">1s</button>
+                    <button type="button" class="at-silence-btn" data-at-silence="2" dir="ltr">2s</button>
+                    <button type="button" class="at-silence-btn" data-at-silence="5" dir="ltr">5s</button>
+                  </div>
+                </div>
+
+                <!-- Auto Strip Silence Controls -->
+                <div class="ae-subbox">
+                  <div class="ae-subbox-head">
+                    <strong data-i18n="at_strip_t">Auto Strip Silence</strong>
+                    <button type="button" class="btn btn-primary btn-sm ae-mini-cta" id="btnAtStripSilenceDrawer" data-i18n="at_btn_strip_now">Strip Silence</button>
+                  </div>
+                  <div class="at-ctrl-grid-2">
+                    <div class="at-ctrl-block">
+                      <div class="at-ctrl-top">
+                        <label for="atStripThreshSlider" data-i18n="at_strip_thresh">Threshold</label>
+                        <span class="at-val-badge" id="atStripThreshReadout" dir="ltr">-38 dB</span>
+                      </div>
+                      <input type="range" id="atStripThreshSlider" class="at-range" min="-60" max="-15" step="1" value="-38">
+                    </div>
+                    <div class="at-ctrl-block">
+                      <div class="at-ctrl-top">
+                        <label for="atStripMinSlider" data-i18n="at_strip_min">Min Silence</label>
+                        <span class="at-val-badge" id="atStripMinReadout" dir="ltr">0.45 s</span>
+                      </div>
+                      <input type="range" id="atStripMinSlider" class="at-range" min="0.2" max="2.0" step="0.05" value="0.45">
+                    </div>
+                  </div>
+                  <div class="at-switch-row ae-switch-compact">
+                    <div class="at-switch-text">
+                      <strong data-i18n="at_strip_compact">Compact Gaps After Strip</strong>
+                      <span data-i18n="at_strip_compact_d">Automatically pull remaining clips closer together</span>
+                    </div>
+                    <button type="button" class="at-toggle-btn" id="btnAtStripCompact" aria-pressed="false" data-i18n="at_off">OFF</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drawer Panel 2: Voice Pro (Live Mic + Noise Gate/Clarity + Track 2 & Auto-Ducking) -->
+              <div class="ae-tab-panel" role="tabpanel" data-ae-panel="voice">
+                <!-- Live Mic Recording Box -->
+                <div class="ae-subbox">
+                  <div class="ae-subbox-head">
+                    <strong data-i18n="at_mic_t">Live Mic Recording</strong>
+                    <span class="at-val-badge" id="atMicTargetBadge" dir="ltr">T1</span>
+                  </div>
+                  <div class="ae-mic-row">
+                    <div class="ae-mic-target-group" role="group" data-i18n-aria-label="at_mic_target_aria" aria-label="Recording Target Track">
+                      <button type="button" class="at-preset-pill is-active" data-at-mic-target="1" data-i18n="at_mic_to_t1">Track 1</button>
+                      <button type="button" class="at-preset-pill" data-at-mic-target="2" data-i18n="at_mic_to_t2">Track 2</button>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm ae-mic-action-btn" id="btnAtMicDrawer" data-i18n="at_btn_mic_start">Record Mic</button>
+                  </div>
+                  <p class="ae-helper-note" id="atMicStatus" data-i18n="at_mic_ready">Records 100% locally onto the timeline with live waveform preview.</p>
+                </div>
+
+                <!-- One-Click Voice Clarity & Noise Gate -->
+                <div class="ae-subbox">
+                  <div class="at-switch-row ae-switch-compact">
+                    <div class="at-switch-text">
+                      <strong data-i18n="at_voice_clarity_t">One-Click Voice Clarity &amp; Noise Gate</strong>
+                      <span data-i18n="at_voice_clarity_d">80Hz rumble filter, background noise gate &amp; crisp vocal presence</span>
+                    </div>
+                    <button type="button" class="at-toggle-btn" id="btnAtVoiceClarity" aria-pressed="false" data-i18n="at_off">OFF</button>
+                  </div>
+                  <div class="at-ctrl-grid-2">
+                    <div class="at-ctrl-block">
+                      <div class="at-ctrl-top">
+                        <label for="atGateThreshSlider" data-i18n="at_gate_thresh">Noise Gate</label>
+                        <span class="at-val-badge" id="atGateThreshReadout" dir="ltr">-40 dB</span>
+                      </div>
+                      <input type="range" id="atGateThreshSlider" class="at-range" min="-55" max="-20" step="1" value="-40">
+                    </div>
+                    <div class="at-ctrl-block">
+                      <div class="at-ctrl-top">
+                        <label for="atPresenceSlider" data-i18n="at_presence_boost">Clarity Boost</label>
+                        <span class="at-val-badge" id="atPresenceReadout" dir="ltr">+4.5 dB</span>
+                      </div>
+                      <input type="range" id="atPresenceSlider" class="at-range" min="0" max="9" step="0.5" value="4.5">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Track 2: Background Music & Smart Auto-Ducking -->
+                <div class="ae-subbox">
+                  <div class="at-card-head">
+                    <h3>
+                      <span class="at-track-tag is-bed" dir="ltr">T2</span>
+                      <span data-i18n="at_card_bed_t">Background Music / Bed Track</span>
+                    </h3>
+                    <div class="at-card-actions">
+                      <button type="button" class="at-reset-mini" id="btnAtMuteBed" data-i18n="at_btn_mute">Mute</button>
+                      <button type="button" class="at-reset-mini" id="btnAtClearBed" data-i18n="at_btn_remove_bed">Remove</button>
+                    </div>
+                  </div>
+
+                  <div class="at-bed-box">
+                    <div class="at-bed-info">
+                      <strong id="atBedTitle" data-i18n="at_bed_empty">No background music added</strong>
+                      <span id="atBedDur" dir="ltr">--</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm at-tool-btn" id="btnAtAddBed" data-i18n="at_btn_add_bed">+ Add Music / SFX</button>
+                  </div>
+
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atBedVolSlider" data-i18n="at_lbl_bed_vol">Track 2 Mix Volume</label>
+                      <span class="at-val-badge" id="atBedVolReadout" dir="ltr">35%</span>
+                    </div>
+                    <input type="range" id="atBedVolSlider" class="at-range" min="0" max="200" step="5" value="35">
+                  </div>
+
+                  <div class="at-ctrl-grid-2">
+                    <div class="at-ctrl-block">
+                      <div class="at-ctrl-top">
+                        <label for="atBedFadeInSlider" data-i18n="at_lbl_fade_in">Fade In</label>
+                        <span class="at-val-badge" id="atBedFadeInReadout" dir="ltr">1.5 s</span>
+                      </div>
+                      <input type="range" id="atBedFadeInSlider" class="at-range" min="0" max="10" step="0.1" value="1.5">
+                    </div>
+                    <div class="at-ctrl-block">
+                      <div class="at-ctrl-top">
+                        <label for="atBedFadeOutSlider" data-i18n="at_lbl_fade_out">Fade Out</label>
+                        <span class="at-val-badge" id="atBedFadeOutReadout" dir="ltr">2.0 s</span>
+                      </div>
+                      <input type="range" id="atBedFadeOutSlider" class="at-range" min="0" max="10" step="0.1" value="2.0">
+                    </div>
+                  </div>
+
+                  <!-- Smart Auto-Ducking Toggle -->
+                  <div class="at-switch-row ae-switch-compact">
+                    <div class="at-switch-text">
+                      <strong data-i18n="at_autoduck_t">Smart Auto-Ducking</strong>
+                      <span data-i18n="at_autoduck_d">Automatically lowers Track 2 music whenever Track 1 speech plays</span>
+                    </div>
+                    <button type="button" class="at-toggle-btn" id="btnAtAutoDuck" aria-pressed="false" data-i18n="at_off">OFF</button>
+                  </div>
+
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atDuckDepthSlider" data-i18n="at_duck_depth">Ducking Depth</label>
+                      <span class="at-val-badge" id="atDuckDepthReadout" dir="ltr">55%</span>
+                    </div>
+                    <input type="range" id="atDuckDepthSlider" class="at-range" min="15" max="85" step="5" value="55">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drawer Panel 3: Master EQ, Auto-Balance & Reverb -->
+              <div class="ae-tab-panel" role="tabpanel" data-ae-panel="eq">
+                <div class="at-card-head">
+                  <h3 data-i18n="at_card_eq_t">Master EQ, Auto-Balance &amp; Reverb</h3>
+                  <button type="button" class="at-reset-mini" id="btnAtResetMasterFx" data-i18n="at_btn_reset">Reset</button>
+                </div>
+
+                <div class="at-preset-row" role="group" data-i18n-aria-label="at_eq_aria" aria-label="EQ Presets">
+                  <button type="button" class="at-preset-pill is-active" data-at-eq="flat" data-i18n="at_eq_flat">Flat Natural</button>
+                  <button type="button" class="at-preset-pill" data-at-eq="podcast" data-i18n="at_eq_podcast">Podcast Voice Clarity</button>
+                  <button type="button" class="at-preset-pill" data-at-eq="bass" data-i18n="at_eq_bass">Bass Boost</button>
+                </div>
+
+                <div class="at-ctrl-grid-3">
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atEqBassSlider" data-i18n="at_lbl_bass">Bass</label>
+                      <span class="at-val-badge" id="atEqBassReadout" dir="ltr">0 dB</span>
+                    </div>
+                    <input type="range" id="atEqBassSlider" class="at-range" min="-12" max="12" step="0.5" value="0">
+                  </div>
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atEqMidSlider" data-i18n="at_lbl_mid">Mid</label>
+                      <span class="at-val-badge" id="atEqMidReadout" dir="ltr">0 dB</span>
+                    </div>
+                    <input type="range" id="atEqMidSlider" class="at-range" min="-12" max="12" step="0.5" value="0">
+                  </div>
+                  <div class="at-ctrl-block">
+                    <div class="at-ctrl-top">
+                      <label for="atEqTrebleSlider" data-i18n="at_lbl_treble">Treble</label>
+                      <span class="at-val-badge" id="atEqTrebleReadout" dir="ltr">0 dB</span>
+                    </div>
+                    <input type="range" id="atEqTrebleSlider" class="at-range" min="-12" max="12" step="0.5" value="0">
+                  </div>
+                </div>
+
+                <div class="at-ctrl-block">
+                  <div class="at-ctrl-top">
+                    <label for="atReverbSlider" data-i18n="at_lbl_reverb">Studio Reverb / Echo</label>
+                    <span class="at-val-badge" id="atReverbReadout" dir="ltr">0%</span>
+                  </div>
+                  <input type="range" id="atReverbSlider" class="at-range" min="0" max="100" step="2" value="0">
+                </div>
+
+                <div class="at-switch-row">
+                  <div class="at-switch-text">
+                    <strong data-i18n="at_lbl_autobalance">Auto-Balance Volume (Loudness Normalizer)</strong>
+                    <span data-i18n="at_desc_autobalance">Levels quiet whispers and loud peaks cleanly via broadcast dynamics</span>
+                  </div>
+                  <button type="button" class="at-toggle-btn" id="btnAtAutoBalance" aria-pressed="false" data-i18n="at_off">OFF</button>
+                </div>
+              </div>
+
+              <!-- Drawer Panel 4: Export & .aproj Project -->
+              <div class="ae-tab-panel" role="tabpanel" data-ae-panel="export">
+                <div class="at-card-head">
+                  <h3 data-i18n="at_card_export_t">Master Export &amp; Project</h3>
+                </div>
+
+                <div class="at-format-list ae-format-stack" role="radiogroup" data-i18n-aria-label="at_export_aria" aria-label="Export Format">
+                  <button type="button" class="at-format-opt is-active" data-at-format="mp3" aria-checked="true">
+                    <div>
+                      <strong data-i18n="at_fmt_mp3_t">MP3 Standard Audio</strong>
+                      <span data-i18n="at_fmt_mp3_d">Universal compressed MP3 master mix</span>
+                    </div>
+                    <span class="at-fmt-tag" dir="ltr">MP3</span>
+                  </button>
+                  <button type="button" class="at-format-opt" data-at-format="wav" aria-checked="false">
+                    <div>
+                      <strong data-i18n="at_fmt_wav_t">WAV Studio Lossless</strong>
+                      <span data-i18n="at_fmt_wav_d">16-bit PCM master mix</span>
+                    </div>
+                    <span class="at-fmt-tag" dir="ltr">WAV</span>
+                  </button>
+                  <button type="button" class="at-format-opt" data-at-format="compressed" aria-checked="false">
+                    <div>
+                      <strong data-i18n="at_fmt_comp_t">Compressed OGG / WebM</strong>
+                      <span data-i18n="at_fmt_comp_d">Compact Opus master mix</span>
+                    </div>
+                    <span class="at-fmt-tag" id="atCompressedTag" dir="ltr">OGG/WEBM</span>
+                  </button>
+                </div>
+
+                <!-- MP3 Bitrate Selector -->
+                <div class="ae-subbox ae-export-subbox" id="atMp3BitrateBox">
+                  <div class="ae-export-row">
+                    <span class="ae-export-label" data-i18n="at_lbl_bitrate">MP3 Bitrate</span>
+                    <div class="ae-export-pills" role="group" data-i18n-aria-label="at_lbl_bitrate" aria-label="MP3 Bitrate" dir="ltr">
+                      <button type="button" class="at-preset-pill" data-at-bitrate="128" aria-pressed="false">128 kbps</button>
+                      <button type="button" class="at-preset-pill is-active" data-at-bitrate="192" aria-pressed="true">192 kbps</button>
+                      <button type="button" class="at-preset-pill" data-at-bitrate="320" aria-pressed="false">320 kbps</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Output Channels Switcher & Filename -->
+                <div class="ae-subbox ae-export-subbox">
+                  <div class="ae-export-row" id="atExportChBox">
+                    <span class="ae-export-label" data-i18n="at_lbl_channels">Channels</span>
+                    <div class="ae-export-pills" role="group" data-i18n-aria-label="at_lbl_channels" aria-label="Channels">
+                      <button type="button" class="at-preset-pill is-active" data-at-channels="2" aria-pressed="true" data-i18n="at_ch_stereo">Stereo</button>
+                      <button type="button" class="at-preset-pill" data-at-channels="1" aria-pressed="false" data-i18n="at_ch_mono">Mono</button>
+                    </div>
+                  </div>
+                  <div class="ae-export-field">
+                    <label for="atExportFilenameInput" class="ae-export-label" data-i18n="at_lbl_filename">Output Filename</label>
+                    <input type="text" id="atExportFilenameInput" class="ae-export-input" maxlength="80" autocomplete="off" spellcheck="false" value="master_mix" dir="ltr">
+                  </div>
+                </div>
+
+                <div class="at-export-progress ae-export-progress-row hide" id="atExportProgressWrap" aria-live="polite">
+                  <span id="atExportStatusText" data-i18n="at_exporting">Rendering multi-track master mix…</span>
+                  <button type="button" class="btn btn-secondary btn-sm ae-cancel-export-btn" id="btnAtCancelExport" data-i18n="at_btn_cancel">Cancel</button>
+                </div>
+
+                <button type="button" class="btn btn-primary at-export-btn" id="btnAtExport">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span id="atExportBtnLabel" data-i18n="at_btn_export_master">Export Master Mix</span>
+                </button>
+
+                <div class="ae-proj-btn-row">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnAtDrawerSaveProj" data-i18n="at_btn_save_proj">Save .aproj</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnAtDrawerOpenProj" data-i18n="at_btn_open_proj">Open .aproj</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Column 2: 3-Row Studio Workspace [46px Top Bar | 1fr Spacious Canvas | 48px Transport + VU Bar] -->
+          <div class="ae-workspace-column">
+            <!-- Row 1 (46px fixed): Top Action Toolbar -->
+            <div class="ae-top-bar">
+              <div class="ae-top-group">
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn" id="btnAtClear" data-i18n="at_btn_new_proj">New Project</button>
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn" id="btnAtOpenProj" data-i18n="at_btn_open_proj">Open .aproj</button>
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn" id="btnAtSaveProj" data-i18n="at_btn_save_proj" data-i18n-title="at_title_save_proj" title="Save .aproj (Ctrl+S)">Save .aproj</button>
+                <button type="button" class="btn btn-primary btn-sm ae-bar-btn" id="btnAtAddMedia">
+                  <span aria-hidden="true">+</span>
+                  <span data-i18n="at_btn_add_media">Add Audio / Video</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn ae-mic-btn" id="btnAtMicRecord" aria-pressed="false" data-i18n-title="at_title_mic" title="Record Mic (R)">
+                  <span class="ae-rec-dot" aria-hidden="true"></span>
+                  <span id="btnAtMicLabel" data-i18n="at_btn_mic">Record Mic</span>
+                  <span class="ae-mic-timer hide" id="atMicTimer" dir="ltr">00:00</span>
+                </button>
+              </div>
+
+              <div class="ae-top-group">
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn is-active" id="btnAtToolSelect" aria-pressed="true" data-i18n="at_tool_select" data-i18n-title="at_title_select" title="Select Tool (V)">Select</button>
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn" id="btnAtToolScissors" aria-pressed="false" data-i18n-title="at_title_scissors" title="Razor Cut Tool (C)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                  </svg>
+                  <span data-i18n="at_tool_scissors">Scissors</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn is-danger" id="btnAtDeleteClip" data-i18n="at_btn_delete_clip" data-i18n-title="at_title_delete" title="Delete Selected Clip (Del)">Delete</button>
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn" id="btnAtStripSilence" data-i18n="at_btn_strip_short">Strip Silence</button>
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn" id="btnAtUndo" disabled data-i18n="at_btn_undo" data-i18n-title="at_title_undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+                <button type="button" class="btn btn-secondary btn-sm ae-bar-btn" id="btnAtRedo" disabled data-i18n="at_btn_redo" data-i18n-title="at_title_redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+                <div class="at-zoom-group ae-zoom-compact" dir="ltr" role="group" data-i18n-aria-label="at_aria_zoom" aria-label="Timeline Zoom">
+                  <button type="button" class="btn btn-secondary btn-sm ae-bar-btn ae-sq-btn" id="btnAtZoomOut" data-i18n-aria-label="at_aria_zout" aria-label="Zoom Out">−</button>
+                  <span class="at-zoom-pill" id="atZoomReadout">1x</span>
+                  <button type="button" class="btn btn-secondary btn-sm ae-bar-btn ae-sq-btn" id="btnAtZoomIn" data-i18n-aria-label="at_aria_zin" aria-label="Zoom In">+</button>
+                  <button type="button" class="btn btn-secondary btn-sm ae-bar-btn" id="btnAtZoomReset" data-i18n="at_btn_zoom_reset">Fit</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2 (1fr — ~80% Viewport Height): Spacious Multi-Track DAW Canvas -->
+            <div class="ae-stage-card">
+              <div class="ae-stage-head">
+                <div class="ae-stage-meta">
+                  <span class="at-live-dot" aria-hidden="true"></span>
+                  <span class="at-filename" id="atProjectTitle">master_mix</span>
+                  <span class="at-meta-pill"><span data-i18n="at_meta_clips">Clips</span>: <strong id="atMetaClips" dir="ltr">0</strong></span>
+                  <span class="at-meta-pill"><span data-i18n="at_meta_rate">Rate</span>: <strong id="atMetaRate" dir="ltr">44.1 kHz</strong></span>
+                  <span class="at-meta-pill"><span data-i18n="at_lbl_sel_clip">Selected</span>: <strong id="atSelClipTitle">--</strong></span>
+                </div>
+
+                <div class="ae-stage-actions">
+                  <button type="button" class="ae-snap-btn is-active" id="btnAtSnap" aria-pressed="true" data-i18n-title="at_title_snap" data-i18n-aria-label="at_title_snap" title="Toggle Magnetic Snap (align clips neatly)" aria-label="Toggle Magnetic Snap (align clips neatly)">
+                    <span aria-hidden="true">🧲</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm ae-split-pill" id="btnAtSplit" data-i18n="at_btn_split" data-i18n-title="at_title_split" title="Split at Playhead (S)">Split</button>
+                  <span class="ae-hint-chip" data-i18n="at_lbl_hint_drag">Drag edges to trim · Corner dots to fade · Body to move freely</span>
+                </div>
+              </div>
+
+              <!-- Horizontal Scrollable Multi-Track Canvas (strictly LTR time axis) -->
+              <div class="at-timeline-scroll ae-timeline-scroll" id="atTimelineScroll" dir="ltr">
+                <div class="at-wave-stage ae-wave-stage" id="atWaveStage" dir="ltr">
+                  <canvas id="atWaveCanvas" class="at-wave-canvas"></canvas>
+                  <button type="button" class="at-handle at-handle-start is-hidden" id="atHandleStart" data-i18n-aria-label="at_aria_trim_start" aria-label="Selected Clip Trim In Handle" tabindex="0">
+                    <span class="at-handle-grip">⟨</span>
+                    <span class="at-handle-line"></span>
+                  </button>
+                  <button type="button" class="at-handle at-handle-end is-hidden" id="atHandleEnd" data-i18n-aria-label="at_aria_trim_end" aria-label="Selected Clip Trim Out Handle" tabindex="0">
+                    <span class="at-handle-grip">⟩</span>
+                    <span class="at-handle-line"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Always-Visible Horizontal Timeline Scroll & Pan Bar -->
+              <div class="at-pan-row ae-pan-row" id="atPanRow" dir="ltr">
+                <span class="at-pan-lbl" data-i18n="at_pan_lbl">Pan</span>
+                <input type="range" id="atPanSlider" class="at-pan-slider" min="0" max="1" step="0.001" value="0" data-i18n-aria-label="at_aria_pan" aria-label="Waveform Timeline Pan">
+              </div>
+            </div>
+
+            <!-- Row 3 (48px fixed): Compact Bottom Transport & Live Stereo VU Meter Bar -->
+            <div class="ae-transport-bar">
+              <div class="ae-tp-left">
+                <button type="button" class="btn btn-primary btn-sm ae-tp-btn" id="btnAtPlayAll">
+                  <span aria-hidden="true">▶</span>
+                  <span data-i18n="at_btn_play_mix">Play All</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm ae-tp-btn" id="btnAtPlayClip">
+                  <span aria-hidden="true">▶</span>
+                  <span data-i18n="at_btn_play_clip">Play Selected</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm ae-tp-btn" id="btnAtStop">
+                  <span aria-hidden="true">■</span>
+                  <span data-i18n="at_btn_stop">Stop</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm ae-tp-btn at-loop-btn" id="btnAtLoop" aria-pressed="false">
+                  <span aria-hidden="true">↻</span>
+                  <span data-i18n="at_btn_loop">Loop</span>
+                </button>
+                <div class="ae-tc-pill" dir="ltr">
+                  <strong id="atPlayheadReadout">00:00.00</strong>
+                  <span>/</span>
+                  <span id="atOutputDur">00:00.00</span>
+                </div>
+              </div>
+
+              <!-- Compact Live Stereo VU Meter -->
+              <div class="ae-vu-inline" dir="ltr">
+                <span class="ae-vu-lbl" data-i18n="at_lbl_vu_short">VU</span>
+                <canvas id="atVuCanvas" class="ae-vu-canvas"></canvas>
+                <strong id="atVuPeakReadout" class="ae-vu-db">-∞ dB</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Centered Backdrop-Blur Start Project Modal (Matching Video & Photo Studios) -->
+  <div class="editor-start-overlay ae-start-overlay" id="atStartModal" role="dialog" aria-modal="true" aria-labelledby="atStartTitle">
+    <div class="editor-start-modal ae-start-modal">
+      <button type="button" class="editor-start-close" id="btnAtStartClose" data-i18n-aria-label="at_btn_close" aria-label="Close">×</button>
+      <div class="editor-start-header">
+        <span class="badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12h2"/><path d="M6 8v8"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 9v6"/><path d="M22 12h-2"/>
+          </svg>
+          <span data-i18n="t_audio_trim_t">Audio Editor Studio</span>
+        </span>
+        <h2 id="atStartTitle" data-i18n="at_start_title">Start Your Audio Project</h2>
+        <p data-i18n="at_start_subtitle">100% private client-side Multi-Track DAW &amp; Video-to-Audio Extractor. Import audio or extract tracks from videos, record your mic live, mix music with Auto-Ducking, and export MP3 or WAV locally.</p>
+      </div>
+
+      <div class="editor-start-grid">
+        <!-- Primary Card: New Audio Project -->
+        <div class="editor-start-card editor-start-card-primary">
+          <div class="esc-head">
+            <div class="ve-start-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <h3 data-i18n="at_start_new_t">New Audio Project</h3>
+              <p data-i18n="at_start_new_d">Import audio or extract soundtracks from local videos (MP4, WebM, MOV, MKV), record from your mic, and export MP3 or WAV.</p>
+            </div>
+          </div>
+
+          <div class="at-drop-formats ae-start-formats" aria-hidden="true">
+            <span class="at-fmt-pill">MP3</span>
+            <span class="at-fmt-pill">WAV</span>
+            <span class="at-fmt-pill">M4A</span>
+            <span class="at-fmt-pill">OGG</span>
+            <span class="at-fmt-pill">FLAC</span>
+            <span class="at-fmt-pill is-video">MP4</span>
+            <span class="at-fmt-pill is-video">WebM</span>
+            <span class="at-fmt-pill is-video">MOV</span>
+            <span class="at-fmt-pill is-video">MKV</span>
+          </div>
+
+          <div class="ae-start-btn-stack">
+            <button type="button" class="btn btn-primary btn-block ae-start-cta" id="btnAtBrowse" data-i18n="at_btn_browse">Import Audio / Video</button>
+            <div class="ae-start-split-btns">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAtStartMic" data-i18n="at_btn_record_mic">Record from Mic</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAtStartBlank" data-i18n="at_btn_blank_studio">Blank Studio</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Column: Demo Session + Open .aproj / Dropzone -->
+        <div class="editor-start-side">
+          <!-- Card 1: Demo Multi-Track Session -->
+          <div class="editor-start-card">
+            <div class="esc-head">
+              <div class="ve-start-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="at_demo_card_t">Demo Multi-Track Session</h3>
+                <p data-i18n="at_demo_card_d">Load a ready 2-track session with speech segments on Track 1 and background music on Track 2.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm btn-block" id="btnAtDemo" data-i18n="at_btn_demo">Load Demo Multi-Track Session</button>
+          </div>
+
+          <!-- Card 2: Open Saved Project (.aproj) or Drop Media -->
+          <div class="editor-start-card ve-start-drop" id="atDropzone" tabindex="0" role="button" data-i18n-aria-label="at_start_drop_aria" aria-label="Open saved project or media from device">
+            <div class="esc-head">
+              <div class="ve-start-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="at_open_card_t">Open Saved Project (.aproj)</h3>
+                <p data-i18n="at_open_card_d">Drop or browse a saved .aproj timeline file or any audio/video file from your device.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-block" id="btnAtStartOpenProj" data-i18n="at_btn_browse_proj">Browse .aproj or Media</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/audio-trimmer.js"></script>
+</body>
+</html>

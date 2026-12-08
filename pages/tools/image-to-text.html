@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to Text (OCR) Studio — imgsfix</title>
+  <meta name="description" content="Extract Arabic and English text from photos, screenshots, receipts, and documents 100% locally in your browser with interactive cropping and Word/TXT export.">
+  <link rel="stylesheet" href="/assets/cairo.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <section class="page-head">
+    <div class="container">
+      <span class="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/><path d="M7 8h6"/><path d="M7 16h8"/>
+        </svg>
+        <span data-i18n="t_ocr_t">Image to Text (OCR)</span>
+      </span>
+      <h1 data-i18n="t_ocr_t">Image to Text (OCR)</h1>
+      <p data-i18n="t_ocr_d">Extract editable Arabic and English text from photos, screenshots, and scanned documents 100% locally inside your browser.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html" data-i18n="bc_home">Home</a><span class="sep">/</span>
+        <a href="../../index.html#categories" data-i18n="nav_tools">Tools</a><span class="sep">/</span>
+        <a href="../categories/text.html" data-i18n="cat_text_t">Text Tools</a><span class="sep">/</span>
+        <span data-i18n="t_ocr_t">Image to Text (OCR)</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="ocr-workspace">
+        <!-- Left / Top Panel: Image Input, Interactive Crop & OCR Controls -->
+        <div class="ocr-panel">
+          <div class="ocr-panel-head">
+            <h2>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>
+              </svg>
+              <span data-i18n="ocr_panel_input">Source Image</span>
+            </h2>
+            <span class="ocr-dim-note" id="imgMetaNote"></span>
+          </div>
+
+          <div class="ocr-toolbar">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnUploadImage">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span data-i18n="ocr_btn_upload">Upload / Camera</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnPasteImage">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              </svg>
+              <span data-i18n="ocr_btn_paste">Paste Image</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnRotateLeft" disabled data-i18n-title="ocr_rot_left" title="Rotate -90°">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              <span>-90°</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnRotateRight" disabled data-i18n-title="ocr_rot_right" title="Rotate +90°">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+              </svg>
+              <span>+90°</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnToggleCrop" disabled aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+              </svg>
+              <span data-i18n="ocr_btn_crop">Area Crop</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm hide" id="btnResetCrop" data-i18n="ocr_btn_reset_crop">Reset Selection</button>
+            <button type="button" class="btn btn-secondary btn-sm ts-btn-clear" id="btnClearImage" disabled data-i18n="tc_clear">Clear</button>
+            <input type="file" id="fileInput" accept="image/*" class="hide">
+          </div>
+
+          <div class="ocr-stage" id="ocrStage">
+            <div class="ocr-drop-zone" id="ocrDropZone" tabindex="0" role="button" aria-label="Upload or drop image">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1.5"/>
+              </svg>
+              <strong data-i18n="ocr_drop_title">Drop an image, choose a photo, or press Ctrl+V</strong>
+              <span data-i18n="ocr_drop_sub">JPG, PNG, WebP, BMP, GIF (max 25MB) · 100% private in-browser</span>
+              <div class="ocr-drop-ctas">
+                <button type="button" class="btn btn-primary btn-sm" id="btnBrowseEmpty" data-i18n="ocr_btn_browse">Choose Image</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnPasteEmpty" data-i18n="ocr_btn_paste">Paste Image</button>
+              </div>
+            </div>
+
+            <div class="ocr-canvas-wrap hide" id="ocrCanvasWrap">
+              <canvas id="ocrPreviewCanvas"></canvas>
+              <canvas id="ocrCropOverlay"></canvas>
+            </div>
+          </div>
+
+          <div class="ocr-crop-hint hide" id="ocrCropHint"></div>
+
+          <div class="ocr-settings">
+            <div class="ocr-setting-field">
+              <label for="ocrLang" data-i18n="ocr_lang_label">Recognition Language</label>
+              <select id="ocrLang" class="select-input">
+                <option value="ara+eng" selected data-i18n="ocr_lang_ara_eng">Arabic + English (Default)</option>
+                <option value="ara" data-i18n="ocr_lang_ara">Arabic Only</option>
+                <option value="eng" data-i18n="ocr_lang_eng">English Only</option>
+              </select>
+            </div>
+
+            <label class="ocr-toggle-field" for="optEnhanceOcr">
+              <input type="checkbox" id="optEnhanceOcr" checked>
+              <span data-i18n="ocr_opt_enhance">Smart Contrast Pre-Processing</span>
+            </label>
+          </div>
+
+          <div class="ocr-accuracy-note" role="note">
+            <p data-i18n="ocr_note_p1">Note: This tool is designed to handle printed text, screenshots, and documents; using clear images is recommended for the best results. It also supports reading handwritten text provided the writing is clear, though recognition accuracy may reach around 50% or less.</p>
+            <p data-i18n="ocr_note_p2">For the highest possible accuracy when extracting Arabic text, selecting the "Arabic Only" option is recommended.</p>
+          </div>
+
+          <div class="ocr-action-row">
+            <button type="button" class="btn btn-primary" id="btnExtract" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>
+              </svg>
+              <span data-i18n="ocr_btn_extract">Extract Text</span>
+            </button>
+            <button type="button" class="btn btn-secondary hide" id="btnCancelOcr" data-i18n="modal_cancel">Cancel</button>
+          </div>
+
+          <div class="ocr-progress-wrap hide" id="ocrProgressWrap" aria-live="polite">
+            <div class="ocr-progress-head">
+              <span id="ocrProgressStatus"></span>
+              <strong id="ocrProgressPct">0%</strong>
+            </div>
+            <div class="ocr-progress-track">
+              <div class="ocr-progress-fill" id="ocrProgressBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right / Bottom Panel: Extracted Text Workspace & Post-OCR Tools -->
+        <div class="ocr-panel">
+          <div class="ocr-panel-head">
+            <h2>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>
+              </svg>
+              <span data-i18n="ocr_panel_output">Extracted Text</span>
+            </h2>
+            <div class="ocr-stats-meta">
+              <span class="ocr-conf-stat hide" id="ocrConfidence"></span>
+              <span class="ocr-stat-item"><span data-i18n="ts_words">Words</span>: <strong id="outWords">0</strong></span>
+              <span class="ocr-stat-item"><span data-i18n="ts_chars">Characters</span>: <strong id="outChars">0</strong></span>
+            </div>
+          </div>
+
+          <div class="ocr-output-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopy" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-i18n="ocr_btn_copy">Copy Text</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm ts-speak-btn" id="btnListen" disabled aria-pressed="false" data-i18n="ts_btn_listen">Listen</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnFixLines" disabled data-i18n="ocr_btn_fix_lines">Fix Broken Lines</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnSendToFormatter" disabled data-i18n="ocr_btn_formatter">Open in Text Formatter</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadTxt" disabled data-i18n="ocr_btn_txt">Download .txt</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadDoc" disabled data-i18n="ocr_btn_doc">Word (.doc)</button>
+            <button type="button" class="btn btn-secondary btn-sm ts-btn-clear" id="btnClearText" disabled data-i18n="tc_clear">Clear</button>
+          </div>
+
+          <textarea id="ocrOutput" class="ocr-textarea" dir="auto" data-i18n-ph="ocr_output_ph" placeholder="Extracted text will appear here for instant proofreading and editing…"></textarea>
+
+          <div class="ocr-entities-bar hide" id="ocrEntitiesBar">
+            <div class="ocr-entities-head">
+              <span data-i18n="ocr_entities_title">Quick-Extract Contacts &amp; Links</span>
+              <span class="ocr-entities-hint" data-i18n="ocr_entities_hint">Click any item to copy</span>
+            </div>
+            <div class="ocr-entities-list" id="ocrEntitiesList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/image-to-text.js"></script>
+</body>
+</html>

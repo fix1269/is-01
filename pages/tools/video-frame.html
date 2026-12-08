@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Video Frame Grabber &amp; Burst Capture Studio — imgsfix</title>
+  <meta name="description" content="Step through local MP4, WebM, MOV, and MKV videos frame-by-frame, run smart auto-burst captures, and export native-resolution PNG, JPG, WebP snapshots or ZIP packs 100% locally in your browser.">
+  <link rel="stylesheet" href="/assets/cairo.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="vf-page">
+  <section class="page-head vf-page-head">
+    <div class="container">
+      <span class="badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 12h18"/><path d="M3 7h4"/><path d="M3 17h4"/><path d="M17 7h4"/><path d="M17 17h4"/>
+        </svg>
+        <span data-i18n="t_video_frame_t">Pro Video Frame Grabber</span>
+      </span>
+      <h1 data-i18n="t_video_frame_t">Pro Video Frame Grabber</h1>
+      <p data-i18n="t_video_frame_d">Step through local videos frame-by-frame, run smart auto-burst captures, and export native-resolution PNG, JPG, WebP snapshots or .ZIP packs 100% locally in your browser.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html" data-i18n="bc_home">Home</a><span class="sep">/</span>
+        <a href="../../index.html#categories" data-i18n="nav_tools">Tools</a><span class="sep">/</span>
+        <a href="../categories/media.html" data-i18n="cat_media_t">Video &amp; Audio</a><span class="sep">/</span>
+        <span data-i18n="t_video_frame_t">Pro Video Frame Grabber</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section-sm vf-section">
+    <div class="container vf-container">
+      <!-- Step-by-Step Bilingual Usage Hint Banner -->
+      <div class="vf-usage-banner" role="note">
+        <svg class="vf-usage-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+        </svg>
+        <p data-i18n="vf_usage_hint">How to use: 1. Drop or choose a video (MP4, WebM, MOV, MKV, OGG) — 100% private in your browser → 2. Scrub the timeline or step frame-by-frame (-1/+1 frame) → 3. Click Capture Current Frame or Auto-Burst (5/10/20 frames), then download as PNG, JPG, WebP, or .ZIP.</p>
+      </div>
+
+      <!-- Hidden Video File Input -->
+      <input type="file" id="vfFileInput" class="vf-file-input" accept="video/mp4,video/webm,video/quicktime,video/x-matroska,video/ogg,video/*">
+
+      <!-- Dropzone State (Visible before video load) -->
+      <div class="vf-dropzone" id="vfDropzone" tabindex="0" role="button" aria-label="Choose video">
+        <div class="vf-drop-badge" data-i18n="vf_studio_badge">Video Frame Extraction Studio</div>
+        <div class="vf-drop-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M7 4v16"/><path d="M17 4v16"/><polygon points="10.5 9.5 15 12 10.5 14.5 10.5 9.5"/>
+          </svg>
+        </div>
+        <h2 data-i18n="vf_drop_t">Drop a video here or browse</h2>
+        <p data-i18n="vf_drop_d">Processed 100% privately in your browser — your video never leaves your device.</p>
+        <div class="vf-drop-formats" aria-hidden="true">
+          <span class="vf-fmt-pill">MP4</span>
+          <span class="vf-fmt-pill">WebM</span>
+          <span class="vf-fmt-pill">MOV</span>
+          <span class="vf-fmt-pill">MKV</span>
+          <span class="vf-fmt-pill">OGG</span>
+        </div>
+        <button type="button" class="btn btn-primary vf-browse-btn" id="btnVfBrowse" data-i18n="vf_btn_browse">Choose Video</button>
+      </div>
+
+      <!-- Error Banner -->
+      <div class="vf-error-banner hide" id="vfErrorBanner" role="alert"></div>
+
+      <!-- Active Broadcast Studio Workspace -->
+      <div class="vf-workspace hide" id="vfWorkspace">
+        <!-- Source & Video Metadata Bar -->
+        <div class="vf-source-bar">
+          <div class="vf-source-info">
+            <span class="vf-live-dot" aria-hidden="true"></span>
+            <span class="vf-filename" id="vfFileName">video.mp4</span>
+            <div class="vf-meta-pills" id="vfMetaPills">
+              <span class="vf-meta-pill"><span data-i18n="vf_meta_res">Resolution</span>: <strong id="vfMetaRes">--</strong></span>
+              <span class="vf-meta-pill"><span data-i18n="vf_meta_dur">Duration</span>: <strong id="vfMetaDur" dir="ltr">00:00.00</strong></span>
+              <span class="vf-meta-pill"><span data-i18n="vf_meta_ar">Aspect</span>: <strong id="vfMetaAr" dir="ltr">--</strong></span>
+            </div>
+          </div>
+          <div class="vf-source-actions">
+            <button type="button" class="btn btn-secondary btn-sm vf-hdr-btn" id="btnVfReplace" data-i18n="vf_btn_replace">Replace Video</button>
+            <button type="button" class="btn btn-secondary btn-sm vf-hdr-btn" id="btnVfClearVideo" data-i18n="vf_btn_unload">Unload</button>
+          </div>
+        </div>
+
+        <!-- Main Broadcast Monitor & Controls Grid -->
+        <div class="vf-studio-grid">
+          <!-- Left/Main: Broadcast Video Monitor + Timeline + Transport -->
+          <div class="vf-monitor-card">
+            <div class="vf-video-stage" id="vfVideoStage">
+              <video id="vfVideo" class="vf-video-el" playsinline preload="metadata" crossorigin="anonymous"></video>
+              <div class="vf-shutter-flash" id="vfShutterFlash" aria-hidden="true"></div>
+            </div>
+
+            <!-- Timeline Scrubber -->
+            <div class="vf-scrubber-bar">
+              <div class="vf-timecode-row" dir="ltr">
+                <span class="vf-tc-current" id="vfTcCurrent">00:00.00</span>
+                <span class="vf-tc-sep">/</span>
+                <span class="vf-tc-total" id="vfTcTotal">00:00.00</span>
+              </div>
+              <div class="vf-scrubber-wrap" dir="ltr">
+                <input type="range" id="vfScrubber" class="vf-scrubber" min="0" max="1000" step="1" value="0" aria-label="Video Timeline Scrubber">
+              </div>
+            </div>
+
+            <!-- Primary Transport Action Row + Prominent Capture Button -->
+            <div class="vf-transport-deck">
+              <div class="vf-transport-btns" dir="ltr">
+                <button type="button" class="btn btn-secondary btn-sm vf-tp-btn" id="btnVfStepBack1s" title="-1s (Shift + Left)">
+                  <span>-1s</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm vf-tp-btn" id="btnVfStepBack1f" title="-1 Frame (Left Arrow)">
+                  <span data-i18n="vf_btn_prev_frame">-1 Frame</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm vf-tp-btn vf-tp-play" id="btnVfPlayPause" title="Play / Pause (Space)">
+                  <span id="vfPlayIcon" aria-hidden="true">▶</span>
+                  <span id="vfPlayLabel" data-i18n="vf_btn_play">Play</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm vf-tp-btn" id="btnVfStepFwd1f" title="+1 Frame (Right Arrow)">
+                  <span data-i18n="vf_btn_next_frame">+1 Frame</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm vf-tp-btn" id="btnVfStepFwd1s" title="+1s (Shift + Right)">
+                  <span>+1s</span>
+                </button>
+              </div>
+
+              <button type="button" class="btn btn-primary vf-capture-btn" id="btnVfCapture">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span data-i18n="vf_btn_capture">Capture Current Frame</span>
+              </button>
+            </div>
+
+            <!-- Compact Inline Speed & Smart Auto-Burst Bar -->
+            <div class="vf-utility-deck">
+              <div class="vf-speed-group" role="group" aria-label="Playback Speed">
+                <span class="vf-speed-lbl" data-i18n="vf_speed_lbl">Speed</span>
+                <div class="vf-speed-pills" dir="ltr">
+                  <button type="button" class="vf-speed-pill" data-vf-speed="0.25">0.25x</button>
+                  <button type="button" class="vf-speed-pill" data-vf-speed="0.5">0.5x</button>
+                  <button type="button" class="vf-speed-pill is-active" data-vf-speed="1">1x</button>
+                  <button type="button" class="vf-speed-pill" data-vf-speed="2">2x</button>
+                </div>
+              </div>
+
+              <div class="vf-burst-inline">
+                <span class="vf-burst-title" data-i18n="vf_burst_title" title="Evenly spaced across timeline">Smart Auto-Burst</span>
+                <div class="vf-burst-actions">
+                  <button type="button" class="btn btn-secondary btn-sm vf-burst-btn" data-vf-burst="5" data-i18n="vf_burst_5">5 Frames</button>
+                  <button type="button" class="btn btn-secondary btn-sm vf-burst-btn" data-vf-burst="10" data-i18n="vf_burst_10">10 Frames</button>
+                  <button type="button" class="btn btn-secondary btn-sm vf-burst-btn" data-vf-burst="20" data-i18n="vf_burst_20">20 Frames</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Auto-Burst Progress Bar -->
+            <div class="vf-burst-progress hide" id="vfBurstProgressWrap" aria-live="polite">
+              <div class="vf-burst-prog-top">
+                <span id="vfBurstStatusText" data-i18n="vf_burst_running">Capturing frames…</span>
+                <div class="vf-burst-prog-right">
+                  <strong id="vfBurstCountText" dir="ltr">0 / 0</strong>
+                  <button type="button" class="vf-burst-cancel" id="btnVfCancelBurst" data-i18n="vf_btn_cancel">Cancel</button>
+                </div>
+              </div>
+              <div class="vf-progress-track">
+                <div class="vf-progress-fill" id="vfBurstProgressBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right/Bottom: Captured Frames Gallery & Export Tray -->
+          <div class="vf-gallery-card">
+            <div class="vf-gallery-header">
+              <div class="vf-gallery-title-wrap">
+                <h2 data-i18n="vf_gallery_t">Captured Frames</h2>
+                <span class="vf-count-pill" id="vfFrameCount" dir="ltr">0 / 40</span>
+              </div>
+              <div class="vf-gallery-actions">
+                <button type="button" class="btn btn-primary btn-sm vf-zip-btn" id="btnVfDownloadZip" disabled>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span data-i18n="vf_btn_dl_zip">Download All as .ZIP</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm vf-clear-btn" id="btnVfClearFrames" disabled data-i18n="vf_btn_clear_all">Clear All</button>
+              </div>
+            </div>
+
+            <div class="vf-gallery-empty" id="vfGalleryEmpty">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <p data-i18n="vf_gallery_empty">No frames captured yet. Pause at any frame or click Capture Current Frame / Auto-Burst.</p>
+            </div>
+
+            <div class="vf-gallery-grid hide" id="vfGalleryGrid" role="list"></div>
+          </div>
+        </div>
+
+        <!-- Desktop Keyboard Shortcuts Legend -->
+        <div class="vf-shortcuts-bar" data-i18n="vf_shortcuts_legend">
+          Space Play/Pause · Left/Right -1/+1 Frame · Shift+Left/Right -1s/+1s · C or Enter Capture Frame · Ctrl+S Download .ZIP
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/video-frame.js"></script>
+</body>
+</html>

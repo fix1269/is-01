@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerPoint (.pptx) to PDF — imgsfix</title>
+  <meta name="description" content="Convert PowerPoint (.pptx, .ppsx) presentations into clean, shareable PDFs or multi-slide student handouts (2, 4, or 6 slides per page) with Ink-Saver white background mode 100% locally in your browser.">
+  <meta property="og:title" content="PowerPoint (.pptx) to PDF — imgsfix">
+  <meta property="og:description" content="Private, offline PowerPoint to PDF converter with Widescreen 16:9, A4/Letter handouts, Ink-Saver print mode, bulk slide management, and crisp Arabic/English output.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PowerPoint (.pptx) to PDF — imgsfix">
+  <meta name="twitter:description" content="Turn PowerPoint (.pptx and .ppsx) slide decks into clean PDFs or printable study handouts completely on your device.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PowerPoint (.pptx) to PDF — imgsfix",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Modern web browser",
+        "description": "Free offline PowerPoint to PDF converter that turns .pptx and .ppsx decks into crisp PDFs or multi-slide handouts (2, 4, or 6 slides per page) with Ink-Saver printing mode directly inside your browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "100% private conversion directly inside your browser with zero file uploads",
+          "Supports PowerPoint (.pptx) and Slide Show (.ppsx) decks up to 100 MB combined",
+          "1 Slide per Page or printable Study Handouts (2, 4, or 6 slides per page)",
+          "Ink-Saver White Background toggle transforms dark slides into clean ink-friendly white pages",
+          "Widescreen 16:9, A4, Letter, A3, A5, and Custom paper sizes with Landscape and Portrait support",
+          "Bulk slide selection, odd/even removal, slide reordering, and multi-deck Merge PDF or ZIP export"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my PowerPoint slides ever uploaded to an online server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Your lectures, pitch decks, and confidential company slides are opened and converted completely inside your browser tab on your device. Nothing leaves your screen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which PowerPoint file types work in this converter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can drop standard PowerPoint (.pptx) presentations and PowerPoint Show (.ppsx) files. If you have an older PowerPoint 97-2003 (.ppt) file, simply open it in PowerPoint or Google Slides and save a copy as .pptx first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can students print several lecture slides on one sheet of paper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose Handouts in the right panel and pick 2, 4, or 6 Slides per Page. Each A4 or Letter sheet cleanly arranges multiple slides with subtle borders and optional slide numbers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the Ink-Saver White Background option do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dark presentation themes consume a lot of printer ink and make highlighter notes hard to see. Turning on Ink-Saver automatically switches dark slide backgrounds to crisp white while keeping text dark and clear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I combine multiple PowerPoint presentations into one PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Add as many .pptx decks as you need, arrange the deck order with the up and down arrows in the queue, and export them as either one combined PDF or individual PDFs inside a ZIP folder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I remove title slides, quiz answers, or extra slides before saving?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click the trash icon on any slide card to drop it, use Bulk Page Actions to remove odd, even, or selected slides at once, and undo or restore removed slides anytime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool support Arabic right-to-left slides and mixed bilingual decks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can leave direction on Auto RTL/LTR so each paragraph follows its natural language, or switch between Arabic RTL and English LTR across your slides."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which paper sizes are best for presentations vs printing handouts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Widescreen 16:9 matches laptop screens and projectors cleanly for full-slide sharing, while A4 or US Letter is ideal for printing handouts and saving notes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I inspect small text or charts on a slide before exporting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click any slide card or its magnifying glass button to open a full-height preview window with up to 500% zoom and keyboard arrow navigation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this PowerPoint to PDF converter work on phones, tablets, and offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once loaded, all slide reading and PDF creation happens directly on your phone, tablet, laptop, or desktop—even without an internet connection."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/cairo.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Scoped Studio Workspace for PowerPoint to PDF (.ppt-*) */
+    body.ppt-page {
+      min-height: 100dvh;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-subtle);
+    }
+    .ppt-page-head {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 12px 16px 6px;
+      max-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .ppt-page-head h1 {
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-strong);
+      letter-spacing: -0.015em;
+    }
+    .ppt-head-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+    .ppt-head-crumb {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ppt-head-crumb a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+    .ppt-head-crumb a:hover { color: var(--c-primary-500); }
+    .ppt-head-crumb .sep,
+    .ppt-head-dot { opacity: 0.45; }
+    .ppt-head-guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--c-primary-500);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 2px 6px;
+      border-radius: 6px;
+      min-height: 28px;
+      transition: color 140ms ease, background 140ms ease;
+    }
+    .ppt-head-guide-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: rgba(26, 95, 255, 0.06);
+    }
+    .ppt-head-guide-link:focus-visible {
+      outline: 2px solid var(--c-primary-500);
+      outline-offset: 2px;
+    }
+
+    .ppt-main {
+      flex: 0 0 auto;
+      height: calc(100dvh - 168px);
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 16px 14px;
+    }
+    .ppt-shell {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 376px;
+      gap: 14px;
+    }
+
+    /* Left Visual Workspace */
+    .ppt-workspace {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: relative;
+    }
+    .ppt-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .ppt-topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .ppt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-strong);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+    }
+    .ppt-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--c-primary-500);
+    }
+    .ppt-btn:focus-visible {
+      outline: 2px solid var(--c-primary-500);
+      outline-offset: 2px;
+    }
+    .ppt-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ppt-btn-primary {
+      background: var(--c-primary-500);
+      border-color: var(--c-primary-500);
+      color: #ffffff;
+    }
+    .ppt-btn-primary:hover:not(:disabled) {
+      background: var(--c-primary-600);
+      border-color: var(--c-primary-600);
+    }
+    .ppt-btn-secondary {
+      background: rgba(26, 95, 255, 0.08);
+      border-color: rgba(26, 95, 255, 0.25);
+      color: var(--c-primary-500);
+    }
+    .ppt-btn-secondary:hover:not(:disabled) {
+      background: rgba(26, 95, 255, 0.14);
+      border-color: var(--c-primary-500);
+    }
+    .ppt-btn-danger { color: var(--c-danger-500, #e11d48); }
+    .ppt-btn-danger:hover:not(:disabled) {
+      border-color: var(--c-danger-500, #e11d48);
+      background: rgba(225, 29, 72, 0.08);
+    }
+    .ppt-btn-sm { min-height: 30px; padding: 0 9px; font-size: 12px; }
+    .ppt-mob-inline-btn { display: none; }
+
+    .ppt-meta-stats {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ppt-segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .ppt-seg-btn {
+      min-height: 30px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ppt-seg-btn.is-active {
+      background: var(--bg-card);
+      color: var(--text-strong);
+      box-shadow: 0 1px 2px rgba(13, 20, 41, 0.08);
+    }
+
+    /* Notice Banner */
+    .ppt-doc-notice {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(245, 158, 11, 0.11);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+      color: var(--text-strong);
+    }
+    .ppt-doc-notice.is-err {
+      background: rgba(239, 68, 68, 0.09);
+      border-bottom-color: rgba(239, 68, 68, 0.25);
+    }
+    .ppt-doc-notice.hide { display: none; }
+    .ppt-doc-notice-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Multi-File Filter Strip */
+    .ppt-doc-strip {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-soft);
+      overflow-x: auto;
+    }
+    .ppt-doc-strip.hide { display: none; }
+    .ppt-doc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ppt-doc-pill.is-active {
+      background: rgba(26, 95, 255, 0.1);
+      border-color: var(--c-primary-500);
+      color: var(--c-primary-500);
+    }
+    .ppt-doc-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--file-dot, #1a5fff);
+    }
+
+    /* Stage Body + Dropzone + Slide Grid */
+    .ppt-stage-body {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+    .ppt-stage-body.is-dragover::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 2px dashed var(--c-primary-500);
+      border-radius: var(--r-md);
+      background: rgba(26, 95, 255, 0.06);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .ppt-stage-progress {
+      position: absolute;
+      inset: 0;
+      z-index: 18;
+      background: rgba(15, 23, 42, 0.38);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .ppt-stage-progress.hide { display: none; }
+    .ppt-stage-prog-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-md);
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ppt-stage-prog-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ppt-stage-prog-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ppt-stage-prog-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ppt-dropzone {
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .ppt-dropzone.hide { display: none; }
+    .ppt-dropzone-inner {
+      width: 100%;
+      max-width: 560px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--r-lg);
+      background: var(--bg-card);
+      padding: 34px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .ppt-dropzone-inner:hover,
+    .ppt-dropzone-inner:focus-visible {
+      border-color: var(--c-primary-500);
+      background: var(--bg-elevated);
+      outline: none;
+    }
+    .ppt-drop-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(234, 88, 12, 0.12);
+      color: #ea580c;
+      display: grid;
+      place-items: center;
+    }
+    .ppt-dropzone-inner h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+    .ppt-dropzone-inner p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 470px;
+    }
+    .ppt-drop-formats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ppt-fmt-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--text-strong);
+    }
+    .ppt-drop-limits {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .ppt-drop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Live Paginated Sheet Gallery */
+    .ppt-preview-scroll {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 18px;
+    }
+    .ppt-preview-scroll.hide { display: none; }
+    .ppt-sheets-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .ppt-sheets-wrap.is-zoom-sm { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; }
+    .ppt-sheets-wrap.is-zoom-md { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .ppt-sheets-wrap.is-zoom-lg { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+    .ppt-sheets-wrap.is-single {
+      grid-template-columns: minmax(0, 740px);
+      justify-content: center;
+    }
+
+    .ppt-page-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .ppt-page-card:hover {
+      border-color: var(--c-primary-400, #3b82f6);
+      box-shadow: var(--shadow-md);
+    }
+    .ppt-page-card.is-selected {
+      border-color: var(--c-primary-500);
+      box-shadow: 0 0 0 2px rgba(26, 95, 255, 0.18);
+    }
+    .ppt-page-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .ppt-page-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--c-primary-500);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ppt-page-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ppt-page-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .ppt-page-num-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-inline-end: 2px;
+    }
+    .ppt-card-del {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .ppt-card-del:hover {
+      color: var(--c-danger-500, #e11d48);
+      border-color: var(--c-danger-500, #e11d48);
+      background: rgba(225, 29, 72, 0.08);
+    }
+
+    .ppt-sheet-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--sheet-ar, 1.7778);
+      background: #ffffff;
+      cursor: zoom-in;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ppt-sheet-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ppt-zoom-btn {
+      position: absolute;
+      inset-inline-end: 8px;
+      bottom: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(13, 20, 41, 0.14);
+    }
+    .ppt-zoom-btn:hover { background: var(--c-primary-500); color: #ffffff; border-color: var(--c-primary-500); }
+
+    .ppt-shortcuts-strip {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .ppt-shortcuts-text { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Right Fixed Control Dock (376px) */
+    .ppt-dock {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .ppt-dock-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .ppt-dock-head-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+    .ppt-dock-toggle-btn,
+    .ppt-mob-top-actions,
+    .ppt-sheet-head { display: none; }
+
+    .ppt-dock-body {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ppt-section-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .ppt-section-box:last-child { border-bottom: none; padding-bottom: 0; }
+    .ppt-section-box.hide { display: none; }
+    .ppt-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ppt-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      display: block;
+    }
+    .ppt-file-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Loaded Presentation Queue */
+    .ppt-file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 154px;
+      overflow-y: auto;
+    }
+    .ppt-file-empty {
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .ppt-file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      min-width: 0;
+    }
+    .ppt-file-item-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .ppt-file-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--file-dot, #1a5fff);
+    }
+    .ppt-file-ext {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(234, 88, 12, 0.14);
+      color: #c2410c;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .ppt-file-ext { color: #fb923c; }
+    .ppt-file-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .ppt-file-pgs {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .ppt-file-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .ppt-file-act {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .ppt-file-act:hover:not(:disabled) { border-color: var(--c-primary-500); color: var(--c-primary-500); }
+    .ppt-file-act.is-del:hover:not(:disabled) { border-color: var(--c-danger-500, #e11d48); color: var(--c-danger-500, #e11d48); }
+    .ppt-file-act:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Grids & Controls */
+    .ppt-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .ppt-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .ppt-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .ppt-grid-6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .ppt-bulk-btn { min-height: 30px; padding: 4px 6px; font-size: 11px; text-align: center; }
+
+    .ppt-choice-btn {
+      min-height: 34px;
+      padding: 5px 6px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .ppt-choice-btn:hover { border-color: var(--c-primary-500); }
+    .ppt-choice-btn.is-active {
+      background: rgba(26, 95, 255, 0.12);
+      border-color: var(--c-primary-500);
+      color: var(--c-primary-500);
+    }
+    .ppt-dir-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .ppt-btn-span2 { grid-column: 1 / -1; }
+
+    .ppt-custom-size-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 74px;
+      gap: 6px;
+      align-items: end;
+      padding: 8px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+    .ppt-custom-size-box.hide { display: none; }
+    .ppt-custom-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .ppt-custom-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+
+    .ppt-mode-cards { display: flex; flex-direction: column; gap: 6px; }
+    .ppt-mode-card {
+      text-align: start;
+      padding: 9px 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-strong);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ppt-mode-card.is-active {
+      background: rgba(26, 95, 255, 0.1);
+      border-color: var(--c-primary-500);
+    }
+    .ppt-mode-card-t { font-size: 12.5px; font-weight: 700; color: var(--text-strong); }
+    .ppt-mode-card-d { font-size: 11px; color: var(--text-muted); line-height: 1.35; }
+    .ppt-handout-box { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+    .ppt-handout-box.hide { display: none; }
+
+    .ppt-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+    .ppt-switch-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .ppt-switch-label { font-size: 12.5px; font-weight: 700; color: var(--text-strong); }
+    .ppt-switch-hint { font-size: 11px; color: var(--text-muted); line-height: 1.35; }
+    .ppt-switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+    .ppt-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .ppt-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background 150ms ease;
+    }
+    .ppt-switch-track::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      inset-inline-start: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 150ms ease;
+    }
+    .ppt-switch input:checked + .ppt-switch-track { background: var(--c-primary-500); }
+    .ppt-switch input:checked + .ppt-switch-track::after { transform: translateX(18px); }
+    [dir="rtl"] .ppt-switch input:checked + .ppt-switch-track::after { transform: translateX(-18px); }
+
+    .ppt-field { display: flex; flex-direction: column; gap: 5px; }
+    .ppt-field.hide { display: none; }
+    .ppt-input-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      transition: border-color 140ms ease;
+    }
+    .ppt-input-wrap:focus-within { border-color: var(--c-primary-500); }
+    .ppt-input,
+    .ppt-select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 12.5px;
+      min-width: 0;
+    }
+    .ppt-input-wrap .ppt-input {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 34px;
+      height: auto;
+      padding: 5px 8px;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      outline: none;
+    }
+    .ppt-input:focus, .ppt-select:focus { outline: none; border-color: var(--c-primary-500); }
+    .ppt-input-suffix {
+      flex-shrink: 0;
+      padding: 0 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-inline-start: 1px solid var(--border-soft);
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .ppt-field-clear {
+      position: absolute;
+      inset-inline-end: 6px;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 5px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .ppt-field-clear.hide { display: none; }
+
+    /* Dock Footer & CTA */
+    .ppt-dock-footer {
+      flex-shrink: 0;
+      padding: 11px 14px 13px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ppt-progress-box { display: flex; flex-direction: column; gap: 5px; }
+    .ppt-progress-box.hide { display: none; }
+    .ppt-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+    .ppt-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      overflow: hidden;
+    }
+    .ppt-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--c-primary-500);
+      transition: width 120ms linear;
+    }
+    .ppt-btn-cta {
+      width: 100%;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* Full-Screen 94vh Modal Preview + 500% Zoom */
+    .ppt-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 15, 30, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .ppt-modal.is-open { display: flex; }
+    .ppt-modal-dialog {
+      width: min(1100px, 98vw);
+      height: 94vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .ppt-modal-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .ppt-modal-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1 1 auto;
+    }
+    .ppt-modal-zoom-group { display: inline-flex; align-items: center; gap: 4px; }
+    .ppt-modal-zoom-btn { min-height: 30px; min-width: 30px; padding: 0 8px; font-size: 13px; font-weight: 700; }
+    .ppt-modal-zoom-fit { font-size: 12px; min-width: 48px; }
+    .ppt-modal-body {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: auto;
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+    .ppt-modal-stage {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      aspect-ratio: var(--page-ar, 1.7778);
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(10, 15, 30, 0.22);
+      overflow: hidden;
+    }
+    .ppt-modal-stage.is-detail-zoom { max-width: none; }
+    .ppt-modal-canvas { width: 100%; height: 100%; display: block; }
+    .ppt-modal-foot {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+
+    /* 5-Card Educational & SEO Guide */
+    .ppt-guide-section {
+      padding: 36px 20px 56px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+    }
+    .ppt-guide-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .ppt-guide-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ppt-guide-eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--c-primary-500);
+    }
+    .ppt-guide-h2 {
+      margin: 0;
+      font-size: clamp(19px, 2vw, 24px);
+      font-weight: 800;
+      color: var(--text-strong);
+      line-height: 1.25;
+    }
+    .ppt-guide-lead {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .ppt-adv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .ppt-adv-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ppt-adv-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(234, 88, 12, 0.12);
+      color: #ea580c;
+      display: grid;
+      place-items: center;
+    }
+    .ppt-adv-item h3 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--text-strong); }
+    .ppt-adv-item p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+
+    .ppt-anim-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ppt-anim-prog-track { height: 4px; border-radius: 999px; background: var(--border-soft); overflow: hidden; }
+    .ppt-anim-prog-fill { height: 100%; width: 25%; background: var(--c-primary-500); transition: width 350ms ease; }
+    .ppt-anim-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .ppt-wf-card {
+      padding: 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 220ms ease, background 220ms ease;
+    }
+    .ppt-wf-card.is-active {
+      border-color: var(--c-primary-500);
+      background: rgba(26, 95, 255, 0.05);
+    }
+    .ppt-wf-icon svg { width: 100%; height: 64px; display: block; }
+    .ppt-wf-card h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--text-strong); }
+    .ppt-wf-card p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+
+    .ppt-ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .ppt-ba-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ppt-ba-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .ppt-ba-box.is-before .ppt-ba-tag { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
+    .ppt-ba-box.is-after .ppt-ba-tag { background: rgba(16, 185, 129, 0.14); color: #059669; }
+    .ppt-ba-svg { width: 100%; height: auto; display: block; }
+    .ppt-ba-box h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--text-strong); }
+    .ppt-ba-box p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted); }
+
+    .ppt-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .ppt-step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ppt-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--c-primary-500);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .ppt-step-card h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--text-strong); }
+    .ppt-step-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text-muted); }
+
+    .ppt-faq-list .faq-q { background: transparent; border: none; cursor: pointer; font-family: inherit; }
+    .ppt-faq-list .faq-q .chev { flex-shrink: 0; }
+    .ppt-faq-list .faq-a p { margin: 0; font-size: 14px; line-height: 1.7; }
+
+    .ppt-mobile-bar { display: none; }
+
+    @media (max-width: 1120px) and (min-width: 1025px) {
+      .ppt-shell { grid-template-columns: minmax(0, 1fr) 338px; gap: 10px; }
+    }
+    @media (max-width: 1024px) {
+      body.ppt-page {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: visible;
+        overflow-x: clip;
+        padding-bottom: calc(74px + var(--ads-bottom-offset, 0px));
+      }
+      body.ppt-page .scroll-top { bottom: calc(76px + var(--ads-bottom-offset, 0px)); }
+      .ppt-page-head { position: relative; z-index: 35; max-height: none; padding: 10px 12px 4px; }
+      .ppt-head-guide-link { position: relative; z-index: 36; min-height: 34px; padding: 4px 10px; }
+      .ppt-head-sub { font-size: 12px; gap: 4px 10px; }
+      .ppt-main {
+        display: block !important;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        max-width: 100%;
+        padding: 8px 10px 18px;
+      }
+      .ppt-shell { display: flex; flex-direction: column; gap: 12px; overflow: visible; max-width: 100%; }
+      .ppt-dock {
+        order: -1;
+        position: static;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+        border-radius: var(--r-md);
+        overflow: visible;
+      }
+      .ppt-dock-head { padding: 8px 10px; border-radius: var(--r-md) var(--r-md) 0 0; }
+      .ppt-dock-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        padding: 4px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-card);
+        color: var(--text-strong);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ppt-mob-top-actions { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 6px 8px 8px; border-bottom: 1px solid var(--border-soft); }
+      .ppt-mob-top-actions .ppt-btn { min-height: 36px; font-size: 12.5px; width: 100%; }
+      .ppt-dock-body, .ppt-dock-footer { display: none; }
+      .ppt-dock.is-sheet-open .ppt-dock-body {
+        display: flex !important;
+        flex-direction: column;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 12px;
+        gap: 10px;
+        background: var(--bg-card);
+      }
+      .ppt-dock.is-sheet-open .ppt-dock-footer {
+        display: flex !important;
+        flex: none !important;
+        padding: 10px 12px 12px;
+        border-radius: 0 0 var(--r-md) var(--r-md);
+      }
+      .ppt-sheet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .ppt-sheet-title { font-size: 13px; font-weight: 700; color: var(--text-strong); margin: 0; }
+      .ppt-sheet-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-subtle);
+        color: var(--text-strong);
+        font-size: 20px;
+        line-height: 1;
+        display: inline-grid;
+        place-items: center;
+        cursor: pointer;
+      }
+      .ppt-workspace, .ppt-stage-body, .ppt-preview-scroll {
+        display: block !important;
+        flex: none !important;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .ppt-preview-scroll { padding: 10px; }
+      .ppt-preview-scroll.hide, .ppt-dropzone.hide { display: none !important; }
+      .ppt-workspace { min-height: 320px; }
+      .ppt-topbar {
+        padding: 8px 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+      .ppt-topbar-group {
+        flex-wrap: wrap;
+        max-width: 100%;
+        gap: 6px;
+      }
+      .ppt-mob-inline-btn { display: inline-flex; }
+      .ppt-sheets-wrap,
+      .ppt-sheets-wrap.is-zoom-sm,
+      .ppt-sheets-wrap.is-zoom-md,
+      .ppt-sheets-wrap.is-zoom-lg,
+      .ppt-sheets-wrap.is-single {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        gap: 14px;
+      }
+      .ppt-page-card,
+      .ppt-sheet-frame,
+      .ppt-sheet-canvas {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      .ppt-sheet-canvas { height: auto !important; }
+      .ppt-shortcuts-strip { display: none; }
+      .ppt-guide-section { padding: 28px 12px 38px; }
+      .ppt-guide-wrap { gap: 24px; }
+      .ppt-guide-card { padding: 18px; }
+      .ppt-adv-grid, .ppt-anim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ppt-ba-grid, .ppt-steps-grid { grid-template-columns: 1fr; }
+      .ppt-mobile-bar {
+        position: fixed;
+        bottom: var(--ads-bottom-offset, 0px);
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr auto 1.35fr;
+        gap: 8px;
+        padding: 8px 10px;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-soft);
+        box-shadow: 0 -4px 16px rgba(13, 20, 41, 0.08);
+      }
+      .ppt-mobile-bar .ppt-btn { min-height: 44px; width: 100%; }
+    }
+    @media (hover: none) and (pointer: coarse) and (min-width: 1025px) and (max-width: 1366px) {
+      body.ppt-page {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: visible;
+        overflow-x: clip;
+      }
+      .ppt-page-head { max-height: none; }
+      .ppt-main {
+        display: block !important;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        max-width: 100%;
+        padding: 8px 12px 20px;
+      }
+      .ppt-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow: visible;
+        max-width: 100%;
+      }
+      .ppt-dock {
+        order: -1;
+        position: static;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+        overflow: visible;
+      }
+      .ppt-dock-body {
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .ppt-dock-body > * { flex-shrink: 0; }
+      .ppt-dock-footer { position: static; flex: none !important; }
+      .ppt-workspace,
+      .ppt-stage-body,
+      .ppt-preview-scroll {
+        display: block !important;
+        flex: none !important;
+        position: relative;
+        z-index: 1;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .ppt-preview-scroll.hide,
+      .ppt-dropzone.hide {
+        display: none !important;
+      }
+    }
+    @media (max-width: 520px) {
+      .ppt-adv-grid, .ppt-anim-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .ppt-dock {
+        max-height: none;
+      }
+      .ppt-dock-body > * {
+        flex-shrink: 0;
+      }
+      .ppt-dock.is-sheet-open .ppt-dock-body {
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 70dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+      }
+      .ppt-input-wrap {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .ppt-input-wrap .ppt-input {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      .ppt-input-suffix {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body class="ppt-page">
+  <header class="ppt-page-head">
+    <h1 data-i18n="pdf_ppt_to_pdf_t">PowerPoint (.pptx) to PDF</h1>
+    <div class="ppt-head-sub">
+      <nav class="ppt-head-crumb" aria-label="Breadcrumb">
+        <a href="../../index.html" data-i18n="nav_home">Home</a><span class="sep">/</span>
+        <a href="../categories/pdf-utils.html" data-i18n="cat_pdf_t">PDF &amp; Documents</a><span class="sep">/</span>
+        <span data-i18n="pdf_ppt_to_pdf_t">PowerPoint (.pptx) to PDF</span>
+      </nav>
+      <span class="ppt-head-dot" aria-hidden="true">·</span>
+      <a href="#toolGuideSection" class="ppt-head-guide-link" id="pptHeadGuideLink" data-i18n="pdf_guide_jump_btn">How it Works &amp; FAQ ↓</a>
+    </div>
+  </header>
+
+  <main class="ppt-main">
+    <input type="file" id="pptFileInput" accept=".pptx,.ppsx,.ppt,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.slideshow,application/vnd.ms-powerpoint" multiple hidden>
+
+    <div class="ppt-shell" id="pptShell">
+      <!-- Left Visual Workspace -->
+      <section class="ppt-workspace" aria-label="PowerPoint to PDF Slide Preview Workspace">
+        <div class="ppt-topbar">
+          <div class="ppt-topbar-group">
+            <button type="button" class="ppt-btn ppt-btn-primary" id="btnPptAddFiles">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/><path d="M5 12h14"/>
+              </svg>
+              <span data-i18n="ppt_add_files">Add PowerPoint</span>
+            </button>
+            <button type="button" class="ppt-btn ppt-btn-primary ppt-mob-inline-btn" id="btnPptInlineAdd" data-i18n="ppt_mob_add">+ Add Slides</button>
+            <button type="button" class="ppt-btn ppt-btn-secondary" id="btnPptSampleTop" data-i18n="pwt_try_sample">Sample File</button>
+            <button type="button" class="ppt-btn" id="btnPptUndo" disabled data-i18n-title="pdf_ms_undo_t" title="Undo (Ctrl+Z)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+              </svg>
+              <span data-i18n="pwt_undo">Undo</span>
+            </button>
+            <button type="button" class="ppt-btn" id="btnPptRedo" disabled data-i18n-title="pdf_ms_redo_t" title="Redo (Ctrl+Y)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/>
+              </svg>
+              <span data-i18n="pwt_redo">Redo</span>
+            </button>
+            <button type="button" class="ppt-btn hide" id="btnPptRestore" data-i18n="pwt_restore_pages">Restore Deleted</button>
+            <button type="button" class="ppt-btn ppt-btn-danger" id="btnPptClearAll" disabled data-i18n="pdf_ms_clear_all">Clear All</button>
+          </div>
+
+          <div class="ppt-topbar-group">
+            <span class="ppt-meta-stats" id="pptMetaStats">0 files · 0 slides · 0 MB</span>
+            <div class="ppt-segmented" id="pptZoomSwitch" role="group" aria-label="Slide thumbnail size">
+              <button type="button" class="ppt-seg-btn" data-zoom="sm" data-i18n="pdf_ms_zoom_sm">Compact</button>
+              <button type="button" class="ppt-seg-btn is-active" data-zoom="md" data-i18n="pdf_ms_zoom_md">Medium</button>
+              <button type="button" class="ppt-seg-btn" data-zoom="lg" data-i18n="pdf_ms_zoom_lg">Large</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legacy .PPT / Parsing Notice Banner -->
+        <div class="ppt-doc-notice hide" id="pptDocNotice" role="alert">
+          <span id="pptDocNoticeText"></span>
+          <button type="button" class="ppt-doc-notice-close" id="btnPptCloseNotice" aria-label="Dismiss notice">×</button>
+        </div>
+
+        <!-- Multi-File Filter Strip -->
+        <div class="ppt-doc-strip hide" id="pptDocStrip" role="tablist" aria-label="Filter preview by loaded presentation"></div>
+
+        <div class="ppt-stage-body" id="pptStageDrop">
+          <!-- Stage Active Loading Overlay -->
+          <div class="ppt-stage-progress hide" id="pptStageProgress" role="status" aria-live="polite">
+            <div class="ppt-stage-prog-card">
+              <div class="ppt-stage-prog-top">
+                <span class="ppt-stage-prog-title" id="pptStageProgFile">Reading presentation...</span>
+                <button type="button" class="ppt-btn ppt-btn-sm ppt-btn-danger" id="btnPptStageCancel" data-i18n="pdf_ic_cancel">Cancel</button>
+              </div>
+              <div class="ppt-progress-track">
+                <div class="ppt-progress-fill" id="pptStageProgFill"></div>
+              </div>
+              <p class="ppt-stage-prog-sub" id="pptStageProgSub">Preparing slides...</p>
+            </div>
+          </div>
+
+          <!-- Empty Dropzone -->
+          <div class="ppt-dropzone" id="pptDropzone">
+            <div class="ppt-dropzone-inner" id="pptDropCard" role="button" tabindex="0">
+              <div class="ppt-drop-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z"/>
+                  <path d="M12 18v3"/><path d="M8 21h8"/>
+                  <path d="M8 14V8h2.5a2 2 0 0 1 0 4H8"/><path d="M14.5 11h3"/><path d="M16.5 9l2 2-2 2"/>
+                </svg>
+              </div>
+              <h2 data-i18n="ppt_drop_title">Drop PowerPoint Presentations Here</h2>
+              <p data-i18n="ppt_drop_desc">Drag &amp; drop .pptx or .ppsx slide decks to convert lectures, pitch decks, and reports into crisp PDFs or 2/4/6-slide printable handouts 100% locally in your browser.</p>
+              <div class="ppt-drop-formats" aria-hidden="true">
+                <span class="ppt-fmt-tag">.PPTX</span>
+                <span class="ppt-fmt-tag">.PPSX</span>
+              </div>
+              <span class="ppt-drop-limits" data-i18n="pxp_drop_limits">Private browser processing · Zero uploads · Max 100 MB total</span>
+              <div class="ppt-drop-actions">
+                <span class="ppt-btn ppt-btn-primary" data-i18n="ppt_select_files">Select Presentations</span>
+                <button type="button" class="ppt-btn ppt-btn-secondary" id="btnPptSampleDrop" data-i18n="pwt_try_sample">Sample File</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Slide Preview Gallery -->
+          <div class="ppt-preview-scroll hide" id="pptPreviewScroll">
+            <div class="ppt-sheets-wrap is-zoom-md" id="pptSheetsWrap" role="list"></div>
+          </div>
+        </div>
+
+        <div class="ppt-shortcuts-strip">
+          <span class="ppt-shortcuts-text" data-i18n="pxp_shortcuts">Shortcuts: Ctrl+Z Undo · Ctrl+Y Redo · Ctrl+S Export PDF · Left/Right Step Page · Wheel Zoom · Esc Close</span>
+        </div>
+      </section>
+
+      <!-- Right Fixed Control Dock (376px) -->
+      <aside class="ppt-dock" id="pptDock" aria-label="PowerPoint to PDF Layout and Export Settings">
+        <div class="ppt-dock-head">
+          <h2 class="ppt-dock-head-title" data-i18n="ppt_dock_title">Slide Layout &amp; PDF Export</h2>
+          <button type="button" class="ppt-dock-toggle-btn" id="btnPptDockToggle" aria-expanded="false" data-i18n="ppt_dock_title">Slide Layout &amp; PDF Export</button>
+        </div>
+
+        <div class="ppt-mob-top-actions" aria-label="Mobile quick action">
+          <button type="button" class="ppt-btn ppt-btn-primary" id="btnPptTopMobExport" disabled>
+            <span data-i18n="pwt_export_cta">Convert &amp; Download PDF</span>
+          </button>
+        </div>
+
+        <div class="ppt-dock-body" id="pptDockBody">
+          <div class="ppt-sheet-head">
+            <span class="ppt-sheet-title" data-i18n="ppt_dock_title">Slide Layout &amp; PDF Export</span>
+            <button type="button" class="ppt-sheet-close" id="btnPptSheetClose" aria-label="Close panel" title="Close panel">×</button>
+          </div>
+
+          <!-- Loaded Presentations Queue -->
+          <div class="ppt-section-box">
+            <div class="ppt-section-head">
+              <span class="ppt-label" data-i18n="ppt_files_lbl">Loaded Presentations Queue</span>
+              <span class="ppt-file-sub" id="pptFileCountMeta">0</span>
+            </div>
+            <div class="ppt-file-list" id="pptFileList">
+              <p class="ppt-file-empty" data-i18n="ppt_no_files">No presentations loaded yet.</p>
+            </div>
+          </div>
+
+          <!-- Bulk Page Actions -->
+          <div class="ppt-section-box">
+            <span class="ppt-label" data-i18n="pdf_ms_batch_actions">Bulk Page Actions</span>
+            <div class="ppt-grid-2">
+              <button type="button" class="ppt-btn ppt-bulk-btn" id="btnPptSelAll" disabled data-i18n="pdf_ms_sel_all">Select All</button>
+              <button type="button" class="ppt-btn ppt-bulk-btn" id="btnPptDeselAll" disabled data-i18n="pdf_ms_desel_all">Deselect All</button>
+              <button type="button" class="ppt-btn ppt-bulk-btn" id="btnPptSelOdd" disabled data-i18n="pdf_ms_sel_odd">Select Odd</button>
+              <button type="button" class="ppt-btn ppt-bulk-btn" id="btnPptSelEven" disabled data-i18n="pdf_ms_sel_even">Select Even</button>
+              <button type="button" class="ppt-btn ppt-btn-danger ppt-bulk-btn" id="btnPptDelOdd" disabled data-i18n="pdf_ms_del_odd">Delete Odd</button>
+              <button type="button" class="ppt-btn ppt-btn-danger ppt-bulk-btn" id="btnPptDelEven" disabled data-i18n="pdf_ms_del_even">Delete Even</button>
+              <button type="button" class="ppt-btn ppt-bulk-btn" id="btnPptReverseOrder" disabled data-i18n="pdf_ms_reverse_order">Reverse Order</button>
+              <button type="button" class="ppt-btn ppt-bulk-btn" id="btnPptRestoreOrder" disabled data-i18n="pdf_ms_sort_file">Restore Original Order</button>
+              <button type="button" class="ppt-btn ppt-btn-danger ppt-bulk-btn ppt-btn-span2" id="btnPptDelSel" disabled data-i18n="pdf_ms_del_selected">Delete Selected (0)</button>
+            </div>
+          </div>
+
+          <!-- Slide Layout & Handout Modes -->
+          <div class="ppt-section-box">
+            <span class="ppt-label" data-i18n="ppt_layout_lbl">Presentation &amp; Handout Layout</span>
+            <div class="ppt-mode-cards" id="pptLayoutModeSwitch">
+              <button type="button" class="ppt-mode-card is-active" data-ppt-mode="single">
+                <span class="ppt-mode-card-t" data-i18n="ppt_mode_single_t">1 Slide per Page (Full View)</span>
+                <span class="ppt-mode-card-d" data-i18n="ppt_mode_single_d">Each slide fills its own crisp PDF page for clean screen sharing or archiving</span>
+              </button>
+              <button type="button" class="ppt-mode-card" data-ppt-mode="handout">
+                <span class="ppt-mode-card-t" data-i18n="ppt_mode_handout_t">Handouts (Multiple Slides / Page)</span>
+                <span class="ppt-mode-card-d" data-i18n="ppt_mode_handout_d">Neatly arranges 2, 4, or 6 slides per sheet with borders for lecture notes &amp; printing</span>
+              </button>
+            </div>
+            <div class="ppt-handout-box hide" id="pptHandoutBox">
+              <span class="ppt-label" data-i18n="ppt_per_page_lbl">Slides per Handout Sheet</span>
+              <div class="ppt-grid-3" id="pptHandoutCountSwitch">
+                <button type="button" class="ppt-choice-btn is-active" data-ppt-perpage="2" data-i18n="ppt_pp_2">2 Slides</button>
+                <button type="button" class="ppt-choice-btn" data-ppt-perpage="4" data-i18n="ppt_pp_4">4 Slides</button>
+                <button type="button" class="ppt-choice-btn" data-ppt-perpage="6" data-i18n="ppt_pp_6">6 Slides</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ink-Saver & Slide Options -->
+          <div class="ppt-section-box">
+            <label class="ppt-switch-row" for="chkPptInkSaver">
+              <span class="ppt-switch-text">
+                <span class="ppt-switch-label" data-i18n="ppt_inksaver_t">Ink-Saver White Background</span>
+                <span class="ppt-switch-hint" data-i18n="ppt_inksaver_d">Converts dark slide backgrounds to crisp white with dark readable text for printing</span>
+              </span>
+              <span class="ppt-switch">
+                <input type="checkbox" id="chkPptInkSaver">
+                <span class="ppt-switch-track"></span>
+              </span>
+            </label>
+
+            <label class="ppt-switch-row" for="chkPptSlideNums">
+              <span class="ppt-switch-text">
+                <span class="ppt-switch-label" data-i18n="ppt_slidenum_t">Show Slide Numbers</span>
+                <span class="ppt-switch-hint" data-i18n="ppt_slidenum_d">Print localized slide numbers neatly on pages and handout frames</span>
+              </span>
+              <span class="ppt-switch">
+                <input type="checkbox" id="chkPptSlideNums" checked>
+                <span class="ppt-switch-track"></span>
+              </span>
+            </label>
+
+            <span class="ppt-label" data-i18n="pwt_dir_lbl">Text Direction</span>
+            <div class="ppt-grid-3" id="pptDirSwitch">
+              <button type="button" class="ppt-choice-btn ppt-dir-btn is-active" data-ppt-dir="auto" data-i18n-title="pwt_dir_auto" data-i18n-aria-label="pwt_dir_auto" title="Auto RTL/LTR" aria-label="Auto RTL/LTR">
+                <svg width="20" height="20" viewBox="0 0 24 24" dir="ltr" aria-hidden="true">
+                  <polygon points="1.2,12 5.4,8.4 5.4,15.6" fill="var(--c-primary-500, #1a5fff)"/>
+                  <path d="M16.7 4.5H11.1a4 4 0 0 0 0 8h.9v7h1.9V6.3h1.2V19.5h1.8V4.5z" fill="currentColor"/>
+                  <polygon points="22.8,12 18.6,8.4 18.6,15.6" fill="var(--c-primary-500, #1a5fff)"/>
+                </svg>
+              </button>
+              <button type="button" class="ppt-choice-btn ppt-dir-btn" data-ppt-dir="rtl" data-i18n-title="pwt_dir_rtl" data-i18n-aria-label="pwt_dir_rtl" title="Arabic (RTL)" aria-label="Arabic (RTL)">
+                <svg width="20" height="20" viewBox="0 0 24 24" dir="ltr" aria-hidden="true">
+                  <path d="M13.3 4.2H7.1a4.2 4.2 0 0 0 0 8.4h1v7.2h1.9V6.1h1.3v13.7h2V4.2z" fill="currentColor"/>
+                  <polygon points="16.6,12 21.8,7.8 21.8,16.2" fill="var(--c-primary-500, #1a5fff)"/>
+                </svg>
+              </button>
+              <button type="button" class="ppt-choice-btn ppt-dir-btn" data-ppt-dir="ltr" data-i18n-title="pwt_dir_ltr" data-i18n-aria-label="pwt_dir_ltr" title="English (LTR)" aria-label="English (LTR)">
+                <svg width="20" height="20" viewBox="0 0 24 24" dir="ltr" aria-hidden="true">
+                  <polygon points="7.4,12 2.2,7.8 2.2,16.2" fill="var(--c-primary-500, #1a5fff)"/>
+                  <path d="M20.5 4.2H14.3a4.2 4.2 0 0 0 0 8.4h1v7.2h1.9V6.1h1.3v13.7h2V4.2z" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paper Sizes (Widescreen 16:9, A4, Letter, A3, A5, Custom) & Orientation -->
+          <div class="ppt-section-box">
+            <span class="ppt-label" data-i18n="pwt_paper_lbl">Page Size &amp; Orientation</span>
+            <div class="ppt-grid-6" id="pptPaperSizeSwitch">
+              <button type="button" class="ppt-choice-btn is-active" data-ppt-size="16x9" data-i18n="ppt_size_16x9">16:9</button>
+              <button type="button" class="ppt-choice-btn" data-ppt-size="a4">A4</button>
+              <button type="button" class="ppt-choice-btn" data-ppt-size="letter">Letter</button>
+              <button type="button" class="ppt-choice-btn" data-ppt-size="a3">A3</button>
+              <button type="button" class="ppt-choice-btn" data-ppt-size="a5">A5</button>
+              <button type="button" class="ppt-choice-btn" data-ppt-size="custom" data-i18n="pwt_size_custom">Custom</button>
+            </div>
+            <div class="ppt-custom-size-box hide" id="pptCustomSizeBox">
+              <div class="ppt-custom-col">
+                <label class="ppt-custom-lbl" for="inpPptCustomW" data-i18n="pwt_custom_w">Width</label>
+                <input type="number" class="ppt-input" id="inpPptCustomW" min="20" max="2000" step="1" value="297">
+              </div>
+              <div class="ppt-custom-col">
+                <label class="ppt-custom-lbl" for="inpPptCustomH" data-i18n="pwt_custom_h">Height</label>
+                <input type="number" class="ppt-input" id="inpPptCustomH" min="20" max="2000" step="1" value="210">
+              </div>
+              <div class="ppt-custom-col">
+                <label class="ppt-custom-lbl" for="selPptCustomUnit" data-i18n="pwt_custom_unit">Unit</label>
+                <select class="ppt-select" id="selPptCustomUnit" aria-label="Custom page size unit">
+                  <option value="mm">mm</option>
+                  <option value="cm">cm</option>
+                  <option value="in">in</option>
+                </select>
+              </div>
+            </div>
+            <div class="ppt-grid-2" id="pptOrientSwitch">
+              <button type="button" class="ppt-choice-btn is-active" data-ppt-orient="landscape" data-i18n="pwt_landscape">Landscape</button>
+              <button type="button" class="ppt-choice-btn" data-ppt-orient="portrait" data-i18n="pwt_portrait">Portrait</button>
+            </div>
+          </div>
+
+          <!-- Multi-File Output Mode -->
+          <div class="ppt-section-box">
+            <div class="ppt-field hide" id="pptBatchModeBox">
+              <span class="ppt-label" data-i18n="pxp_batch_lbl">Multi-File Output</span>
+              <div class="ppt-grid-2" id="pptBatchSwitch">
+                <button type="button" class="ppt-choice-btn is-active" data-ppt-batch="merge" data-i18n="pwt_batch_merge">Merge 1 PDF</button>
+                <button type="button" class="ppt-choice-btn" data-ppt-batch="zip" data-i18n="pwt_batch_zip">ZIP Archive</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Footer -->
+        <div class="ppt-dock-footer">
+          <div class="ppt-field">
+            <label class="ppt-label" for="inpPptOutName" data-i18n="pdf_ms_out_filename">Output Filename</label>
+            <div class="ppt-input-wrap">
+              <input type="text" class="ppt-input" id="inpPptOutName" value="presentation-slides" maxlength="80" autocomplete="off">
+              <span class="ppt-input-suffix" id="pptOutSuffix" dir="ltr">.pdf</span>
+            </div>
+          </div>
+
+          <div class="ppt-progress-box hide" id="pptProgressBox">
+            <div class="ppt-progress-head">
+              <span id="pptProgressText">Building PDF...</span>
+              <button type="button" class="ppt-btn ppt-btn-sm ppt-btn-danger" id="btnPptCancel" data-i18n="pdf_ic_cancel">Cancel</button>
+            </div>
+            <div class="ppt-progress-track">
+              <div class="ppt-progress-fill" id="pptProgressFill"></div>
+            </div>
+          </div>
+
+          <button type="button" class="ppt-btn ppt-btn-primary ppt-btn-cta" id="btnPptExport" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="pptCtaLabel" data-i18n="pwt_export_cta">Convert &amp; Download PDF</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Below-the-Fold Educational & SEO Guide (5 Cards) -->
+  <section id="toolGuideSection" class="ppt-guide-section" aria-labelledby="pptGuideTitle">
+    <div class="ppt-guide-wrap">
+      <!-- Card 1: Overview & Key Advantages -->
+      <article class="ppt-guide-card">
+        <span class="ppt-guide-eyebrow" data-i18n="pdf_guide_eyebrow">100% Private Browser Processing</span>
+        <h2 class="ppt-guide-h2" id="pptGuideTitle" data-i18n="ppt_guide_title">Turn PowerPoint Slides Into Shareable PDFs &amp; Study Handouts</h2>
+        <p class="ppt-guide-lead" data-i18n="ppt_guide_overview">Convert lecture decks, client pitch presentations, and team reports into clean PDF documents right inside your browser. Choose full-screen 1-slide pages or 2/4/6-slide study handouts, save printer ink on dark themes, and keep private slides completely on your device.</p>
+
+        <div class="ppt-adv-grid">
+          <div class="ppt-adv-item">
+            <div class="ppt-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18"/><path d="M12 4v16"/></svg>
+            </div>
+            <h3 data-i18n="ppt_adv1_t">2, 4 &amp; 6 Slide Study Handouts</h3>
+            <p data-i18n="ppt_adv1_d">Pack multiple lecture slides neatly onto A4 or Letter pages with crisp borders and slide numbers for easier reading and note-taking.</p>
+          </div>
+          <div class="ppt-adv-item">
+            <div class="ppt-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>
+            </div>
+            <h3 data-i18n="ppt_adv2_t">Ink-Saver White Background</h3>
+            <p data-i18n="ppt_adv2_d">Turn dark presentation backgrounds into crisp white pages with readable dark text before printing at home or university.</p>
+          </div>
+          <div class="ppt-adv-item">
+            <div class="ppt-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+            <h3 data-i18n="ppt_adv3_t">Crisp Arabic &amp; English Decks</h3>
+            <p data-i18n="ppt_adv3_d">Keeps right-to-left Arabic slide titles, bullet lists, tables, and embedded images sharp across Widescreen 16:9 and A4 sizes.</p>
+          </div>
+          <div class="ppt-adv-item">
+            <div class="ppt-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 data-i18n="ppt_adv4_t">Private Client Pitch Decks</h3>
+            <p data-i18n="ppt_adv4_d">Business plans, strategy slides, and class materials never leave your screen—everything processes locally with zero uploads.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Interactive Animated 4-Step Workflow -->
+      <article class="ppt-guide-card">
+        <h2 class="ppt-guide-h2" data-i18n="ppt_anim_title">From Slide Decks to Clean Printable PDFs in Four Steps</h2>
+        <p class="ppt-guide-lead" data-i18n="ppt_anim_sub">See how your PowerPoint files move from raw slides to trimmed, ink-friendly PDFs or handout sheets in moments.</p>
+
+        <div class="ppt-anim-stage" id="pptAnimStage">
+          <div class="ppt-anim-prog-track" aria-hidden="true">
+            <div class="ppt-anim-prog-fill" id="pptAnimProgFill"></div>
+          </div>
+          <div class="ppt-anim-grid">
+            <div class="ppt-wf-card is-active" data-step="0">
+              <div class="ppt-wf-icon">
+                <svg viewBox="0 0 120 68" fill="none" aria-hidden="true">
+                  <rect x="22" y="10" width="76" height="48" rx="6" fill="rgba(234,88,12,0.12)" stroke="#ea580c" stroke-width="2"/>
+                  <rect x="32" y="18" width="38" height="8" rx="2" fill="#ea580c"/>
+                  <line x1="32" y1="34" x2="88" y2="34" stroke="rgba(100,116,139,0.5)" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="32" y1="44" x2="72" y2="44" stroke="rgba(100,116,139,0.4)" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="ppt_anim_s1_t">1. Drop .PPTX or .PPSX</h3>
+              <p data-i18n="ppt_anim_s1_d">Open one or multiple presentations directly in your browser without installing Office.</p>
+            </div>
+            <div class="ppt-wf-card" data-step="1">
+              <div class="ppt-wf-icon">
+                <svg viewBox="0 0 120 68" fill="none" aria-hidden="true">
+                  <rect x="24" y="10" width="72" height="48" rx="6" fill="rgba(26,95,255,0.08)" stroke="#1a5fff" stroke-width="2"/>
+                  <rect x="30" y="16" width="28" height="16" rx="3" fill="rgba(26,95,255,0.2)"/>
+                  <rect x="62" y="16" width="28" height="16" rx="3" fill="rgba(26,95,255,0.2)"/>
+                  <rect x="30" y="36" width="28" height="16" rx="3" fill="rgba(26,95,255,0.2)"/>
+                  <rect x="62" y="36" width="28" height="16" rx="3" fill="rgba(26,95,255,0.2)"/>
+                </svg>
+              </div>
+              <h3 data-i18n="ppt_anim_s2_t">2. Pick Handout or 1-Per-Page</h3>
+              <p data-i18n="ppt_anim_s2_d">Keep full Widescreen 16:9 slides or arrange 2, 4, or 6 slides per study sheet.</p>
+            </div>
+            <div class="ppt-wf-card" data-step="2">
+              <div class="ppt-wf-icon">
+                <svg viewBox="0 0 120 68" fill="none" aria-hidden="true">
+                  <rect x="26" y="12" width="68" height="44" rx="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+                  <rect x="34" y="20" width="52" height="7" rx="2" fill="#0f172a"/>
+                  <line x1="34" y1="35" x2="78" y2="35" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="34" y1="44" x2="66" y2="44" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="ppt_anim_s3_t">3. Save Ink &amp; Trim Slides</h3>
+              <p data-i18n="ppt_anim_s3_d">Toggle Ink-Saver White Background and delete unneeded slides with Undo/Redo.</p>
+            </div>
+            <div class="ppt-wf-card" data-step="3">
+              <div class="ppt-wf-icon">
+                <svg viewBox="0 0 120 68" fill="none" aria-hidden="true">
+                  <rect x="34" y="10" width="52" height="48" rx="7" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+                  <path d="M60 22v18M52 33l8 8 8-8M46 47h28" stroke="#10b981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="ppt_anim_s4_t">4. Download PDF or ZIP</h3>
+              <p data-i18n="ppt_anim_s4_d">Save one clean merged PDF deck or a ZIP archive of separate presentation PDFs.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Before & After Pure-Vector Comparison -->
+      <article class="ppt-guide-card">
+        <h2 class="ppt-guide-h2" data-i18n="ppt_ba_title">Dark, Ink-Heavy Slides vs Clean Printable PDF Handouts</h2>
+        <p class="ppt-guide-lead" data-i18n="ppt_ba_sub">Stop wasting ink cartridges or forcing teammates to open heavy presentation software just to read your slides on a phone.</p>
+
+        <div class="ppt-ba-grid">
+          <div class="ppt-ba-box is-before">
+            <div><span class="ppt-ba-tag" data-i18n="pdf_ms_ba_before_tag">Before</span></div>
+            <svg class="ppt-ba-svg" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+              <rect x="16" y="12" width="328" height="146" rx="10" fill="rgba(239,68,68,0.06)" stroke="rgba(239,68,68,0.35)" stroke-dasharray="5 4"/>
+              <rect x="44" y="26" width="178" height="106" rx="6" fill="#0f172a" stroke="#ef4444" stroke-width="1.8"/>
+              <rect x="58" y="42" width="96" height="10" rx="2" fill="rgba(255,255,255,0.85)"/>
+              <line x1="58" y1="68" x2="188" y2="68" stroke="rgba(255,255,255,0.5)" stroke-width="4" stroke-linecap="round"/>
+              <line x1="58" y1="84" x2="162" y2="84" stroke="rgba(255,255,255,0.38)" stroke-width="4" stroke-linecap="round"/>
+              <line x1="58" y1="100" x2="176" y2="100" stroke="rgba(255,255,255,0.3)" stroke-width="4" stroke-linecap="round"/>
+              <rect x="242" y="34" width="84" height="96" rx="6" fill="rgba(239,68,68,0.1)" stroke="rgba(239,68,68,0.45)" stroke-width="1.5"/>
+              <rect x="256" y="48" width="56" height="10" rx="2" fill="rgba(239,68,68,0.65)"/>
+              <rect x="256" y="68" width="56" height="36" rx="3" fill="#0f172a"/>
+              <path d="M276 80l16 14M292 80l-16 14" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <h3 data-i18n="ppt_ba_before_t">Heavy .PPTX Files &amp; Ink-Draining Dark Prints</h3>
+            <p data-i18n="ppt_ba_before_d">Sending raw PowerPoint files risks shifted fonts on mobile phones, while printing dark-themed slides uses excessive black ink and makes study notes illegible.</p>
+          </div>
+          <div class="ppt-ba-box is-after">
+            <div><span class="ppt-ba-tag" data-i18n="pdf_ms_ba_after_tag">After</span></div>
+            <svg class="ppt-ba-svg" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+              <rect x="16" y="12" width="328" height="146" rx="10" fill="rgba(16,185,129,0.07)" stroke="rgba(16,185,129,0.38)"/>
+              <rect x="40" y="22" width="188" height="126" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+              <rect x="52" y="34" width="76" height="44" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+              <rect x="60" y="42" width="44" height="6" rx="2" fill="#1a5fff"/>
+              <line x1="60" y1="56" x2="116" y2="56" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+              <line x1="60" y1="65" x2="104" y2="65" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+              <rect x="140" y="34" width="76" height="44" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+              <rect x="148" y="42" width="44" height="6" rx="2" fill="#1a5fff"/>
+              <line x1="148" y1="56" x2="204" y2="56" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+              <line x1="148" y1="65" x2="192" y2="65" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+              <rect x="52" y="88" width="76" height="44" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+              <rect x="60" y="96" width="44" height="6" rx="2" fill="#ea580c"/>
+              <line x1="60" y1="110" x2="116" y2="110" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+              <rect x="140" y="88" width="76" height="44" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+              <rect x="148" y="96" width="44" height="6" rx="2" fill="#ea580c"/>
+              <line x1="148" y1="110" x2="204" y2="110" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+              <path d="M286 46c18 0 30-6 30-6v24c0 20-13 33-30 40-17-7-30-20-30-40V40s12 6 30 6Z" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="m274 71 8 8 16-17" stroke="#047857" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 data-i18n="ppt_ba_after_t">Clean Portable PDFs &amp; Ink-Saving Study Sheets</h3>
+            <p data-i18n="ppt_ba_after_d">Export locked-layout Widescreen PDFs or crisp white-background 2, 4, or 6-slide A4 handouts that print cleanly and look identical on every phone and laptop.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: 3-Step Quick Guide -->
+      <article class="ppt-guide-card">
+        <h2 class="ppt-guide-h2" data-i18n="ppt_steps_title">Convert PowerPoint to PDF in 3 Easy Steps</h2>
+        <div class="ppt-steps-grid">
+          <div class="ppt-step-card">
+            <span class="ppt-step-num">1</span>
+            <h3 data-i18n="ppt_step1_t">Add Presentation Files</h3>
+            <p data-i18n="ppt_step1_d">Drop one or multiple .pptx or .ppsx decks into the workspace—or click Sample File to try it out instantly.</p>
+          </div>
+          <div class="ppt-step-card">
+            <span class="ppt-step-num">2</span>
+            <h3 data-i18n="ppt_step2_t">Choose Slide Layout &amp; Ink-Saver</h3>
+            <p data-i18n="ppt_step2_d">Select 1 Slide per Page or 2/4/6-slide handouts, pick Widescreen 16:9 or A4, and delete any slides you want to skip.</p>
+          </div>
+          <div class="ppt-step-card">
+            <span class="ppt-step-num">3</span>
+            <h3 data-i18n="ppt_step3_t">Inspect &amp; Download PDF</h3>
+            <p data-i18n="ppt_step3_d">Zoom into slides up to 500% to verify readability, then save one merged PDF or a ZIP bundle privately on your device.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: 10 Plain-Language FAQs -->
+      <article class="ppt-guide-card">
+        <h2 class="ppt-guide-h2" data-i18n="ppt_faq_title">Frequently Asked Questions</h2>
+        <p class="ppt-guide-lead" data-i18n="ppt_faq_sub">Simple answers about PowerPoint formats, printable lecture handouts, saving printer ink, Arabic slides, and private offline processing.</p>
+        <div class="faq-list ppt-faq-list" id="pptFaqList">
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq1">Are my PowerPoint slides ever uploaded to an online server?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa1">Never. Your lectures, pitch decks, and confidential company slides are opened and converted completely inside your browser tab on your device. Nothing leaves your screen.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq2">Which PowerPoint file types work in this converter?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa2">You can drop standard PowerPoint (.pptx) presentations and PowerPoint Show (.ppsx) files. If you have an older PowerPoint 97-2003 (.ppt) file, simply open it in PowerPoint or Google Slides and save a copy as .pptx first.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq3">How can students print several lecture slides on one sheet of paper?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa3">Choose Handouts in the right panel and pick 2, 4, or 6 Slides per Page. Each A4 or Letter sheet cleanly arranges multiple slides with subtle borders and optional slide numbers.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq4">What does the Ink-Saver White Background option do?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa4">Dark presentation themes consume a lot of printer ink and make highlighter notes hard to see. Turning on Ink-Saver automatically switches dark slide backgrounds to crisp white while keeping text dark and clear.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq5">Can I combine multiple PowerPoint presentations into one PDF?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa5">Yes. Add as many .pptx decks as you need, arrange the deck order with the up and down arrows in the queue, and export them as either one combined PDF or individual PDFs inside a ZIP folder.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq6">Can I remove title slides, quiz answers, or extra slides before saving?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa6">Yes. Click the trash icon on any slide card to drop it, use Bulk Page Actions to remove odd, even, or selected slides at once, and undo or restore removed slides anytime.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq7">Does the tool support Arabic right-to-left slides and mixed bilingual decks?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa7">Yes. You can leave direction on Auto RTL/LTR so each paragraph follows its natural language, or switch between Arabic RTL and English LTR across your slides.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq8">Which paper sizes are best for presentations vs printing handouts?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa8">Widescreen 16:9 matches laptop screens and projectors cleanly for full-slide sharing, while A4 or US Letter is ideal for printing handouts and saving notes.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq9">How can I inspect small text or charts on a slide before exporting?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa9">Click any slide card or its magnifying glass button to open a full-height preview window with up to 500% zoom and keyboard arrow navigation.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="ppt_fq10">Does this PowerPoint to PDF converter work on phones, tablets, and offline?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="ppt_fa10">Yes. Once loaded, all slide reading and PDF creation happens directly on your phone, tablet, laptop, or desktop—even without an internet connection.</p></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sticky Mobile Quick Bar -->
+  <div class="ppt-mobile-bar" aria-label="Mobile quick actions">
+    <button type="button" class="ppt-btn" id="btnPptMobAdd" data-i18n="ppt_mob_add">+ Add Slides</button>
+    <button type="button" class="ppt-btn" id="btnPptMobUndo" disabled data-i18n="pwt_undo">Undo</button>
+    <button type="button" class="ppt-btn ppt-btn-primary" id="btnPptMobExport" disabled data-i18n="pwt_export_cta">Convert &amp; Download PDF</button>
+  </div>
+
+  <!-- Full-Screen 94vh Modal Preview (up to 500% + Mouse Wheel) -->
+  <div class="ppt-modal" id="pptPreviewModal" role="dialog" aria-modal="true" aria-labelledby="pptModalTitle">
+    <div class="ppt-modal-dialog">
+      <div class="ppt-modal-head">
+        <h3 class="ppt-modal-title" id="pptModalTitle" data-i18n="pdf_full_page_preview">Full Page Preview</h3>
+        <div class="ppt-modal-zoom-group" role="group" aria-label="Preview Zoom">
+          <button type="button" class="ppt-btn ppt-modal-zoom-btn" id="btnPptModalZoomOut" data-i18n-aria-label="pwm_modal_zoom_out" data-i18n-title="pwm_modal_zoom_out" aria-label="Zoom Out" title="Zoom Out">−</button>
+          <button type="button" class="ppt-btn ppt-modal-zoom-btn ppt-modal-zoom-fit" id="btnPptModalZoomFit" data-i18n="pdf_modal_fit">Fit</button>
+          <button type="button" class="ppt-btn ppt-modal-zoom-btn" id="btnPptModalZoomIn" data-i18n-aria-label="pwm_modal_zoom_in" data-i18n-title="pwm_modal_zoom_in" aria-label="Zoom In" title="Zoom In">+</button>
+        </div>
+        <button type="button" class="ppt-btn ppt-btn-sm" id="btnPptModalClose" data-i18n="pdf_ms_modal_close">Close</button>
+      </div>
+      <div class="ppt-modal-body" id="pptModalBody">
+        <div class="ppt-modal-stage" id="pptModalStage">
+          <canvas class="ppt-modal-canvas" id="pptModalCanvas"></canvas>
+        </div>
+      </div>
+      <div class="ppt-modal-foot">
+        <button type="button" class="ppt-btn ppt-btn-sm" id="btnPptModalPrev" data-i18n="pdf_ms_prev_page">Previous</button>
+        <span class="ppt-meta-stats" id="pptModalCounter">1 / 1</span>
+        <button type="button" class="ppt-btn ppt-btn-sm" id="btnPptModalNext" data-i18n="pdf_ms_next_page">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/pdf-ppt-to-pdf.js"></script>
+  <script>
+    (function () {
+      var list = document.getElementById('pptFaqList');
+      if (list) {
+        list.addEventListener('click', function (e) {
+          var q = e.target.closest('.faq-q');
+          if (!q) return;
+          var item = q.closest('.faq-item');
+          if (item) item.classList.toggle('is-open');
+        });
+      }
+      var guideBtn = document.getElementById('pptHeadGuideLink');
+      var guideSec = document.getElementById('toolGuideSection');
+      if (guideBtn && guideSec) {
+        guideBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          guideSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      var stage = document.getElementById('pptAnimStage');
+      var fill = document.getElementById('pptAnimProgFill');
+      if (stage) {
+        var cards = stage.querySelectorAll('.ppt-wf-card');
+        var step = 0;
+        setInterval(function () {
+          step = (step + 1) % cards.length;
+          for (var i = 0; i < cards.length; i++) {
+            cards[i].classList.toggle('is-active', i === step);
+          }
+          if (fill) fill.style.width = ((step + 1) * 25) + '%';
+        }, 2600);
+      }
+    })();
+  </script>
+</body>
+</html>

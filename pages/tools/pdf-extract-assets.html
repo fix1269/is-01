@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extract Images &amp; Links from PDF — imgsfix</title>
+  <meta name="description" content="Extract embedded native-resolution images, clickable links, plain-text URLs, and email addresses from any PDF 100% locally in your browser with smart size filtering, ZIP download, CSV/TXT export, and full-screen preview.">
+  <meta property="og:title" content="Extract Images &amp; Links from PDF — imgsfix">
+  <meta property="og:description" content="100% private in-browser PDF asset extractor. Save native-resolution photos as a ZIP archive and export validated links &amp; emails to CSV or TXT without uploading files.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Extract Images &amp; Links from PDF — imgsfix">
+  <meta name="twitter:description" content="Extract native-resolution images, hyperlinks, and emails from PDFs completely offline inside your browser.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Extract Images & Links from PDF — imgsfix",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Modern web browser",
+        "description": "Free 100% client-side PDF asset extractor to pull embedded images at full original resolution, apply smart minimum size filters, preview extracted graphics, and collect clickable links & email addresses to CSV or TXT without cloud uploads.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "100% local in-browser PDF image & link extraction with zero uploads",
+          "Original-resolution image extraction with transparency preservation and ZIP batch download",
+          "Smart Filter toggle (default 32x32 px) to skip tiny 1px spacer graphics and bullet icons",
+          "Hyperlink, plain-text URL, and email extractor with strict http/https safety validation",
+          "Full-resolution asset preview gallery with multi-file reordering",
+          "One-click export to ZIP, CSV, TXT, and clipboard copy"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my PDF files or extracted photos ever uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Everything runs 100% locally inside your browser tab using local PDF processing. Your PDFs, extracted images, URLs, and emails never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do extracted images keep their original native resolution?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each embedded picture inside the PDF is extracted directly at its original pixel size and sharpness rather than taking a blurry page screenshot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the Smart Filter option do for extracted images?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many PDFs contain hundreds of tiny 1x1 pixel spacers, hairline dividers, or bullet icons. Smart Filter automatically hides graphics smaller than 32x32 px by default so you only see real photos, diagrams, and logos—and you can customize the threshold or turn it off anytime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Annotation Links and Text URLs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Annotation Links are clickable button or anchor regions embedded inside the PDF (such as 'Click Here' linking to a website), while Text URLs are web addresses printed visibly in the document text. This tool extracts both automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does link security validation protect me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every extracted clickable link is strictly validated to allow only standard http:// and https:// web addresses. Dangerous script payloads like javascript: or data: URIs are automatically blocked from being clickable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download all extracted images together at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select individual images or keep all filtered images checked and click Download Images ZIP to bundle them into one organized archive locally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export collected links and emails to Excel or spreadsheets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use Export CSV to generate a clean, spreadsheet-ready file containing asset type, page number, filename, domain, and sanitized link/email columns, or use Export TXT and Copy All."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I preview extracted photos and logos before saving?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click any extracted image card to open a clear full-resolution preview window so you can verify photos, diagrams, and logos before downloading individually or as a ZIP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the extractor remove duplicate repeated header or footer logos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Deduplicate Identical Images is enabled by default so a company logo repeated across 100 pages is listed once cleanly, and you can toggle deduplication off if you need every page occurrence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support multi-file batches, Arabic PDFs, and mobile devices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can drop multiple PDFs up to 100 MB total, process English or Arabic RTL PDFs using local CMaps and fonts, and use the responsive studio on desktop, tablet, or mobile."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/cairo.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Scoped Studio Workspace for Extract Images & Links from PDF (.pxa-*) */
+    body.pxa-page {
+      min-height: 100dvh;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-subtle);
+    }
+    .pxa-page-head {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 12px 16px 6px;
+      max-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .pxa-page-head h1 {
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-strong);
+      letter-spacing: -0.015em;
+    }
+    .pxa-head-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+    .pxa-head-crumb {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .pxa-head-crumb a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+    .pxa-head-crumb a:hover { color: var(--c-primary-500); }
+    .pxa-head-crumb .sep,
+    .pxa-head-dot { opacity: 0.45; }
+    .pxa-head-guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--c-primary-500);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 2px 6px;
+      border-radius: 6px;
+      min-height: 28px;
+      transition: color 140ms ease, background 140ms ease;
+    }
+    .pxa-head-guide-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: rgba(26, 95, 255, 0.06);
+    }
+    .pxa-head-guide-link:focus-visible {
+      outline: 2px solid var(--c-primary-500);
+      outline-offset: 2px;
+    }
+
+    .pxa-main {
+      flex: 0 0 auto;
+      height: calc(100dvh - 168px);
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 6px 16px 14px;
+    }
+    .pxa-shell {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      max-width: 1520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 376px;
+      gap: 14px;
+    }
+
+    /* Left Visual Workspace */
+    .pxa-workspace {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: relative;
+    }
+    .pxa-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .pxa-topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pxa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-strong);
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .pxa-btn:hover:not(:disabled) {
+      border-color: var(--c-primary-400);
+      background: var(--bg-hover);
+    }
+    .pxa-btn:focus-visible {
+      outline: 2px solid var(--c-primary-500);
+      outline-offset: 2px;
+    }
+    .pxa-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .pxa-btn-primary {
+      background: var(--c-primary-500);
+      border-color: var(--c-primary-500);
+      color: #ffffff;
+    }
+    .pxa-btn-primary:hover:not(:disabled) {
+      background: var(--c-primary-600);
+      border-color: var(--c-primary-600);
+      color: #ffffff;
+    }
+    .pxa-btn-danger { color: var(--c-error-600); }
+    [data-theme="dark"] .pxa-btn-danger { color: #f87171; }
+    .pxa-btn-danger:hover:not(:disabled) {
+      border-color: var(--c-error-500);
+      background: rgba(239, 68, 68, 0.08);
+    }
+    .pxa-btn-sm {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .pxa-meta-stats {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pxa-segmented {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      gap: 2px;
+    }
+    .pxa-seg-btn {
+      min-height: 30px;
+      padding: 4px 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .pxa-seg-btn:hover { color: var(--text-strong); }
+    .pxa-seg-btn.is-active {
+      background: var(--bg-card);
+      color: var(--c-primary-500);
+      box-shadow: var(--shadow-sm);
+    }
+    .pxa-mode-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: rgba(26, 95, 255, 0.12);
+      color: var(--c-primary-500);
+    }
+    .pxa-seg-btn.is-active .pxa-mode-count {
+      background: var(--c-primary-500);
+      color: #ffffff;
+    }
+
+    /* Contextual Sub-toolbar for Images / Links */
+    .pxa-subbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+    }
+    .pxa-subbar.hide { display: none; }
+    .pxa-subbar-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .pxa-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      min-height: 32px;
+      width: min(280px, 100%);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+    }
+    .pxa-search-wrap:focus-within { border-color: var(--c-primary-500); }
+    .pxa-search-input {
+      border: none;
+      background: transparent;
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 12.5px;
+      width: 100%;
+      min-width: 0;
+      outline: none;
+    }
+    .pxa-filter-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Stage Body & Dropzone */
+    .pxa-stage-body {
+      flex: 1 1 0;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pxa-stage-body.is-dragover::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 2.5px dashed var(--c-primary-500);
+      border-radius: var(--r-md);
+      background: rgba(26, 95, 255, 0.07);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .pxa-dropzone {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .pxa-dropzone.hide { display: none; }
+    .pxa-dropzone-inner {
+      width: 100%;
+      max-width: 560px;
+      padding: 40px 28px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--r-lg);
+      background: var(--bg-subtle);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .pxa-dropzone-inner:hover,
+    .pxa-stage-body.is-dragover .pxa-dropzone-inner {
+      border-color: var(--c-primary-500);
+      background: var(--bg-hover);
+    }
+    .pxa-drop-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(26, 95, 255, 0.1);
+      color: var(--c-primary-500);
+      display: grid;
+      place-items: center;
+    }
+    .pxa-dropzone-inner h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 0;
+    }
+    .pxa-dropzone-inner p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 44ch;
+    }
+    .pxa-drop-limits {
+      font-size: 12px;
+      color: var(--text-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Stage Active Extraction Progress Overlay */
+    .pxa-stage-progress {
+      position: absolute;
+      inset: 0;
+      z-index: 18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.24);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .pxa-stage-progress.hide { display: none; }
+    .pxa-stage-prog-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 22px 20px;
+      border-radius: var(--r-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .pxa-stage-prog-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pxa-stage-prog-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .pxa-stage-prog-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    /* Mode A: Images Grid */
+    .pxa-scroll-pane {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pxa-scroll-pane.hide { display: none; }
+    .pxa-empty-state {
+      margin: auto;
+      max-width: 420px;
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: var(--r-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .pxa-empty-state.hide { display: none; }
+    .pxa-empty-state h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--text-strong); }
+    .pxa-empty-state p { margin: 0; font-size: 13px; line-height: 1.55; }
+
+    .pxa-img-grid {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    }
+    .pxa-img-grid.is-zoom-sm { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .pxa-img-grid.is-zoom-md { grid-template-columns: repeat(auto-fill, minmax(198px, 1fr)); gap: 14px; }
+    .pxa-img-grid.is-zoom-lg { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+    .pxa-img-card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--r-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .pxa-img-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .pxa-img-card.is-selected {
+      border-color: var(--c-primary-500);
+      box-shadow: 0 0 0 2px rgba(26, 95, 255, 0.16);
+    }
+    .pxa-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      min-width: 0;
+    }
+    .pxa-card-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .pxa-card-check {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--c-primary-500);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pxa-file-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--file-fg, var(--text-muted));
+      background: var(--file-bg, var(--bg-subtle));
+      padding: 2px 7px;
+      border-radius: 6px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pxa-dim-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-strong);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pxa-thumb-box {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #f4f6fa;
+      background-image:
+        linear-gradient(45deg, rgba(15, 23, 42, 0.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(15, 23, 42, 0.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(15, 23, 42, 0.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(15, 23, 42, 0.06) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .pxa-thumb-box {
+      background-color: #111827;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%);
+    }
+    .pxa-thumb-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 3px;
+      box-shadow: 0 2px 8px rgba(13, 20, 41, 0.14);
+    }
+    .pxa-zoom-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 4;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-strong);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0.92;
+      transition: border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+    }
+    [dir="rtl"] .pxa-zoom-btn { right: auto; left: 8px; }
+    .pxa-zoom-btn:hover { border-color: var(--c-primary-500); color: var(--c-primary-500); opacity: 1; }
+    .pxa-fmt-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+    }
+    [dir="rtl"] .pxa-fmt-badge { left: auto; right: 8px; }
+
+    .pxa-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .pxa-card-meta {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pxa-card-dl-btn {
+      padding: 4px 9px;
+      min-height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .pxa-card-dl-btn:hover {
+      border-color: var(--c-primary-500);
+      color: var(--c-primary-500);
+      background: rgba(26, 95, 255, 0.06);
+    }
+
+    /* Mode B: Links & Emails Table/List */
+    .pxa-links-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pxa-stat-card {
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pxa-stat-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .pxa-stat-val { font-size: 18px; font-weight: 800; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+
+    .pxa-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pxa-link-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .pxa-link-row:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+    .pxa-link-kind {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pxa-link-kind.is-annot { background: rgba(26, 95, 255, 0.12); color: var(--c-primary-500); }
+    .pxa-link-kind.is-text { background: rgba(16, 185, 129, 0.14); color: #047857; }
+    [data-theme="dark"] .pxa-link-kind.is-text { color: #6ee7b7; }
+    .pxa-link-kind.is-email { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }
+    [data-theme="dark"] .pxa-link-kind.is-email { color: #c4b5fd; }
+    .pxa-link-kind.is-blocked { background: rgba(239, 68, 68, 0.12); color: var(--c-error-600); }
+    [data-theme="dark"] .pxa-link-kind.is-blocked { color: #fca5a5; }
+
+    .pxa-link-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pxa-link-url {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      direction: ltr;
+      text-align: start;
+      text-decoration: none;
+    }
+    a.pxa-link-url:hover { color: var(--c-primary-500); text-decoration: underline; }
+    .pxa-link-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pxa-link-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pxa-shortcuts-strip {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      font-size: 11.5px;
+      color: var(--text-faint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .pxa-shortcuts-text {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Right Control Dock (376px) */
+    .pxa-dock {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .pxa-dock-head {
+      flex-shrink: 0;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pxa-dock-head-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 0;
+    }
+    .pxa-dock-toggle-btn { display: none; }
+    .pxa-dock-body {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .pxa-section-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      min-width: 0;
+    }
+    .pxa-section-box:last-child { border-bottom: none; padding-bottom: 0; }
+    .pxa-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pxa-label { font-size: 12.5px; font-weight: 700; color: var(--text-strong); }
+    .pxa-field-hint { font-size: 11.5px; color: var(--text-muted); margin: 0; line-height: 1.45; }
+
+    .pxa-file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 132px;
+      overflow-y: auto;
+    }
+    .pxa-file-empty {
+      font-size: 12px;
+      color: var(--text-faint);
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-soft);
+      text-align: center;
+    }
+    .pxa-file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      min-width: 0;
+    }
+    .pxa-file-item-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .pxa-file-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--file-dot, var(--c-primary-500));
+    }
+    .pxa-file-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .pxa-file-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pxa-file-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .pxa-file-mv,
+    .pxa-file-rm {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pxa-file-rm { font-size: 16px; }
+    .pxa-file-mv:hover:not(:disabled) {
+      border-color: var(--c-primary-400);
+      color: var(--c-primary-500);
+      background: rgba(26, 95, 255, 0.08);
+    }
+    .pxa-file-mv:disabled,
+    .pxa-file-rm:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .pxa-file-rm:hover:not(:disabled) {
+      border-color: var(--c-error-500);
+      color: var(--c-error-600);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .pxa-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+    .pxa-switch-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .pxa-switch-label { font-size: 12.5px; font-weight: 700; color: var(--text-strong); }
+    .pxa-switch-hint { font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
+    .pxa-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .pxa-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .pxa-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background 150ms ease;
+    }
+    .pxa-switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+      transition: transform 150ms ease;
+    }
+    [dir="rtl"] .pxa-switch-track::after { left: auto; right: 3px; }
+    .pxa-switch input:checked + .pxa-switch-track { background: var(--c-primary-500); }
+    .pxa-switch input:checked + .pxa-switch-track::after { transform: translateX(18px); }
+    [dir="rtl"] .pxa-switch input:checked + .pxa-switch-track::after { transform: translateX(-18px); }
+
+    .pxa-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+    .pxa-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .pxa-input-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      transition: border-color 140ms ease;
+    }
+    .pxa-input-wrap:focus-within { border-color: var(--c-primary-500); }
+    .pxa-input {
+      flex: 1 1 0;
+      width: 100%;
+      min-width: 0;
+      min-height: 35px;
+      padding: 5px 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .pxa-input-suffix {
+      flex-shrink: 0;
+      padding: 0 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border-inline-start: 1px solid var(--border-soft);
+      min-height: 35px;
+      display: grid;
+      place-items: center;
+      white-space: nowrap;
+    }
+    .pxa-preset-btn {
+      min-height: 33px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-base);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .pxa-preset-btn:hover { border-color: var(--c-primary-400); color: var(--c-primary-500); }
+    .pxa-preset-btn.is-active {
+      background: rgba(26, 95, 255, 0.12);
+      border-color: var(--c-primary-500);
+      color: var(--c-primary-500);
+    }
+
+    /* Dock Footer */
+    .pxa-dock-footer {
+      flex-shrink: 0;
+      padding: 11px 14px 14px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .pxa-progress-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+    }
+    .pxa-progress-box.hide { display: none; }
+    .pxa-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-strong);
+      font-variant-numeric: tabular-nums;
+    }
+    .pxa-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      overflow: hidden;
+    }
+    .pxa-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--c-primary-500);
+      transition: width 150ms ease;
+    }
+    .pxa-btn-cta {
+      min-height: 44px;
+      width: 100%;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+    }
+
+    .pxa-sheet-head,
+    .pxa-mob-top-actions,
+    .pxa-mob-inline-btn { display: none; }
+
+    /* Unified 94vh Magnifying Glass Zoom Modal (500% + Mouse Wheel) */
+    .pxa-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(7, 11, 22, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .pxa-modal.is-open { display: flex; }
+    .pxa-modal-dialog {
+      width: min(1120px, 96vw);
+      height: 94vh;
+      max-height: 94vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pxa-modal-head {
+      height: 46px;
+      padding: 6px 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+    .pxa-modal-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .pxa-modal-zoom-group { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .pxa-modal-zoom-btn { min-height: 30px; padding: 4px 9px; font-size: 12px; font-weight: 700; }
+    .pxa-modal-zoom-fit { min-width: 56px; font-variant-numeric: tabular-nums; }
+    .pxa-modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: calc(94vh - 94px);
+      overflow: auto;
+      background: var(--bg-subtle);
+      display: flex;
+      padding: 12px;
+    }
+    .pxa-modal-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      flex-shrink: 0;
+      width: min(100%, calc((94vh - 118px) * var(--page-ar, 1)));
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: var(--page-ar, 1);
+      border-radius: 6px;
+      box-shadow: var(--shadow-md);
+      direction: ltr;
+      user-select: none;
+      overflow: hidden;
+      background-color: #f4f6fa;
+      background-image:
+        linear-gradient(45deg, rgba(15, 23, 42, 0.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(15, 23, 42, 0.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(15, 23, 42, 0.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(15, 23, 42, 0.06) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    [data-theme="dark"] .pxa-modal-stage {
+      background-color: #111827;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%);
+    }
+    .pxa-modal-stage.is-detail-zoom { max-width: none; max-height: none; }
+    .pxa-modal-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      object-fit: contain;
+    }
+    .pxa-modal-foot {
+      height: 48px;
+      padding: 6px 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-elevated);
+    }
+
+    /* Below-the-Fold Educational & SEO Guide */
+    .pxa-guide-section {
+      width: 100%;
+      padding: 40px 16px 56px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-base);
+    }
+    .pxa-guide-wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .pxa-guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pxa-guide-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-primary-500);
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+    .pxa-guide-h2 {
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    .pxa-guide-lead {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 76ch;
+    }
+    .pxa-adv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .pxa-adv-item {
+      padding: 16px;
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pxa-adv-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(26, 95, 255, 0.12);
+      color: var(--c-primary-500);
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+    .pxa-adv-item h3 { font-size: 14px; font-weight: 700; color: var(--text-strong); margin: 0; }
+    .pxa-adv-item p { font-size: 13px; line-height: 1.55; color: var(--text-muted); margin: 0; }
+
+    .pxa-anim-stage {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+    .pxa-anim-prog-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border-soft);
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .pxa-anim-prog-fill {
+      width: 25%;
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--c-primary-500) 0%, #3b82f6 72%, #10b981 100%);
+      transition: width 450ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [dir="rtl"] .pxa-anim-prog-fill {
+      background: linear-gradient(270deg, var(--c-primary-500) 0%, #3b82f6 72%, #10b981 100%);
+    }
+    .pxa-anim-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pxa-wf-card {
+      padding: 14px;
+      border-radius: var(--r-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease, background 300ms ease;
+    }
+    .pxa-wf-card.is-active {
+      border-color: var(--c-primary-500);
+      background: rgba(26, 95, 255, 0.04);
+      box-shadow: 0 10px 24px rgba(26, 95, 255, 0.14);
+      transform: translateY(-5px);
+    }
+    .pxa-wf-card.is-s4.is-active {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.18);
+    }
+    .pxa-wf-icon {
+      height: 86px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+      transition: transform 300ms ease, border-color 300ms ease, background 300ms ease;
+    }
+    .pxa-wf-card.is-active .pxa-wf-icon { transform: scale(1.04); border-color: rgba(26, 95, 255, 0.38); }
+    .pxa-wf-card.is-s4.is-active .pxa-wf-icon { border-color: rgba(16, 185, 129, 0.48); background: rgba(16, 185, 129, 0.12); }
+    .pxa-wf-icon svg { width: 100%; max-width: 120px; height: 68px; display: block; }
+    .pxa-wf-card h3 { font-size: 13.5px; font-weight: 700; color: var(--text-strong); margin: 0; }
+    .pxa-wf-card p { font-size: 12.5px; line-height: 1.55; color: var(--text-muted); margin: 0; }
+
+    .pxa-ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+    .pxa-ba-box {
+      padding: 20px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pxa-ba-box.is-before { border-color: rgba(239, 68, 68, 0.28); }
+    .pxa-ba-box.is-after { border-color: rgba(16, 185, 129, 0.35); }
+    .pxa-ba-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pxa-ba-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pxa-ba-box.is-before .pxa-ba-tag { background: rgba(239, 68, 68, 0.12); color: var(--c-error-600); }
+    [data-theme="dark"] .pxa-ba-box.is-before .pxa-ba-tag { color: #fca5a5; }
+    .pxa-ba-box.is-after .pxa-ba-tag { background: rgba(16, 185, 129, 0.14); color: #047857; }
+    [data-theme="dark"] .pxa-ba-box.is-after .pxa-ba-tag { color: #6ee7b7; }
+    .pxa-ba-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--r-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 8px;
+    }
+    .pxa-ba-box h3 { font-size: 15px; font-weight: 700; color: var(--text-strong); margin: 0; }
+    .pxa-ba-box p { font-size: 13.5px; line-height: 1.6; color: var(--text-muted); margin: 0; }
+
+    .pxa-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .pxa-step-card {
+      padding: 20px;
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pxa-step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--c-primary-500);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .pxa-step-card h3 { font-size: 15px; font-weight: 700; color: var(--text-strong); margin: 0; }
+    .pxa-step-card p { font-size: 13.5px; line-height: 1.6; color: var(--text-muted); margin: 0; }
+
+    .pxa-faq-list { margin-top: 20px; }
+    .pxa-faq-list .faq-q { background: transparent; border: none; cursor: pointer; font-family: inherit; }
+    .pxa-faq-list .faq-q .chev { flex-shrink: 0; }
+    .pxa-faq-list .faq-a p { margin: 0; font-size: 14px; line-height: 1.7; }
+
+    .pxa-mobile-bar { display: none; }
+
+    @media (max-width: 1024px) {
+      body.pxa-page {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: visible;
+        overflow-x: clip;
+        padding-bottom: calc(74px + var(--ads-bottom-offset, 0px));
+      }
+      body.pxa-page .scroll-top { bottom: calc(76px + var(--ads-bottom-offset, 0px)); }
+      .pxa-page-head { position: relative; z-index: 35; max-height: none; padding: 10px 12px 4px; }
+      .pxa-head-guide-link {
+        position: relative; z-index: 36; display: inline-flex; align-items: center;
+        min-height: 36px; padding: 6px 12px; touch-action: manipulation;
+      }
+      .pxa-head-sub { font-size: 12px; gap: 4px 10px; }
+      .pxa-main {
+        display: block !important;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        max-width: 100%;
+        padding: 8px 10px 18px;
+      }
+      .pxa-shell { display: flex; flex-direction: column; gap: 12px; overflow: visible; max-width: 100%; }
+      .pxa-dock {
+        order: -1;
+        position: static;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--r-md);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 4px;
+        overflow: visible;
+      }
+      .pxa-dock-head { padding: 8px 10px; border-radius: var(--r-md) var(--r-md) 0 0; }
+      .pxa-dock-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        padding: 4px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-card);
+        color: var(--text-strong);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pxa-mob-top-actions { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 6px 8px 8px; border-bottom: 1px solid var(--border-soft); }
+      .pxa-mob-top-actions .pxa-btn { min-height: 36px; font-size: 12.5px; padding: 4px 10px; width: 100%; }
+      .pxa-dock-body, .pxa-dock-footer { display: none; }
+      .pxa-dock.is-sheet-open .pxa-dock-body {
+        display: flex !important;
+        flex-direction: column;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        position: static !important;
+        width: 100%;
+        padding: 12px;
+        gap: 10px;
+        background: var(--bg-card);
+      }
+      .pxa-dock.is-sheet-open .pxa-dock-footer {
+        display: flex !important;
+        flex: none !important;
+        padding: 10px 12px 12px;
+        border-radius: 0 0 var(--r-md) var(--r-md);
+      }
+      .pxa-sheet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-soft);
+        flex-shrink: 0;
+      }
+      .pxa-sheet-title { font-size: 13px; font-weight: 700; color: var(--text-strong); margin: 0; }
+      .pxa-sheet-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-subtle);
+        color: var(--text-strong);
+        font-size: 20px;
+        line-height: 1;
+        display: inline-grid;
+        place-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .pxa-workspace,
+      .pxa-stage-body,
+      .pxa-scroll-pane {
+        display: flex !important;
+        flex-direction: column;
+        flex: none !important;
+        position: relative;
+        z-index: 1;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .pxa-scroll-pane.hide,
+      .pxa-dropzone.hide { display: none !important; }
+      .pxa-workspace { min-height: 320px; }
+      .pxa-topbar { padding: 8px 10px; gap: 8px; }
+      #btnPxaAddFiles { display: none; }
+      .pxa-mob-inline-btn { display: inline-flex; }
+      .pxa-topbar-group:first-child { display: flex; flex-wrap: nowrap; width: 100%; gap: 4px; }
+      .pxa-topbar-group:first-child .pxa-btn {
+        flex: 1 1 auto; width: auto; min-width: 0; min-height: 36px;
+        padding: 4px 8px; font-size: 11.5px; white-space: nowrap;
+      }
+      .pxa-scroll-pane { padding: 10px; }
+      .pxa-img-grid,
+      .pxa-img-grid.is-zoom-sm,
+      .pxa-img-grid.is-zoom-md,
+      .pxa-img-grid.is-zoom-lg {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .pxa-links-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pxa-link-row { grid-template-columns: 1fr; gap: 8px; }
+      .pxa-shortcuts-strip { display: none; }
+      .pxa-guide-section { padding: 28px 12px 38px; }
+      .pxa-guide-wrap { gap: 24px; }
+      .pxa-guide-card { padding: 18px; }
+      .pxa-adv-grid, .pxa-anim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pxa-ba-grid, .pxa-steps-grid { grid-template-columns: 1fr; }
+      .pxa-mobile-bar {
+        position: fixed;
+        bottom: var(--ads-bottom-offset, 0px);
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 8px;
+        padding: 8px 10px;
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-soft);
+        box-shadow: 0 -4px 16px rgba(13, 20, 41, 0.08);
+      }
+      .pxa-mobile-bar .pxa-btn { min-height: 44px; width: 100%; }
+    }
+    @media (hover: none) and (pointer: coarse) and (min-width: 1025px) and (max-width: 1366px) {
+      body.pxa-page {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: visible;
+        overflow-x: clip;
+      }
+      .pxa-page-head { max-height: none; }
+      .pxa-main {
+        display: block !important;
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        max-width: 100%;
+        padding: 8px 12px 20px;
+      }
+      .pxa-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow: visible;
+        max-width: 100%;
+      }
+      .pxa-dock {
+        order: -1;
+        position: static;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+        overflow: visible;
+      }
+      .pxa-dock-body {
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .pxa-dock-body > * { flex-shrink: 0; }
+      .pxa-dock-footer { position: static; flex: none !important; }
+      .pxa-workspace,
+      .pxa-stage-body,
+      .pxa-scroll-pane {
+        display: block !important;
+        flex: none !important;
+        position: relative;
+        z-index: 1;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .pxa-scroll-pane.hide,
+      .pxa-dropzone.hide {
+        display: none !important;
+      }
+      .pxa-workspace { min-height: 320px; }
+    }
+    @media (max-width: 560px) {
+      .pxa-adv-grid, .pxa-anim-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .pxa-dock {
+        max-height: none;
+      }
+      .pxa-dock-body > * {
+        flex-shrink: 0;
+      }
+      .pxa-dock.is-sheet-open .pxa-dock-body {
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 70dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+      }
+      .pxa-input-wrap {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .pxa-input-wrap .pxa-input {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      .pxa-input-suffix {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body class="pxa-page">
+  <header class="pxa-page-head">
+    <h1 data-i18n="pdf_extract_t">Extract Images &amp; Links from PDF</h1>
+    <div class="pxa-head-sub">
+      <nav class="pxa-head-crumb" aria-label="Breadcrumb">
+        <a href="../../index.html" data-i18n="bc_home">Home</a><span class="sep">/</span>
+        <a href="../../index.html#categories" data-i18n="nav_tools">Tools</a><span class="sep">/</span>
+        <a href="../categories/pdf-utils.html" data-i18n="cat_pdf_t">PDF &amp; Documents</a><span class="sep">/</span>
+        <span data-i18n="pdf_extract_t">Extract Images &amp; Links from PDF</span>
+      </nav>
+      <span class="pxa-head-dot" aria-hidden="true">·</span>
+      <a href="#toolGuideSection" class="pxa-head-guide-link" id="pxaHeadGuideLink" data-i18n="pdf_guide_jump_btn">How it Works &amp; FAQ ↓</a>
+    </div>
+  </header>
+
+  <main class="pxa-main">
+    <input type="file" id="pxaFileInput" accept="application/pdf,.pdf" multiple hidden>
+
+    <div class="pxa-shell" id="pxaShell">
+      <!-- Left Visual Workspace -->
+      <section class="pxa-workspace" aria-label="PDF Images and Links Extraction Workspace">
+        <div class="pxa-topbar">
+          <div class="pxa-topbar-group">
+            <button type="button" class="pxa-btn pxa-btn-primary" id="btnPxaAddFiles">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/><path d="M5 12h14"/>
+              </svg>
+              <span data-i18n="pdf_ms_add_files">Add PDF Files</span>
+            </button>
+            <button type="button" class="pxa-btn pxa-btn-primary pxa-mob-inline-btn" id="btnPxaInlineAdd" data-i18n="pdf_ms_mob_add">+ Add PDF</button>
+            <button type="button" class="pxa-btn pxa-btn-danger" id="btnPxaClearAll" disabled data-i18n="pdf_ms_clear_all">Clear All</button>
+          </div>
+
+          <div class="pxa-topbar-group">
+            <span class="pxa-meta-stats" id="pxaMetaStats">0 files · 0 images · 0 links · 0 MB</span>
+            <div class="pxa-segmented" id="pxaModeSwitch" role="tablist" aria-label="Extracted Assets View">
+              <button type="button" class="pxa-seg-btn is-active" id="btnPxaTabImages" data-pxa-view="images" role="tab" aria-selected="true">
+                <span data-i18n="pxa_tab_images">Extracted Images</span>
+                <span class="pxa-mode-count" id="pxaImgCountBadge">0</span>
+              </button>
+              <button type="button" class="pxa-seg-btn" id="btnPxaTabLinks" data-pxa-view="links" role="tab" aria-selected="false">
+                <span data-i18n="pxa_tab_links">Links &amp; Emails</span>
+                <span class="pxa-mode-count" id="pxaLinkCountBadge">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Sub-bar: Mode A (Images) -->
+        <div class="pxa-subbar hide" id="pxaImagesSubbar">
+          <div class="pxa-subbar-group">
+            <button type="button" class="pxa-btn pxa-btn-sm" id="btnPxaSelAllImgs" data-i18n="pdf_ms_sel_all">Select All</button>
+            <button type="button" class="pxa-btn pxa-btn-sm" id="btnPxaDeselAllImgs" data-i18n="pdf_ms_desel_all">Deselect All</button>
+            <span class="pxa-filter-note" id="pxaImgFilterSummary">—</span>
+          </div>
+          <div class="pxa-subbar-group">
+            <div class="pxa-segmented" id="pxaZoomSwitch" role="group" aria-label="Thumbnail size">
+              <button type="button" class="pxa-seg-btn" data-zoom="sm" data-i18n="pdf_ms_zoom_sm">Compact</button>
+              <button type="button" class="pxa-seg-btn is-active" data-zoom="md" data-i18n="pdf_ms_zoom_md">Medium</button>
+              <button type="button" class="pxa-seg-btn" data-zoom="lg" data-i18n="pdf_ms_zoom_lg">Large</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Sub-bar: Mode B (Links & Emails) -->
+        <div class="pxa-subbar hide" id="pxaLinksSubbar">
+          <div class="pxa-subbar-group" style="flex:1 1 auto;">
+            <div class="pxa-search-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" class="pxa-search-input" id="inpPxaLinkSearch" data-i18n-placeholder="pxa_search_ph" placeholder="Filter URLs, emails, or page numbers..." autocomplete="off">
+            </div>
+            <div class="pxa-segmented" id="pxaLinkFilterSwitch" role="group" aria-label="Link type filter">
+              <button type="button" class="pxa-seg-btn is-active" data-pxa-ltype="all" data-i18n="pxa_lfilter_all">All</button>
+              <button type="button" class="pxa-seg-btn" data-pxa-ltype="annotation" data-i18n="pxa_lfilter_annot">Annotations</button>
+              <button type="button" class="pxa-seg-btn" data-pxa-ltype="text-url" data-i18n="pxa_lfilter_text">Text URLs</button>
+              <button type="button" class="pxa-seg-btn" data-pxa-ltype="email" data-i18n="pxa_lfilter_email">Emails</button>
+            </div>
+          </div>
+          <div class="pxa-subbar-group">
+            <button type="button" class="pxa-btn pxa-btn-sm" id="btnPxaCopyAllLinks" data-i18n="pxa_copy_all">Copy All</button>
+            <button type="button" class="pxa-btn pxa-btn-sm" id="btnPxaExportTxt" data-i18n="pxa_export_txt">TXT</button>
+            <button type="button" class="pxa-btn pxa-btn-sm" id="btnPxaExportCsv" data-i18n="pxa_export_csv">CSV</button>
+          </div>
+        </div>
+
+        <div class="pxa-stage-body" id="pxaStageDrop">
+          <!-- Active Scan Progress Card -->
+          <div class="pxa-stage-progress hide" id="pxaStageProgress" role="status" aria-live="polite">
+            <div class="pxa-stage-prog-card">
+              <div class="pxa-stage-prog-top">
+                <span class="pxa-stage-prog-title" id="pxaStageProgFile">Scanning PDF...</span>
+                <button type="button" class="pxa-btn pxa-btn-sm pxa-btn-danger" id="btnPxaStageCancel" data-i18n="pdf_ic_cancel">Cancel</button>
+              </div>
+              <div class="pxa-progress-track">
+                <div class="pxa-progress-fill" id="pxaStageProgFill"></div>
+              </div>
+              <p class="pxa-stage-prog-sub" id="pxaStageProgSub">Scanning PDF pages...</p>
+            </div>
+          </div>
+
+          <!-- Empty Dropzone -->
+          <div class="pxa-dropzone" id="pxaDropzone">
+            <div class="pxa-dropzone-inner" id="pxaDropCard" role="button" tabindex="0">
+              <div class="pxa-drop-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M14 2v5h5"/><path d="M7 18l3-3 2 2 3-3"/><path d="M16 4h5v5"/><path d="M15 9l6-5"/>
+                </svg>
+              </div>
+              <h2 data-i18n="pdf_ms_drop_title">Drop PDF Files Here</h2>
+              <p data-i18n="pxa_drop_desc">Drag &amp; drop one or multiple PDF files here, or click to browse. Pull native-resolution embedded images as a ZIP and extract validated hyperlinks &amp; email addresses 100% locally.</p>
+              <span class="pxa-drop-limits" data-i18n="pdf_ms_drop_limits">Private browser processing · Zero uploads · Max 100 MB total</span>
+              <span class="pxa-btn pxa-btn-primary" data-i18n="pdf_ms_select_files">Select PDF Files</span>
+            </div>
+          </div>
+
+          <!-- Mode A Pane: Extracted Images -->
+          <div class="pxa-scroll-pane hide" id="pxaImagesPane">
+            <div class="pxa-empty-state hide" id="pxaImagesEmpty">
+              <h3 data-i18n="pxa_no_imgs_t">No matching images found</h3>
+              <p id="pxaImagesEmptyDesc" data-i18n="pxa_no_imgs_d">Try lowering the Smart Filter minimum dimensions or disabling Smart Filter in the right settings panel.</p>
+            </div>
+            <div class="pxa-img-grid is-zoom-md" id="pxaImageGrid" role="list"></div>
+          </div>
+
+          <!-- Mode B Pane: Extracted Links & Emails -->
+          <div class="pxa-scroll-pane hide" id="pxaLinksPane">
+            <div class="pxa-links-summary" id="pxaLinksSummary">
+              <div class="pxa-stat-card">
+                <span class="pxa-stat-lbl" data-i18n="pxa_stat_total">Total Items</span>
+                <span class="pxa-stat-val" id="pxaStatTotal">0</span>
+              </div>
+              <div class="pxa-stat-card">
+                <span class="pxa-stat-lbl" data-i18n="pxa_stat_annot">PDF Annotations</span>
+                <span class="pxa-stat-val" id="pxaStatAnnot">0</span>
+              </div>
+              <div class="pxa-stat-card">
+                <span class="pxa-stat-lbl" data-i18n="pxa_stat_text">Text URLs</span>
+                <span class="pxa-stat-val" id="pxaStatText">0</span>
+              </div>
+              <div class="pxa-stat-card">
+                <span class="pxa-stat-lbl" data-i18n="pxa_stat_email">Emails</span>
+                <span class="pxa-stat-val" id="pxaStatEmail">0</span>
+              </div>
+            </div>
+            <div class="pxa-empty-state hide" id="pxaLinksEmpty">
+              <h3 data-i18n="pxa_no_links_t">No matching links or emails found</h3>
+              <p data-i18n="pxa_no_links_d">This document does not contain matching URLs or email addresses for the current filters.</p>
+            </div>
+            <div class="pxa-links-list" id="pxaLinksList" role="list"></div>
+          </div>
+        </div>
+
+        <div class="pxa-shortcuts-strip">
+          <span class="pxa-shortcuts-text" data-i18n="pxa_shortcuts">Shortcuts: Left/Right Browse Images · Ctrl+S Download Batch · Esc Close Preview</span>
+        </div>
+      </section>
+
+      <!-- Right Fixed Control Dock (376px) -->
+      <aside class="pxa-dock" id="pxaDock" aria-label="Extraction Filters and Export Controls">
+        <div class="pxa-dock-head">
+          <h2 class="pxa-dock-head-title" data-i18n="pxa_dock_title">Extraction Filters &amp; Export</h2>
+          <button type="button" class="pxa-dock-toggle-btn" id="btnPxaDockToggle" aria-expanded="false" data-i18n="pxa_dock_title">Extraction Filters &amp; Export</button>
+        </div>
+
+        <div class="pxa-mob-top-actions" aria-label="Mobile quick action">
+          <button type="button" class="pxa-btn pxa-btn-primary" id="btnPxaTopMobDownload" disabled>
+            <span data-i18n="pxa_mob_download">Download Batch</span>
+          </button>
+        </div>
+
+        <div class="pxa-dock-body" id="pxaDockBody">
+          <div class="pxa-sheet-head">
+            <span class="pxa-sheet-title" data-i18n="pxa_dock_title">Extraction Filters &amp; Export</span>
+            <button type="button" class="pxa-sheet-close" id="btnPxaSheetClose" aria-label="Close panel" title="Close panel">×</button>
+          </div>
+
+          <!-- Loaded PDF Files List -->
+          <div class="pxa-section-box">
+            <div class="pxa-section-head">
+              <span class="pxa-label" data-i18n="prp_files_lbl">Loaded PDF Documents</span>
+              <span class="pxa-file-sub" id="pxaFileCountMeta">0</span>
+            </div>
+            <div class="pxa-file-list" id="pxaFileList">
+              <p class="pxa-file-empty" data-i18n="pdf_ms_no_files">No PDF files loaded yet.</p>
+            </div>
+          </div>
+
+          <!-- Smart Image Filter -->
+          <div class="pxa-section-box">
+            <span class="pxa-label" data-i18n="pxa_img_filter_lbl">Image Extraction &amp; Smart Filter</span>
+            <label class="pxa-switch-row" for="chkPxaSmartFilter">
+              <span class="pxa-switch-text">
+                <span class="pxa-switch-label" data-i18n="pxa_smart_filter_t">Smart Filter Tiny Graphics</span>
+                <span class="pxa-switch-hint" data-i18n="pxa_smart_filter_d">Hide tiny 1px spacers and decorative bullet icons below minimum size</span>
+              </span>
+              <span class="pxa-switch">
+                <input type="checkbox" id="chkPxaSmartFilter" checked>
+                <span class="pxa-switch-track"></span>
+              </span>
+            </label>
+
+            <div class="pxa-grid-2" id="pxaDimInputsBox">
+              <div class="pxa-field">
+                <label class="pxa-label" for="inpPxaMinW" data-i18n="pxa_min_w">Min Width</label>
+                <div class="pxa-input-wrap">
+                  <input type="number" class="pxa-input" id="inpPxaMinW" min="1" max="5000" value="32" dir="ltr">
+                  <span class="pxa-input-suffix" dir="ltr">px</span>
+                </div>
+              </div>
+              <div class="pxa-field">
+                <label class="pxa-label" for="inpPxaMinH" data-i18n="pxa_min_h">Min Height</label>
+                <div class="pxa-input-wrap">
+                  <input type="number" class="pxa-input" id="inpPxaMinH" min="1" max="5000" value="32" dir="ltr">
+                  <span class="pxa-input-suffix" dir="ltr">px</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pxa-grid-2" id="pxaMinPresets">
+              <button type="button" class="pxa-preset-btn" data-pxa-min="1" data-i18n="pxa_pre_all">All (&ge; 1px)</button>
+              <button type="button" class="pxa-preset-btn is-active" data-pxa-min="32" data-i18n="pxa_pre_std">Standard (&ge; 32px)</button>
+              <button type="button" class="pxa-preset-btn" data-pxa-min="120" data-i18n="pxa_pre_med">Assets (&ge; 120px)</button>
+              <button type="button" class="pxa-preset-btn" data-pxa-min="300" data-i18n="pxa_pre_photo">Photos (&ge; 300px)</button>
+            </div>
+
+            <label class="pxa-switch-row" for="chkPxaDedupImgs">
+              <span class="pxa-switch-text">
+                <span class="pxa-switch-label" data-i18n="pxa_dedup_imgs_t">Deduplicate Repeated Images</span>
+                <span class="pxa-switch-hint" data-i18n="pxa_dedup_imgs_d">Keep one copy of identical header logos or page watermarks</span>
+              </span>
+              <span class="pxa-switch">
+                <input type="checkbox" id="chkPxaDedupImgs" checked>
+                <span class="pxa-switch-track"></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Link & Email Sources -->
+          <div class="pxa-section-box">
+            <span class="pxa-label" data-i18n="pxa_link_opts_lbl">Link &amp; Email Sources</span>
+            <label class="pxa-switch-row" for="chkPxaInclAnnot">
+              <span class="pxa-switch-text">
+                <span class="pxa-switch-label" data-i18n="pxa_incl_annot_t">PDF Hyperlink Annotations</span>
+                <span class="pxa-switch-hint" data-i18n="pxa_incl_annot_d">Extract hidden clickable URLs attached to text or buttons</span>
+              </span>
+              <span class="pxa-switch">
+                <input type="checkbox" id="chkPxaInclAnnot" checked>
+                <span class="pxa-switch-track"></span>
+              </span>
+            </label>
+            <label class="pxa-switch-row" for="chkPxaInclTextUrls">
+              <span class="pxa-switch-text">
+                <span class="pxa-switch-label" data-i18n="pxa_incl_text_t">Plain-Text URLs</span>
+                <span class="pxa-switch-hint" data-i18n="pxa_incl_text_d">Detect http://, https://, and www. links printed in text</span>
+              </span>
+              <span class="pxa-switch">
+                <input type="checkbox" id="chkPxaInclTextUrls" checked>
+                <span class="pxa-switch-track"></span>
+              </span>
+            </label>
+            <label class="pxa-switch-row" for="chkPxaInclEmails">
+              <span class="pxa-switch-text">
+                <span class="pxa-switch-label" data-i18n="pxa_incl_email_t">Email Addresses</span>
+                <span class="pxa-switch-hint" data-i18n="pxa_incl_email_d">Extract mailto: links and plain-text contact emails</span>
+              </span>
+              <span class="pxa-switch">
+                <input type="checkbox" id="chkPxaInclEmails" checked>
+                <span class="pxa-switch-track"></span>
+              </span>
+            </label>
+            <label class="pxa-switch-row" for="chkPxaDedupLinks">
+              <span class="pxa-switch-text">
+                <span class="pxa-switch-label" data-i18n="pxa_dedup_links_t">Deduplicate Identical Links</span>
+                <span class="pxa-switch-hint" data-i18n="pxa_dedup_links_d">Merge duplicate URLs/emails into unique entries</span>
+              </span>
+              <span class="pxa-switch">
+                <input type="checkbox" id="chkPxaDedupLinks" checked>
+                <span class="pxa-switch-track"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Export Footer -->
+        <div class="pxa-dock-footer">
+          <div class="pxa-field">
+            <label class="pxa-label" for="inpPxaOutName" data-i18n="pdf_ms_out_filename">Output Filename</label>
+            <div class="pxa-input-wrap">
+              <input type="text" class="pxa-input" id="inpPxaOutName" value="pdf-extracted-assets" maxlength="80" autocomplete="off">
+              <span class="pxa-input-suffix" id="pxaOutSuffix" dir="ltr">.zip</span>
+            </div>
+          </div>
+
+          <div class="pxa-progress-box hide" id="pxaProgressBox">
+            <div class="pxa-progress-head">
+              <span id="pxaProgressText">Scanning...</span>
+              <button type="button" class="pxa-btn pxa-btn-sm pxa-btn-danger" id="btnPxaCancel" data-i18n="pdf_ic_cancel">Cancel</button>
+            </div>
+            <div class="pxa-progress-track">
+              <div class="pxa-progress-fill" id="pxaProgressFill"></div>
+            </div>
+          </div>
+
+          <button type="button" class="pxa-btn pxa-btn-primary pxa-btn-cta" id="btnPxaDownload" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="pxaCtaLabel" data-i18n="pxa_export_zip_cta">Download Images ZIP</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Below-the-Fold Educational & SEO Guide -->
+  <section id="toolGuideSection" class="pxa-guide-section" aria-labelledby="pxaGuideTitle">
+    <div class="pxa-guide-wrap">
+      <!-- Card 1: Overview & Key Advantages -->
+      <article class="pxa-guide-card">
+        <span class="pxa-guide-eyebrow" data-i18n="pdf_guide_eyebrow">100% Private Browser Processing</span>
+        <h2 class="pxa-guide-h2" id="pxaGuideTitle" data-i18n="pxa_guide_title">Extract Native Photos, Clickable Links &amp; Emails Without Uploads</h2>
+        <p class="pxa-guide-lead" data-i18n="pxa_guide_overview">Pull every embedded raster image at its true original resolution and harvest clickable PDF hyperlink annotations, plain-text URLs, and email addresses directly inside your browser. Smart filtering keeps 1px spacers out of your gallery, while strict URL validation protects every link.</p>
+
+        <div class="pxa-adv-grid">
+          <div class="pxa-adv-item">
+            <div class="pxa-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </div>
+            <h3 data-i18n="pxa_adv1_t">Native Pixel Quality</h3>
+            <p data-i18n="pxa_adv1_d">Decodes original embedded photos and transparent PNG logos cleanly without blurry page screenshots.</p>
+          </div>
+          <div class="pxa-adv-item">
+            <div class="pxa-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </div>
+            <h3 data-i18n="pxa_adv2_t">Smart 32×32px Filter</h3>
+            <p data-i18n="pxa_adv2_d">Automatically hides 1px layout spacers and tiny bullet icons so you focus on real visual assets.</p>
+          </div>
+          <div class="pxa-adv-item">
+            <div class="pxa-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <h3 data-i18n="pxa_adv3_t">Safe Link &amp; Email Audit</h3>
+            <p data-i18n="pxa_adv3_d">Extracts clickable annotations, printed URLs, and emails with strict http/https safety checks and CSV/TXT export.</p>
+          </div>
+          <div class="pxa-adv-item">
+            <div class="pxa-adv-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 data-i18n="pxa_adv4_t">100% Client-Side Privacy</h3>
+            <p data-i18n="pxa_adv4_d">Every page scan, image decode, and ZIP/CSV bundle happens locally inside your browser tab.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Interactive Animated 4-Step Workflow -->
+      <article class="pxa-guide-card">
+        <h2 class="pxa-guide-h2" data-i18n="pxa_anim_title">How In-Browser PDF Extraction Works</h2>
+        <p class="pxa-guide-lead" data-i18n="pxa_anim_sub">Watch how the local engine scans your PDF pages to cleanly separate embedded images, links, and email addresses.</p>
+
+        <div class="pxa-anim-stage" id="pxaAnimStage">
+          <div class="pxa-anim-prog-track" aria-hidden="true">
+            <div class="pxa-anim-prog-fill" id="pxaAnimProgFill"></div>
+          </div>
+          <div class="pxa-anim-grid">
+            <div class="pxa-wf-card is-s1 is-active" data-step="0">
+              <div class="pxa-wf-icon">
+                <svg viewBox="0 0 120 68" fill="none" aria-hidden="true">
+                  <rect x="34" y="8" width="52" height="52" rx="8" fill="rgba(26,95,255,0.12)" stroke="#1a5fff" stroke-width="2"/>
+                  <path d="M48 26h24M48 36h18M48 46h12" stroke="#1a5fff" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="pxa_anim_s1_t">1. Load Local PDFs</h3>
+              <p data-i18n="pxa_anim_s1_d">Read one or multiple PDFs into isolated browser memory without network calls.</p>
+            </div>
+            <div class="pxa-wf-card is-s2" data-step="1">
+              <div class="pxa-wf-icon">
+                <svg viewBox="0 0 120 68" fill="none" aria-hidden="true">
+                  <rect x="20" y="12" width="38" height="44" rx="5" fill="rgba(26,95,255,0.12)" stroke="#1a5fff" stroke-width="2"/>
+                  <circle cx="33" cy="26" r="5" fill="#1a5fff"/>
+                  <path d="M24 46l10-10 8 7 6-5 6 8" stroke="#1a5fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M68 24h32M68 34h26M68 44h22" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="pxa_anim_s2_t">2. Scan Images &amp; Links</h3>
+              <p data-i18n="pxa_anim_s2_d">Detect every embedded picture, clickable link, and printed web address across all pages.</p>
+            </div>
+            <div class="pxa-wf-card is-s3" data-step="2">
+              <div class="pxa-wf-icon">
+                <svg viewBox="0 0 120 68" fill="none" aria-hidden="true">
+                  <polygon points="36,14 84,14 66,36 66,54 54,58 54,36" fill="rgba(26,95,255,0.14)" stroke="#1a5fff" stroke-width="2.1" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="pxa_anim_s3_t">3. Filter &amp; Preview</h3>
+              <p data-i18n="pxa_anim_s3_d">Skip tiny 1px clutter with Smart Filter and inspect any extracted photo or link cleanly.</p>
+            </div>
+            <div class="pxa-wf-card is-s4" data-step="3">
+              <div class="pxa-wf-icon">
+                <svg viewBox="0 0 120 68" fill="none" aria-hidden="true">
+                  <rect x="24" y="14" width="32" height="40" rx="5" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+                  <path d="M33 34h14M40 27v14" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="64" y="14" width="32" height="40" rx="5" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+                  <path d="M72 28h16M72 36h16M72 44h10" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 data-i18n="pxa_anim_s4_t">4. Save ZIP, CSV or TXT</h3>
+              <p data-i18n="pxa_anim_s4_d">Download single photos, an organized ZIP bundle, or clean link &amp; email reports.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Before & After Visual Comparison -->
+      <article class="pxa-guide-card">
+        <h2 class="pxa-guide-h2" data-i18n="pxa_ba_title">Messy Screenshots vs. Clean Native Assets</h2>
+        <p class="pxa-guide-lead" data-i18n="pxa_ba_sub">Stop cropping blurry screenshots or manually copying dozens of URLs from multi-page PDF reports.</p>
+
+        <div class="pxa-ba-grid">
+          <div class="pxa-ba-box is-before">
+            <div class="pxa-ba-head">
+              <span class="pxa-ba-tag" data-i18n="pdf_ms_ba_before_tag">Before</span>
+            </div>
+            <svg class="pxa-ba-svg" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+              <rect x="16" y="12" width="328" height="146" rx="10" fill="rgba(239,68,68,0.06)" stroke="rgba(239,68,68,0.35)" stroke-dasharray="5 4"/>
+              <rect x="34" y="28" width="90" height="60" rx="5" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.45)" stroke-dasharray="4 3"/>
+              <path d="M50 72l16-18 14 12 12-10 18 16" stroke="rgba(239,68,68,0.55)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="140" y1="38" x2="318" y2="38" stroke="rgba(100,116,139,0.45)" stroke-width="6" stroke-linecap="round"/>
+              <line x1="140" y1="54" x2="290" y2="54" stroke="rgba(239,68,68,0.5)" stroke-width="5" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <line x1="140" y1="70" x2="275" y2="70" stroke="rgba(100,116,139,0.35)" stroke-width="5" stroke-linecap="round"/>
+              <rect x="34" y="106" width="118" height="32" rx="7" fill="rgba(239,68,68,0.1)" stroke="rgba(239,68,68,0.45)"/>
+              <path d="M48 122h18M80 122h22" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+              <path d="M69 116l8 12M77 116l-8 12" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="112" y1="122" x2="140" y2="122" stroke="rgba(239,68,68,0.5)" stroke-width="4" stroke-dasharray="4 3" stroke-linecap="round"/>
+              <circle cx="310" cy="122" r="16" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="2"/>
+              <path d="M310 114v9" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="310" cy="129" r="1.6" fill="#ef4444"/>
+            </svg>
+            <h3 data-i18n="pxa_ba_before_t">Locked Images &amp; Hidden Hyperlinks</h3>
+            <p data-i18n="pxa_ba_before_d">Manual screen grabs degrade resolution, and button annotations hide real destination links underneath plain labels.</p>
+          </div>
+          <div class="pxa-ba-box is-after">
+            <div class="pxa-ba-head">
+              <span class="pxa-ba-tag" data-i18n="pdf_ms_ba_after_tag">After</span>
+            </div>
+            <svg class="pxa-ba-svg" viewBox="0 0 360 170" fill="none" aria-hidden="true">
+              <rect x="16" y="12" width="154" height="146" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10b981"/>
+              <rect x="30" y="26" width="126" height="84" rx="6" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
+              <circle cx="62" cy="54" r="10" fill="#10b981"/>
+              <path d="M40 98l26-26 20 18 18-16 32 24" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="30" y="122" width="126" height="22" rx="6" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.4"/>
+              <path d="M44 133h66" stroke="#047857" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M132 128v10M127 134l5 5 5-5" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="188" y="12" width="156" height="146" rx="10" fill="rgba(26,95,255,0.08)" stroke="#1a5fff"/>
+              <line x1="204" y1="40" x2="324" y2="40" stroke="#1a5fff" stroke-width="5" stroke-linecap="round"/>
+              <line x1="204" y1="64" x2="310" y2="64" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+              <line x1="204" y1="88" x2="320" y2="88" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+              <rect x="204" y="114" width="124" height="28" rx="6" fill="rgba(26,95,255,0.12)" stroke="#1a5fff" stroke-width="1.4"/>
+              <path d="M218 128h68" stroke="#1a5fff" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="m298 128 5 5 11-11" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 data-i18n="pxa_ba_after_t">Full-Res Media ZIP &amp; Clean CSV/TXT</h3>
+            <p data-i18n="pxa_ba_after_d">Every photo exports at native pixel size in one ZIP, and every annotation link, URL, and email is structured safely for CSV or TXT.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: 3-Step Guide -->
+      <article class="pxa-guide-card">
+        <h2 class="pxa-guide-h2" data-i18n="pxa_steps_title">Extract PDF Assets in 3 Quick Steps</h2>
+        <div class="pxa-steps-grid">
+          <div class="pxa-step-card">
+            <span class="pxa-step-num">1</span>
+            <h3 data-i18n="pxa_step1_t">Drop One or More PDFs</h3>
+            <p data-i18n="pxa_step1_d">Drag PDF documents into the studio to scan images, link annotations, URLs, and email addresses locally.</p>
+          </div>
+          <div class="pxa-step-card">
+            <span class="pxa-step-num">2</span>
+            <h3 data-i18n="pxa_step2_t">Filter &amp; Review Assets</h3>
+            <p data-i18n="pxa_step2_d">Adjust Smart Filter minimum sizes, search extracted links, reorder documents, or preview any extracted picture cleanly.</p>
+          </div>
+          <div class="pxa-step-card">
+            <span class="pxa-step-num">3</span>
+            <h3 data-i18n="pxa_step3_t">Export ZIP, CSV, or TXT</h3>
+            <p data-i18n="pxa_step3_d">Save individual photos, bundle selected images into a ZIP archive, or copy/export clean link spreadsheets.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Comprehensive FAQ Accordion -->
+      <article class="pxa-guide-card">
+        <h2 class="pxa-guide-h2" data-i18n="pxa_faq_title">Frequently Asked Questions</h2>
+        <p class="pxa-guide-lead" data-i18n="pxa_faq_sub">Clear answers about native image resolution, Smart Filter thresholds, hyperlink security, CSV exports, and privacy.</p>
+        <div class="faq-list pxa-faq-list" id="pxaFaqList">
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq1">Are my PDF files or extracted photos ever uploaded to a server?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa1">Never. Everything runs 100% locally inside your browser tab using local PDF processing. Your PDFs, extracted images, URLs, and emails never leave your device.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq2">Do extracted images keep their original native resolution?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa2">Yes. Each embedded picture inside the PDF is extracted directly at its original pixel size and sharpness rather than taking a blurry page screenshot.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq3">What does the Smart Filter option do for extracted images?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa3">Many PDFs embed hundreds of tiny 1x1 pixel spacers, hairline dividers, or bullet icons. Smart Filter automatically hides graphics smaller than 32x32 px by default so you only see real photos, diagrams, and logos—and you can customize the threshold or turn it off anytime.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq4">What is the difference between Annotation Links and Text URLs?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa4">Annotation Links are clickable button or anchor regions embedded inside the PDF (such as 'Click Here' linking to a website), while Text URLs are web addresses printed visibly in the document text. This tool extracts both automatically.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq5">How does link security validation protect me?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa5">Every extracted clickable link is strictly validated to allow only standard http:// and https:// web addresses. Dangerous script payloads like javascript: or data: URIs are automatically blocked from being clickable.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq6">Can I download all extracted images together at once?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa6">Yes. Select individual images or keep all filtered images checked and click Download Images ZIP to bundle them into one organized archive locally.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq7">Can I export collected links and emails to Excel or spreadsheets?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa7">Yes. Use Export CSV to generate a clean, spreadsheet-ready file containing asset type, page number, filename, domain, and sanitized link/email columns, or use Export TXT and Copy All.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq8">Can I preview extracted photos and logos before saving?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa8">Yes. Click any extracted image card to open a full-resolution preview window so you can verify photos, diagrams, and logos before downloading individually or as a ZIP.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq9">Does the extractor remove duplicate repeated header or footer logos?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa9">Yes. Deduplicate Identical Images is enabled by default so a company logo repeated across 100 pages is listed once cleanly, and you can toggle deduplication off if you need every page occurrence.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button"><span data-i18n="pxa_fq10">Does it support multi-file batches, Arabic PDFs, and mobile devices?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="faq-a"><div class="inner"><p data-i18n="pxa_fa10">Yes. You can drop multiple PDFs up to 100 MB total, reorder documents in the queue, process English or Arabic PDFs locally, and use the responsive studio on desktop, tablet, or mobile.</p></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sticky Mobile Quick Bar -->
+  <div class="pxa-mobile-bar" aria-label="Mobile quick actions">
+    <button type="button" class="pxa-btn" id="btnPxaMobAdd" data-i18n="pdf_ms_mob_add">+ Add PDF</button>
+    <button type="button" class="pxa-btn pxa-btn-primary" id="btnPxaMobDownload" disabled data-i18n="pxa_mob_download">Download Batch</button>
+  </div>
+
+  <!-- Full-Screen Image Preview Modal -->
+  <div class="pxa-modal" id="pxaPreviewModal" role="dialog" aria-modal="true" aria-labelledby="pxaModalTitle">
+    <div class="pxa-modal-dialog">
+      <div class="pxa-modal-head">
+        <h3 class="pxa-modal-title" id="pxaModalTitle" data-i18n="pdf_full_page_preview">Full-Resolution Asset Preview</h3>
+        <div class="pxa-modal-zoom-group" role="group" aria-label="Preview Zoom">
+          <button type="button" class="pxa-btn pxa-modal-zoom-btn" id="btnPxaModalZoomOut" data-i18n-aria-label="pwm_modal_zoom_out" data-i18n-title="pwm_modal_zoom_out" aria-label="Zoom Out" title="Zoom Out">−</button>
+          <button type="button" class="pxa-btn pxa-modal-zoom-btn pxa-modal-zoom-fit" id="btnPxaModalZoomFit" data-i18n="pdf_modal_fit">Fit</button>
+          <button type="button" class="pxa-btn pxa-modal-zoom-btn" id="btnPxaModalZoomIn" data-i18n-aria-label="pwm_modal_zoom_in" data-i18n-title="pwm_modal_zoom_in" aria-label="Zoom In" title="Zoom In">+</button>
+        </div>
+        <button type="button" class="pxa-btn pxa-btn-sm" id="btnPxaModalClose" data-i18n="pdf_ms_modal_close">Close</button>
+      </div>
+      <div class="pxa-modal-body" id="pxaModalBody">
+        <div class="pxa-modal-stage" id="pxaModalStage">
+          <canvas class="pxa-modal-canvas" id="pxaModalCanvas"></canvas>
+        </div>
+      </div>
+      <div class="pxa-modal-foot">
+        <button type="button" class="pxa-btn pxa-btn-sm" id="btnPxaModalPrev" data-i18n="pdf_ms_prev_page">Previous</button>
+        <span class="pxa-meta-stats" id="pxaModalCounter">1 / 1</span>
+        <div class="pxa-topbar-group">
+          <button type="button" class="pxa-btn pxa-btn-sm pxa-btn-primary" id="btnPxaModalDownload" data-i18n="pxa_dl_single">Download Image</button>
+          <button type="button" class="pxa-btn pxa-btn-sm" id="btnPxaModalNext" data-i18n="pdf_ms_next_page">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/pdf-extract-assets.js"></script>
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      var guideLink = document.getElementById('pxaHeadGuideLink');
+      var guideTarget = document.getElementById('toolGuideSection');
+      if (guideLink && guideTarget) {
+        guideLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          guideTarget.scrollIntoView({
+            behavior: reduceMotion && reduceMotion.matches ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        });
+      }
+
+      var animStage = document.getElementById('pxaAnimStage');
+      var progFill = document.getElementById('pxaAnimProgFill');
+      var wfCards = animStage ? Array.prototype.slice.call(animStage.querySelectorAll('.pxa-wf-card')) : [];
+      var activeStep = 0;
+      function applyAnimStep(idx) {
+        activeStep = idx % 4;
+        if (progFill) progFill.style.width = ((activeStep + 1) * 25) + '%';
+        for (var i = 0; i < wfCards.length; i++) {
+          wfCards[i].classList.toggle('is-active', i === activeStep);
+        }
+      }
+      if (animStage && wfCards.length && !(reduceMotion && reduceMotion.matches)) {
+        applyAnimStep(0);
+        setInterval(function () { applyAnimStep(activeStep + 1); }, 2300);
+      }
+
+      var faqList = document.getElementById('pxaFaqList');
+      if (faqList) {
+        var faqBtns = faqList.querySelectorAll('.faq-q');
+        for (var i = 0; i < faqBtns.length; i++) {
+          faqBtns[i].addEventListener('click', function () {
+            var item = this.closest('.faq-item');
+            if (!item) return;
+            var wasOpen = item.classList.contains('open');
+            var openItems = faqList.querySelectorAll('.faq-item.open');
+            for (var j = 0; j < openItems.length; j++) {
+              openItems[j].classList.remove('open');
+            }
+            if (!wasOpen) item.classList.add('open');
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
